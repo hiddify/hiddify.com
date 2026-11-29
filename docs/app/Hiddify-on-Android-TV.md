@@ -26,7 +26,7 @@ You need: the TV and your phone on the **same Wi-Fi network**, and your subscrip
 4. On the phone, copy your subscription link (or any proxy link or config), tap the box on that page, paste the link, and tap **Send to TV**.
     <img width=300 alt="Link pasted, ready to send" src="/assets/app/Hiddify-on-Android-TV/en-phone-pasted.webp" style="display:block;margin:0 auto">
 
-    Then a green **Sent to your TV** box appears at the top and all three steps get a tick. The page stays open, so you can send another link if you want.
+    Then a green **Sent to your TV** box appears at the top and all four steps get a tick. The page stays open, so you can send another link if you want.
 
     <img width=300 alt="The green Sent to your TV box" src="/assets/app/Hiddify-on-Android-TV/en-phone-sent.webp" style="display:block;margin:0 auto">
 

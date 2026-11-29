@@ -17,9 +17,9 @@ DNS turns a site's name (`google.com`) into an IP address. A filter can block or
 
 <img width=260 alt="The DNS page" src="/assets/app/DNS-and-TLS-tricks-in-Hiddify-app/en-dns.webp" style="display:block;margin:0 auto">
 
-1. **Remote DNS**: the DNS server used **through the proxy** for the sites you open. Default: `tcp://8.8.8.8`. You can pick another from the list (for example `udp://1.1.1.1` or `https://1.1.1.1/dns-query`) or type your own. **Remote DNS domain strategy** chooses IPv4 or IPv6 answers (Auto, Prefer IPv6, Prefer IPv4, IPv4 only, IPv6 only).
+1. **Remote DNS**: the DNS server used **through the proxy** for the sites you open. Default: `tcp://8.8.8.8`. You can pick another from the list (for example `tcp://1.1.1.1` or `https://1.1.1.1/dns-query`) or type your own. **Remote DNS domain strategy** chooses IPv4 or IPv6 answers (Auto, Prefer IPv6, Prefer IPv4, IPv4 only, IPv6 only).
 2. **Turn on fake DNS**: the app answers DNS with placeholder addresses at once and resolves the real address at the proxy's side. It can make connecting faster; turn it off if an app misbehaves.
-3. **Outbound server resolver (direct)**: the DNS server used **without the proxy**, to find the address of your proxy servers themselves. Default: `1.1.1.1` (in China `223.5.5.5`). **Outbound domain strategy** works like the strategy above.
+3. **Outbound server resolver (direct)**: the DNS server used **without the proxy**: to find the address of your proxy servers themselves, and for the sites a routing rule sends **Direct**. Default: `1.1.1.1` (in China `223.5.5.5`). **Outbound domain strategy** works like the strategy above.
 
 !!! tip
     If your profile's servers are given by name and the app can't reach them, change **Outbound server resolver** to another server, for example `8.8.8.8`.
@@ -28,6 +28,9 @@ DNS turns a site's name (`google.com`) into an IP address. A filter can block or
 
 TLS tricks change the first packet of an encrypted (TLS) connection so the filter can't read the site's name in it. They help with configs that the filter blocks by their SNI, the site name sent at the start of TLS.
 
+!!! note "Which configs do they work on?"
+    The tricks are applied to **VLESS**, **VMess** and **Trojan** configs that use **TLS** over **WebSocket**, **gRPC**, **HTTPUpgrade**, **XHTTP** or **HTTP**, and to traffic that goes **Direct**. They don't change **Reality** configs or configs on plain TCP: for those, the tricks have no effect.
+
 <img width=260 alt="The TLS tricks page" src="/assets/app/DNS-and-TLS-tricks-in-Hiddify-app/en-tls.webp" style="display:block;margin:0 auto">
 
 1. **Turn on fragment**: the master switch. The other options can only be changed when it is on.
@@ -35,14 +38,14 @@ TLS tricks change the first packet of an encrypted (TLS) connection so the filte
     - **Fragmentation packets**: which packets are cut: **TLS Hello** (the first one, usually enough) or **1-1** … **1-5**.
     - **Fragment size**: the size of each piece in bytes, as a range (default `10-30`).
     - **Fragment sleep**: the pause between pieces in milliseconds (default `2-8`).
-3. **Turn on mixed SNI case** mixes upper and lower case in the site name (`gOoGlE.cOm`). **Turn on padding** adds random bytes to the first packet; **Padding size** sets how many (default `1-1500`).
+3. **Turn on mixed SNI case** mixes upper and lower case in the site name (`gOoGlE.cOm`). **Turn on padding** and **Padding size** are in the app, but padding is **not applied** at the moment: switching it on changes nothing.
 
 Tricks can make a connection slower. Turn them on one by one, and turn them off again if they don't help.
 
 How these tricks work, and how to find good values: [How the TLS trick works](/manager/basic-concepts-and-troubleshooting/How-the-TLS-Trick-works-and-its-usage/) and [A good way to find TLS trick values](/manager/basic-concepts-and-troubleshooting/A-good-way-to-find-TLS-trick-values/).
 
 !!! info
-    You can also send only some sites direct with the fragment trick: in a routing rule, choose **Direct with fragment**. See [Routing in the Hiddify app](Routing-in-Hiddify-app.md).
+    You can also send only some sites direct with the fragment trick: in a routing rule, choose **Direct with fragment**. That rule always cuts the first packet, with the **Fragment size** and **Fragment sleep** values above, even when **Turn on fragment** is off. See [Routing in the Hiddify app](Routing-in-Hiddify-app.md).
 
 ## Related articles
 

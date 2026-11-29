@@ -45,6 +45,7 @@ The configs in the **Mix** profiles are run by people you don't know. For more s
 
 ## Related articles
 
+- [Big subscriptions: only the fastest proxies stay awake](Big-subscriptions-in-Hiddify-app.md)
 - [How to install the Hiddify app](How-to-install-Hiddify-app.md)
 - [How to use the Hiddify app](How-to-use-Hiddify-app.md)
 - [How to use WARP in the Hiddify app](How-to-use-WARP-on-Hiddify-App.md)

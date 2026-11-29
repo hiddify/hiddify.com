@@ -34,7 +34,7 @@ Open **Settings → Inbound**.
 
 At the top:
 
-- **Service mode**: **VPN** (every app goes through Hiddify) or **Proxy** (only apps set to use the proxy; on computers also **Set system proxy**, and on Linux **Router**). See [Hiddify on desktop](Hiddify-app-on-desktop.md).
+- **Service mode**: **VPN** (every app goes through Hiddify) or **Proxy service only** (only apps set to use the proxy). On computers there is also **Set system proxy**, and on Linux **Router (whole network)**. In Quick settings these are shown shorter, for example **Proxy**. See [Hiddify on desktop](Hiddify-app-on-desktop.md).
 - **Strict route** and **TUN implementation**: technical VPN options. Leave them as they are.
 
 Under **Local proxy**:

@@ -81,7 +81,7 @@ flowchart LR
 
     فایل سیستم خود را از [صفحه نسخه‌ها](https://github.com/hiddify/hiddify-core/releases) بگیرید و باز کنید.
 
-    - **لینوکس:** فایل `hiddify-core-linux-<پردازنده>.tar.gz` را بگیرید (مثلاً `amd64` یا `arm64`). فایل `libcronet.so` را کنار `hiddify-core` نگه دارید و `./hiddify-core` را از ترمینال اجرا کنید.
+    - **لینوکس:** فایل `hiddify-core-linux-<پردازنده>-glibc.tar.gz` را بگیرید (مثلاً `amd64` یا `arm64`)، یا در Alpine و سیستم‌های کوچک فایل `-musl` را. بعضی پردازنده‌ها مثل `armv5`، `riscv64` یا خانوادهٔ `mips` فقط یک فایل بدون این پسوند دارند. نصاب خودش فایل درست را انتخاب می‌کند. فایل `libcronet.so` را کنار `hiddify-core` نگه دارید و `./hiddify-core` را از ترمینال اجرا کنید.
     - **ویندوز:** فایل `hiddify-lib-windows-amd64.tar.gz` را بگیرید. برنامهٔ خط فرمان داخل آن `HiddifyCli.exe` است: آن را از ترمینال با همان دستورهای این صفحه اجرا کنید (`HiddifyCli.exe run -c links.txt`).
     - **مک:** نسخهٔ خط فرمان برای مک وجود ندارد. از [اپ هیدیفای](../app/How-to-install-Hiddify-app.md) یا ایمیج داکر پایین استفاده کنید.
 

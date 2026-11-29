@@ -10,9 +10,9 @@ do about it. Items marked **Required** break or misbehave until they are handled
 
 ## Build
 
-- **Submodules.** The core now uses six forks under `replace/`, each a git submodule on its own
-  branch: `wireguard-go` (v5), `sing-tun` (dev), `gvisor` (go), `amneziawg-go` (v5), `sing-mux`
-  (v5), plus the existing ones. `go.mod` and `test/go.mod` point at them with `replace`.
+- **Submodules.** The core now uses twelve forks under `replace/`, each a git submodule on its own
+  branch: `MasterDnsVPN`, `amneziawg-go`, `gvisor`, `psiphon-quic-go`, `psiphon-tls`, `sing`,
+  `sing-mux`, `sing-tun`, `sing-vmess`, `soar`, `tailscale` and `wireguard-go`. `go.mod` and `test/go.mod` point at them with `replace`.
   **Required:** hiddify-core and every CI or gomobile build must check out submodules recursively
   (`git submodule update --init --recursive`), or the build fails on missing modules.
 - **MasterDnsVPN fork.** `replace/MasterDnsVPN` (module `masterdnsvpn-go`, fork

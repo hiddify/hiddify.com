@@ -74,10 +74,11 @@ While it runs, the core's gRPC server listens on `127.0.0.1:17078` and the Clash
 | Flag | Default | Meaning |
 |---|---|---|
 | `-c`, `--config <path or URL>` | required | The proxies: a file, or a subscription URL (`run` only). |
-| `-d`, `--hiddify <file>` | | A Hiddify settings JSON file (see [below](#settings-file)). When given, the file decides every setting and the flags below are ignored. |
+| `-d`, `--hiddify <file>` | | A Hiddify settings JSON file (see [below](#settings-file)). When given, the file decides every setting and the flags below are ignored, except `--router`. |
 | `--full-config` | off | Keep the inbounds, DNS and route rules of a sing-box input, next to the ones hiddify-core builds. |
 | `--tun` | off | Capture all traffic of the system with a TUN (a system-wide VPN). Needs root or administrator. |
 | `--tun-service` | off | Use the Hiddify background service for the TUN, as the desktop app does. |
+| `--router` | off | `run` only. Router mode (Linux, root): a transparent proxy for the whole network behind this router or gateway. See [Router mode on Linux](/app/Router-mode-on-Linux/). |
 | `--system-proxy` | off | Set the system proxy of the desktop to the local proxy. |
 | `--in-proxy-port <port>` | `12334` | Port of the local mixed (HTTP and SOCKS5) proxy. |
 | `--dns-remote <server>` | `1.1.1.1` | DNS server used through the proxy: `1.1.1.1`, `tcp://…`, `tls://…`, `https://…/dns-query`. |
@@ -116,6 +117,7 @@ an exported file. The main keys:
 | `enable-full-config` | Same as `--full-config`. |
 | `mixed-port`, `tproxy-port`, `redirect-port`, `direct-port` | Local ports; `enable-mixed-port` and the like turn each on or off. |
 | `enable-tun`, `enable-tun-service`, `set-system-proxy` | VPN and system proxy, as the flags. |
+| `router-mode` | Router mode, as `--router`. |
 | `tun-implementation`, `mtu`, `strict-route`, `auto-redirect` | TUN stack and options. |
 | `allow-connection-from-lan`, `lan-sharing-port`, `lan-sharing-password` | Share the connection with the local network. |
 | `remote-dns-address`, `direct-dns-address`, `remote-dns-domain-strategy`, `direct-dns-domain-strategy`, `enable-fake-dns`, `independent-dns-cache` | DNS. |

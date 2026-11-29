@@ -7,7 +7,7 @@ title: Hiddify Core on OpenWrt
 This page shows how to install **Hiddify Core** on an OpenWrt router, give it your connection link, and send the traffic of your whole home network through it. Hiddify Core (`hiddify-core`, also called HiddifyCli) is the engine of the Hiddify app, without the app: see [Hiddify Core](../core/index.md).
 
 !!! note "Written for Hiddify Core 5.9"
-    This page is for Hiddify Core **5.9** (5.9.3) and OpenWrt **23.05 or newer** (OpenWrt 24.10 and 25.12 use the `apk` package manager, older versions `opkg`). Older guides told you to download `hiddify-cli-linux-…tar.gz` and write a service by hand: that is not needed any more, and those files no longer exist.
+    This page is for Hiddify Core **5.9** (5.9.15) and OpenWrt **23.05 or newer**. OpenWrt **25.12 and newer** use the `apk` package manager; **24.10 and older** use `opkg`. Not sure which one your router has? Run `apk --version`: if it says "not found", your router uses `opkg`. Older guides told you to download `hiddify-cli-linux-…tar.gz` and write a service by hand: that is not needed any more, and those files no longer exist.
 
 ## Before you start
 
@@ -28,13 +28,13 @@ The installer finds your router's processor, downloads the ready package of the 
 
 1. Install `bash` and `curl`.
 
-    On OpenWrt 24.10 and newer (`apk`):
+    On OpenWrt 25.12 and newer (`apk`):
 
     ```bash
     apk update && apk add bash curl
     ```
 
-    On OpenWrt 23.05 (`opkg`):
+    On OpenWrt 24.10 and older (`opkg`):
 
     ```bash
     opkg update && opkg install bash curl
@@ -49,10 +49,10 @@ The installer finds your router's processor, downloads the ready package of the 
 When it finishes, it prints `Installation successful!` and the places of the config and the service.
 
 ??? info "Install the package by hand instead"
-    Each [Hiddify Core release](https://github.com/hiddify/hiddify-core/releases/latest) has a package for every OpenWrt processor type: `.apk` files for OpenWrt 24.10 and newer, `.ipk` files for OpenWrt 23.05.
+    Each [Hiddify Core release](https://github.com/hiddify/hiddify-core/releases/latest) has a package for every OpenWrt processor type: `.apk` files for OpenWrt 25.12 and newer, `.ipk` files for OpenWrt 24.10 and older.
 
-    1. Find your router's package architecture: `apk --print-arch` (or, on OpenWrt 23.05, `opkg print-architecture`, the last line). For example `mipsel_24kc`, `aarch64_cortex-a53` or `x86_64`.
-    2. Download the file with that name from the release, for example `hiddify-core-5.9.3-r0_mipsel_24kc.apk` or `hiddify-core_5.9.3_mipsel_24kc.ipk`, and copy it to `/tmp` on the router.
+    1. Find your router's package architecture: `apk --print-arch` (or, on OpenWrt 24.10 and older, `opkg print-architecture`, the last line). For example `mipsel_24kc`, `aarch64_cortex-a53` or `x86_64`.
+    2. Download the file with that name from the release, for example `hiddify-core-5.9.15-r0_mipsel_24kc.apk` or `hiddify-core_5.9.15_mipsel_24kc.ipk`, and copy it to `/tmp` on the router.
     3. Install it: `apk add --allow-untrusted /tmp/hiddify-core-*.apk` (or `opkg install /tmp/hiddify-core_*.ipk`).
     4. Start it: `/etc/init.d/hiddify-core enable && /etc/init.d/hiddify-core restart`.
 

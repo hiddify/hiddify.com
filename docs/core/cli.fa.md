@@ -74,10 +74,11 @@ Ctrl+C را بزنید اجرا می‌کند. برای اینکه کی از `ru
 | گزینه | پیش‌فرض | معنی |
 |---|---|---|
 | `-c`، `--config <path or URL>` | الزامی | پروکسی‌ها: یک فایل، یا یک لینک سابسکریپشن (فقط در `run`). |
-| `-d`، `--hiddify <file>` | | فایل JSON تنظیمات هیدیفای ([پایین‌تر](#settings-file) را ببینید). اگر داده شود، همه تنظیمات از فایل خوانده می‌شود و گزینه‌های زیر نادیده گرفته می‌شوند. |
+| `-d`، `--hiddify <file>` | | فایل JSON تنظیمات هیدیفای ([پایین‌تر](#settings-file) را ببینید). اگر داده شود، همه تنظیمات از فایل خوانده می‌شود و گزینه‌های زیر نادیده گرفته می‌شوند، به‌جز `--router`. |
 | `--full-config` | خاموش | inboundها، DNS و قوانین route ورودی sing-box را هم نگه می‌دارد، کنار آنچه hiddify-core می‌سازد. |
 | `--tun` | خاموش | گرفتن همه ترافیک سیستم با TUN (VPN برای کل سیستم). دسترسی root یا administrator لازم است. |
 | `--tun-service` | خاموش | استفاده از سرویس پس‌زمینه هیدیفای برای TUN، مثل اپ دسکتاپ. |
+| `--router` | خاموش | فقط برای `run`. حالت روتر (لینوکس، root): پروکسی شفاف برای کل شبکهٔ پشت این روتر یا گیت‌وی. [حالت روتر در لینوکس](/fa/app/Router-mode-on-Linux/) را ببینید. |
 | `--system-proxy` | خاموش | تنظیم پروکسی سیستم دسکتاپ روی پروکسی محلی. |
 | `--in-proxy-port <port>` | `12334` | پورت پروکسی محلی mixed (HTTP و SOCKS5). |
 | `--dns-remote <server>` | `1.1.1.1` | سرور DNS که از طریق پروکسی استفاده می‌شود: `1.1.1.1`، `tcp://…`، `tls://…`، `https://…/dns-query`. |
@@ -116,6 +117,7 @@ hiddify-core -D /var/lib/hiddify-core run -c /etc/hiddify-core/config.json -d se
 | `enable-full-config` | مانند `--full-config`. |
 | `mixed-port`، `tproxy-port`، `redirect-port`، `direct-port` | پورت‌های محلی؛ `enable-mixed-port` و مانند آن هر کدام را روشن یا خاموش می‌کنند. |
 | `enable-tun`، `enable-tun-service`، `set-system-proxy` | VPN و پروکسی سیستم، مانند گزینه‌ها. |
+| `router-mode` | حالت روتر، مثل `--router`. |
 | `tun-implementation`، `mtu`، `strict-route`، `auto-redirect` | پشته و گزینه‌های TUN. |
 | `allow-connection-from-lan`، `lan-sharing-port`، `lan-sharing-password` | اشتراک اتصال با شبکه محلی. |
 | `remote-dns-address`، `direct-dns-address`، `remote-dns-domain-strategy`، `direct-dns-domain-strategy`، `enable-fake-dns`، `independent-dns-cache` | DNS. |

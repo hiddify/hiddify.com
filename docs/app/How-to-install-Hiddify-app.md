@@ -20,9 +20,9 @@ Check that your device is supported:
 | Device | What you need |
 |---|---|
 | Android | Android 7.0 or later |
-| iPhone / iPad | iOS 15 or later |
+| iPhone / iPad | iOS 15.5 or later |
 | Windows | Windows 10 (version 1809) or Windows 11, 64-bit |
-| macOS | macOS 10.15 (Catalina) or later, Intel or Apple Silicon |
+| macOS | macOS 12 (Monterey) or later, Intel or Apple Silicon |
 | Linux | 64-bit Linux, x64 or ARM64 (arm64); Debian/Ubuntu and Fedora-based systems are best supported |
 
 !!! note "Windows 7 and Windows 8"
@@ -281,7 +281,7 @@ The first time you open the app, a welcome screen with three options opens. The 
     <img width=640 alt="First start on Windows: language, region and analytics" src="/assets/app-install/en-win-first-run.webp" style="display:block;margin:0 auto">
 
 1. **Language:** if the app's language is wrong, tap `Language` and choose yours.
-2. **Region:** tap `Region` and choose the country you are in (for example `Iran (ir)`). Choosing Persian as the language does not change the region by itself; the default is `Other`. The app uses this to open local websites directly, without the proxy. If your country is not in the list, choose `Other`.
+2. **Region:** tap `Region` and choose the country you are in (for example `Iran (ir)`). The app fills it in for you: it guesses the country from your device's time zone, and choosing a language sets the matching region (Persian sets `Iran`, Russian `Russia`, Chinese `China`, and so on). Check it and change it if it is wrong. The app uses this to open local websites directly, without the proxy. If your country is not in the list, choose `Other`.
 3. **Turn on analytics:** this switch is off by default. If you turn it on, the app sends anonymous crash and usage data that helps the developers improve it.
 4. Tap `Start`.
 
@@ -298,6 +298,12 @@ You should now see the app's home page. Next time you open the app, it goes stra
 
 !!! note
     The phone screenshots on this page come from version 5.9.6 on Android 17, and the computer ones from Windows 11. On other phones the system screens may look a little different.
+
+## Keep the app up to date
+
+- If you installed from **Google Play** or the **App Store**, the store updates the app.
+- If you downloaded it from GitHub or this site, the app checks for new versions itself. When one is out, it shows **Update available** with **What's new**, the list of changes. You can also check by hand in **Settings → About → Check for update**.
+- **Settings → About → Beta updates** gets new versions before they are released to everyone. Turn it on only if you don't mind an occasional bug, and turn it off to go back to stable versions. Store versions don't have this option.
 
 ## Next step
 

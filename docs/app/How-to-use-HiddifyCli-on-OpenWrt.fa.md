@@ -7,7 +7,7 @@ title: هستهٔ هیدیفای روی OpenWrt
 این صفحه نشان می‌دهد چطور **هستهٔ هیدیفای** را روی روتر OpenWrt نصب کنید، لینک اتصالتان را به آن بدهید و ترافیک کل شبکهٔ خانه را از آن عبور دهید. هستهٔ هیدیفای (`hiddify-core` که به آن HiddifyCli هم می‌گویند) همان موتور اپ هیدیفای است، بدون خود اپ: [هستهٔ هیدیفای](../core/index.md) را ببینید.
 
 !!! note "نوشته‌شده برای هستهٔ هیدیفای نسخهٔ 5.9"
-    این صفحه برای هستهٔ هیدیفای نسخهٔ **5.9** (5.9.3) و OpenWrt **نسخهٔ 23.05 یا جدیدتر** است (OpenWrt 24.10 و 25.12 از مدیر بستهٔ `apk` استفاده می‌کنند و نسخه‌های قدیمی‌تر از `opkg`). راهنماهای قدیمی می‌گفتند فایل `hiddify-cli-linux-…tar.gz` را دانلود کنید و سرویس را دستی بنویسید؛ این کار دیگر لازم نیست و آن فایل‌ها هم دیگر وجود ندارند.
+    این صفحه برای هستهٔ هیدیفای نسخهٔ **5.9** (5.9.15) و OpenWrt **نسخهٔ 23.05 یا جدیدتر** است. OpenWrt **نسخهٔ 25.12 و جدیدتر** از مدیر بستهٔ `apk` استفاده می‌کند و **نسخهٔ 24.10 و قدیمی‌تر** از `opkg`. نمی‌دانید روتر شما کدام را دارد؟ دستور `apk --version` را بزنید: اگر نوشت «not found»، روتر شما `opkg` دارد. راهنماهای قدیمی می‌گفتند فایل `hiddify-cli-linux-…tar.gz` را دانلود کنید و سرویس را دستی بنویسید؛ این کار دیگر لازم نیست و آن فایل‌ها هم دیگر وجود ندارند.
 
 ## پیش از شروع
 
@@ -28,13 +28,13 @@ title: هستهٔ هیدیفای روی OpenWrt
 
 1. `bash` و `curl` را نصب کنید.
 
-    در OpenWrt 24.10 و جدیدتر (`apk`):
+    در OpenWrt 25.12 و جدیدتر (`apk`):
 
     ```bash
     apk update && apk add bash curl
     ```
 
-    در OpenWrt 23.05 (`opkg`):
+    در OpenWrt 24.10 و قدیمی‌تر (`opkg`):
 
     ```bash
     opkg update && opkg install bash curl
@@ -49,10 +49,10 @@ title: هستهٔ هیدیفای روی OpenWrt
 وقتی کارش تمام شد، `Installation successful!` و محل فایل تنظیمات و سرویس را نشان می‌دهد.
 
 ??? info "نصب دستی بسته"
-    هر [نسخهٔ هستهٔ هیدیفای](https://github.com/hiddify/hiddify-core/releases/latest) برای همهٔ انواع پردازندهٔ OpenWrt بسته دارد: فایل‌های `.apk` برای OpenWrt 24.10 و جدیدتر و فایل‌های `.ipk` برای OpenWrt 23.05.
+    هر [نسخهٔ هستهٔ هیدیفای](https://github.com/hiddify/hiddify-core/releases/latest) برای همهٔ انواع پردازندهٔ OpenWrt بسته دارد: فایل‌های `.apk` برای OpenWrt 25.12 و جدیدتر و فایل‌های `.ipk` برای OpenWrt 24.10 و قدیمی‌تر.
 
-    1. معماری بستهٔ روترتان را پیدا کنید: `apk --print-arch` (یا در OpenWrt 23.05، خط آخر `opkg print-architecture`). مثلاً `mipsel_24kc`، `aarch64_cortex-a53` یا `x86_64`.
-    2. فایل با همان اسم را از صفحهٔ نسخه دانلود کنید، مثلاً `hiddify-core-5.9.3-r0_mipsel_24kc.apk` یا `hiddify-core_5.9.3_mipsel_24kc.ipk`، و در پوشهٔ `/tmp` روتر کپی کنید.
+    1. معماری بستهٔ روترتان را پیدا کنید: `apk --print-arch` (یا در OpenWrt 24.10 و قدیمی‌تر، خط آخر `opkg print-architecture`). مثلاً `mipsel_24kc`، `aarch64_cortex-a53` یا `x86_64`.
+    2. فایل با همان اسم را از صفحهٔ نسخه دانلود کنید، مثلاً `hiddify-core-5.9.15-r0_mipsel_24kc.apk` یا `hiddify-core_5.9.15_mipsel_24kc.ipk`، و در پوشهٔ `/tmp` روتر کپی کنید.
     3. نصبش کنید: `apk add --allow-untrusted /tmp/hiddify-core-*.apk` (یا `opkg install /tmp/hiddify-core_*.ipk`).
     4. راهش بیندازید: `/etc/init.d/hiddify-core enable && /etc/init.d/hiddify-core restart`.
 

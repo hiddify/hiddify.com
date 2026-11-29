@@ -7,7 +7,7 @@ title: Free internet for every device behind an OpenWrt router
 With Hiddify Core on your OpenWrt router, every phone, laptop, TV and game console at home can use your proxy, without installing anything on them. This page explains how.
 
 !!! note "Written for Hiddify Core 5.9"
-    This page is for Hiddify Core **5.9** (5.9.3). Older versions of this guide set this up by hand with `redsocks` and `iptables` rules. That is not needed any more: the Hiddify Core package has a **router mode** that does it, and the old `iptables` commands do not work on OpenWrt 22.03 and newer, which use nftables.
+    This page is for Hiddify Core **5.9** (5.9.15). Older versions of this guide set this up by hand with `redsocks` and `iptables` rules. That is not needed any more: the Hiddify Core package has a **router mode** that does it, and the old `iptables` commands do not work on OpenWrt 22.03 and newer, which use nftables.
 
 ## Before you start
 

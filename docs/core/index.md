@@ -81,7 +81,7 @@ The core is built on **hiddify-sing-box**, Hiddify's version of [sing-box](https
 
     Get the file for your system from the [releases page](https://github.com/hiddify/hiddify-core/releases) and unpack it.
 
-    - **Linux:** take `hiddify-core-linux-<processor>.tar.gz` (for example `amd64` or `arm64`). Keep `libcronet.so` next to `hiddify-core`, and run `./hiddify-core` from a terminal.
+    - **Linux:** take `hiddify-core-linux-<processor>-glibc.tar.gz` (for example `amd64` or `arm64`), or the `-musl` file on Alpine and other small systems. Some processors, such as `armv5`, `riscv64` or the `mips` family, have only one file, without that ending. The installer picks the right file by itself. Keep `libcronet.so` next to `hiddify-core`, and run `./hiddify-core` from a terminal.
     - **Windows:** take `hiddify-lib-windows-amd64.tar.gz`. The command-line program in it is `HiddifyCli.exe`: run it from a terminal, with the same commands as on this page (`HiddifyCli.exe run -c links.txt`).
     - **macOS:** there is no command-line build for macOS. Use the [Hiddify app](../app/How-to-install-Hiddify-app.md), or the Docker image below.
 

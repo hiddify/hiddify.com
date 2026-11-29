@@ -45,6 +45,7 @@ title: پروفایل‌های رایگان اپ هیدیفای
 
 ## مقاله‌های مرتبط
 
+- [اشتراک‌های بزرگ: فقط سریع‌ترین پروکسی‌ها بیدار می‌مانند](Big-subscriptions-in-Hiddify-app.md)
 - [نصب اپ هیدیفای](How-to-install-Hiddify-app.md)
 - [آموزش کار با اپ هیدیفای](How-to-use-Hiddify-app.md)
 - [آموزش استفاده از وارپ روی اپ هیدیفای](How-to-use-WARP-on-Hiddify-App.md)

@@ -6,7 +6,7 @@ title: Chain, Extra security and Proxy unblocker in the Hiddify app
 
 # Chain: Extra security and Proxy unblocker (WARP and Psiphon)
 
-The Hiddify app can put a second free tunnel, **WARP** or **Psiphon**, in front of or behind your own profile. This is called the **chain**. It has two optional layers:
+The Hiddify app can put a second free tunnel, **WARP** or **Psiphon**, in front of or behind your own profile. This is called the **chain**. It has two optional layers, and **only one of them can be on at a time**: turning one on turns the other off.
 
 - **Extra security**: your traffic leaves through WARP or Psiphon *after* your proxy. Use it when you don't trust the proxy, for example a public or free config: the proxy's owner can't see your traffic, and sites see the IP of WARP or Psiphon, not of the proxy.
 - **Proxy unblocker**: your proxy is reached *through* WARP or Psiphon. Use it when your own (personal) proxy is filtered: the unblocker gets the connection past the filter.
@@ -48,7 +48,7 @@ The green **Final IP** label shows which layer's IP the sites will see.
 !!! tip "Which one should I use?"
     - A public or free config you don't trust → **Extra security**. It may reduce speed.
     - Your own config that is filtered → **Proxy unblocker**. It is only useful for a personal proxy, not for public ones, and makes the proxy a bit slower.
-    - You can use both at once.
+    - The two can't be on together: choose the one that fits your problem.
 
 ## WARP options
 
@@ -61,11 +61,17 @@ When a layer is set to WARP, its options appear under it:
 3. **License key**: a WARP+ key, if you have one. Free WARP needs none.
 4. **MTU**: leave it on **Auto**.
 
-With a set tunnel type, more options appear:
+**Auto** tries WireGuard, AmneziaWG and MASQUE at the same time and keeps the fastest one.
 
-- **WireGuard**: **Endpoint** (**Assigned by Cloudflare**, **Scan** to find a working address, or **Custom**), **Clean IP**, **Port**, and **WireGuard noise** (noise count, mode, size and delay; modes such as Standard, Random, QUIC, DNS, SIP or STUN) to make the connection harder to detect. The **Scanner** has its own options (max RTT, timeout, how many addresses, ports and ranges).
-- **AmneziaWG**: the junk packet options (**Junk packets**, **Min junk size**, **Max junk size**).
-- **MASQUE**: HTTP version, server name, IPv6, UDP and keepalive timings, TLS fragment and **Encrypted Client Hello** (ECH).
+On the **Extra security** layer, WARP has only these three options: Tunnel, License key and MTU. The **Proxy unblocker** layer has more, because it has to get past the filter:
+
+- **Endpoint**: where WARP connects. **Assigned by Cloudflare**, **Scan** (the default: the app looks for an address that works on your network) or **Custom**. With **Custom**, two more fields appear: **Address** and **Port**.
+- **Scanner** (with **Scan**): its own options, such as max RTT, timeout, how many addresses, ports and ranges.
+- **WireGuard noise** (for the WireGuard and AmneziaWG tunnels): noise count, mode, size and delay, with modes such as Standard, Random, QUIC, DNS, SIP or STUN. It makes the connection harder to detect. Left empty, the scanner finds noise that gets through.
+- **AmneziaWG** (with the AmneziaWG or Auto tunnel): the junk packet options (**Junk packets**, **Min junk size**, **Max junk size**) and the advanced fields.
+- **MASQUE** (with the MASQUE or Auto tunnel): HTTP version, server name, IPv6, UDP and keepalive timings, TLS fragment and **Encrypted Client Hello** (ECH).
+
+By default, **Extra security** uses WARP and **Proxy unblocker** uses Psiphon.
 
 For Psiphon you can **Select server region** (Auto, or a country).
 

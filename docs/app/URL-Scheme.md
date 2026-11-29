@@ -29,7 +29,7 @@ hiddify://import/trojan://password@example.com:443?security=tls&type=ws&path=%2F
 
 ### Other forms the app understands { #deprecated }
 
-These forms are read when the user adds them in the app (from the clipboard or with **Add profile › Manually**). As a link that opens the app, use `hiddify://import/…` above.
+These forms are read when the user adds them in the app (with **Add profile › Clipboard**; the **Manually** box only takes `http(s)://` links). As a link that opens the app, use `hiddify://import/…` above.
 
 ```
 hiddify://install-sub?url=<URL-encoded link>#<name>

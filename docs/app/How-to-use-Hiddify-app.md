@@ -18,7 +18,7 @@ You need:
 A few words you will see on this page:
 
 - **Profile**: one connection link saved in the app. A profile can contain many servers.
-- **Subscription link**: a link that gives the app a list of servers and updates it automatically. It must start with `https://`; the app does not accept plain `http://` subscription links.
+- **Subscription link**: a link that gives the app a list of servers and updates it automatically. It usually starts with `https://`. The app also accepts `http://`, but a link without the `s` is not encrypted, so use `https://` when the provider offers it.
 - **Config**: the settings for one single server, for example a link that starts with `vless://` or `vmess://`.
 - **Proxy**: one server in your profile that your traffic can go through.
 
@@ -47,7 +47,7 @@ A few words you will see on this page:
         <img width=260 alt="Add a profile manually" src="/assets/app-use/en-manual.webp" style="display:block;margin:0 auto">
 
     - Or, if the link is shown as a QR code, tap `QR code` and point your camera at it.
-    - Or, if you got the profile as a file, tap `File` and choose it.
+    - Or, if you got the profile as a file, tap `File` and choose it. The app reads `.txt`, `.json`, `.yaml`/`.yml`, `.conf`, `.ovpn` and `.zip` files; a `.zip` becomes one profile with all the configs inside it.
 
 When it worked, your profile appears at the top of the `Home` page. If you see "Invalid URL" or "Failed to add profile", check that you copied the whole link and that it starts with `https://`.
 
@@ -60,7 +60,7 @@ If you have no link, you can still try the app with a free profile:
 
     <img width=260 alt="Free profiles in the Add profile panel" src="/assets/app-use/en-free.webp" style="display:block;margin:0 auto">
 
-3. Tap a profile. Some profiles show their terms first (for `WARP & Psiphon`, the terms of Cloudflare WARP). Tap `Continue` to accept them and add the profile.
+3. Tap a profile. Each free profile first shows a short note about it (for `WARP & Psiphon`, the terms of Cloudflare WARP). Tap `Continue` to accept them and add the profile.
 
     <img width=260 alt="Terms of the free WARP profile" src="/assets/app-use/en-free-consent.webp" style="display:block;margin:0 auto">
 
@@ -263,6 +263,8 @@ sudo ~/Downloads/Hiddify-Linux-x64-AppImage.AppImage
 
 ## Related articles
 
+- [When the Hiddify app doesn't connect](Troubleshooting-in-Hiddify-app.md)
+- [Big subscriptions: only the fastest proxies stay awake](Big-subscriptions-in-Hiddify-app.md)
 - [Install the Hiddify app](/app/How-to-install-Hiddify-app/)
 - [Free profiles](/app/Free-profiles-in-Hiddify-app/)
 - [WARP in the Hiddify app](/app/How-to-use-WARP-on-Hiddify-App/)

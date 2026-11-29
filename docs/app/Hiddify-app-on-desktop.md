@@ -62,8 +62,8 @@ In **Settings → General**:
 
 ## Other settings only on computers
 
-- **Settings → General → Use the system's TLS when available**: connections without a TLS fingerprint use the TLS of Windows or macOS.
-- **Settings → Inbound** has extra ports: **Direct port**, and on Linux and macOS also **Transparent proxy port** and **Redirect port**.
+- **Settings → General → Use the system's TLS when available**: connections without a TLS fingerprint use the TLS of Windows or macOS. This option is not shown on Linux.
+- **Settings → Inbound** has extra ports: **Direct port**, on Linux and macOS also **Redirect port**, and on Linux also **Transparent proxy port**. These ports are off until you set them, and the Mac App Store version has neither of the last two.
 - Routing rules can match **Process names** and **Process paths** (for example `chrome.exe`): see [Choose which apps use the VPN](Per-app-routing-in-Hiddify-app.md#on-a-computer).
 
 ## Related articles
