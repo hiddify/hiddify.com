@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""Draft a blog post when Hiddify app or Hiddify Manager gets a new major version
+"""Draft a blog post when Hiddify app or Hiddify Manager gets a new stable version: a new major
+version (6.0) or a new minor one (5.9); patch releases (5.9.1) get no post
 (used by .github/workflows/blog-release.yml).
 
     python3 tools/blog_draft.py --check <product> <tag>
-        prints "new=true|false": the tag is a stable release whose major version has no post yet
-        (data/blog/releases.yml keeps the last major version that has a post, per product)
+        prints "new=true|false": the tag is a stable release whose major.minor version is newer than
+        the last one with a post (data/blog/releases.yml keeps it, per product), and "version=",
+        "major=" and "last_tag=" (the release of that last post: the changes are listed since then)
     python3 tools/blog_draft.py --product <product> --release <release.json>
         writes docs/blog/posts/<Name>.md and <Name>.fa.md as drafts (draft: true, not shown on the
         site) from the GitHub release, and records the major version in data/blog/releases.yml
@@ -68,11 +70,25 @@ def major(tag):
     return None if v.is_prerelease or v.is_devrelease else v.major
 
 
+def series(tag):
+    """(major, minor) of a stable release, None for a beta or dev build."""
+    v = Version(str(tag).lstrip("v"))
+    return None if v.is_prerelease or v.is_devrelease else (v.major, v.minor)
+
+
+def label(s):
+    """How a version is named in titles and file names: "6" for 6.0, "5.9" for 5.9."""
+    return str(s[0]) if s[1] == 0 else f"{s[0]}.{s[1]}"
+
+
 def check(product, tag):
-    m = major(tag)
-    last = (state().get(product) or {}).get("major", 0)
-    print(f"new={'true' if m and m > last else 'false'}")
-    print(f"major={m or ''}")
+    s = series(tag)
+    st = state().get(product) or {}
+    last = (st.get("major", 0), st.get("minor", 0))
+    print(f"new={'true' if s and s > last else 'false'}")
+    print(f"major={s[0] if s else ''}")
+    print(f"version={label(s) if s else ''}")
+    print(f"last_tag={st.get('tag', '')}")
 
 
 def bullets(body, limit=10):
@@ -114,21 +130,22 @@ def from_commits(lines, limit=12):
 def write(product, rel, others=(), commits=()):
     p = PRODUCTS[product]
     tag = rel["tag_name"]
-    m = major(tag)
+    s = series(tag)
+    m = label(s)          # "6" for a new major version, "5.9" for a new minor one
     if not (rel.get("body") or "").strip() or len(others):
-        # the stable release often has no notes of its own: use every release (betas too) of this major
-        same = [r for r in others if str(r.get("tag_name", "")).lstrip("v").split(".")[0] == str(m)]
+        # the stable release often has no notes of its own: use every release (betas too) of this version
+        same = [r for r in others if str(r.get("tag_name", "")).lstrip("v").split(".")[:2] == str(tag).lstrip("v").split(".")[:2]]
         parts = [(rel.get("body") or "").strip()] + [f"### {r['tag_name']}\n\n{(r.get('body') or '').strip()}"
                                                      for r in same if r["tag_name"] != tag and (r.get("body") or "").strip()]
         rel = dict(rel, body="\n\n".join(x for x in parts if x))
     date = datetime.date.fromisoformat(rel["published_at"][:10])
-    name = p["file"].format(major=m)
-    slug = p["slug"].format(major=m)
+    name = p["file"].format(major=m.replace(".", "-"))
+    slug = p["slug"].format(major=m.replace(".", "-"))
     url = rel.get("html_url") or f"https://github.com/{p['repo']}/releases/tag/{tag}"
     body = (rel.get("body") or "").strip()
     items = bullets(body) or from_commits(commits) or ["(no list in the release notes: write the main changes here)"]
     if not body and commits:
-        body = "Changes since the previous major version (commit messages):\n\n" + "\n".join(
+        body = "Changes since the version of the last post (commit messages):\n\n" + "\n".join(
             "- " + c.strip() for c in commits if c.strip() and not re.match(r"(release|merge)\b", c.strip(), re.I))
     notes = "\n".join("    " + l for l in body.splitlines()) or "    (no release notes)"
     head = lambda desc, extra="", tags="  - Hiddify\n  - Release\n": (
@@ -208,9 +225,9 @@ def write(product, rel, others=(), commits=()):
             f.write_text(text, encoding="utf-8")
             print(f"wrote {f.relative_to(SITE)}")
     st = state()
-    st[product] = {"major": m, "tag": tag, "post": name, "date": str(date)}
+    st[product] = {"major": s[0], "minor": s[1], "tag": tag, "post": name, "date": str(date)}
     STATE.parent.mkdir(parents=True, exist_ok=True)
-    STATE.write_text("# Last major version with a blog post, per product; written by tools/blog_draft.py.\n"
+    STATE.write_text("# Last major.minor version with a blog post, per product; written by tools/blog_draft.py.\n"
                      + yaml.safe_dump(st, sort_keys=True, allow_unicode=True), encoding="utf-8")
     for t in items:
         print(f"- {t}")

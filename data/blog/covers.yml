@@ -1,5 +1,9 @@
 # Per-post overrides for tools/blog_covers.py (key = post file name without .md / .fa.md).
 # Any field of the cover can be set: shot (picture), ver (big number), unit_en/unit_fa, title; per language under en:/fa:.
+Hiddify-app-v5-9-is-released:
+  ver: "5.9"
+  en: {shot: /assets/app/Logs-and-reporting-a-problem/en-report-send-clean.webp}
+  fa: {shot: /assets/app/Logs-and-reporting-a-problem/fa-report-send-clean.webp}
 Hiddify-app-v5-is-released:
   en: {shot: /assets/app/How-to-use-WARP-on-Hiddify-App/en-connected.webp}
   fa: {shot: /assets/app/How-to-use-WARP-on-Hiddify-App/fa-connected.webp}

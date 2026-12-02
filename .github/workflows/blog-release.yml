@@ -1,11 +1,12 @@
-# Drafts a blog post when the Hiddify app or Hiddify Manager gets a new major version, in a pull
-# request "blog-<product>-v<major>"; and every year after 23 September (1 Mehr, Hiddify's birthday) the
+# Drafts a blog post when the Hiddify app or Hiddify Manager gets a new stable version (a new major
+# version such as 6.0, or a new minor one such as 5.9; patch releases get none), in a pull request
+# "blog-<product>-v<version>"; and every year after 23 September (1 Mehr, Hiddify's birthday) the
 # anniversary post, in a pull request "blog-anniversary-<years>" (job "anniversary" below).
 # Once a day (and on demand from the Actions tab) it looks at the latest stable release of
-# hiddify/Hiddify-Manager and hiddify/hiddify-app. When its major version has no post yet
+# hiddify/Hiddify-Manager and hiddify/hiddify-app. When its major.minor version is newer than the last post's
 # (data/blog/releases.yml), tools/blog_draft.py writes docs/blog/posts/<Name>.md and .fa.md as a
 # draft (draft: true, not shown on the site) from the release notes; when the notes are empty, from
-# the commit messages since the previous major version. Someone then rewrites the summary in plain
+# the commit messages since the release of the last post. Someone then rewrites the summary in plain
 # words, translates the Persian file, sets draft: false and merges; merging deploys the site ("ci").
 #
 # Repo settings needed (same as manager-release): "Read and write permissions" and "Allow GitHub
@@ -62,10 +63,10 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          tag="${{ steps.rel.outputs.tag }}"; m="${{ steps.rel.outputs.major }}"
+          tag="${{ steps.rel.outputs.tag }}"
           gh api "repos/${{ matrix.repo }}/releases?per_page=100" > "$RUNNER_TEMP/all.json"
-          # the first release of the previous major version, to list the commits since then
-          prev=$(jq -r --arg p "$((m-1))" '[.[] | select(.tag_name | ltrimstr("v") | startswith($p + "."))] | sort_by(.published_at) | .[0].tag_name // empty' "$RUNNER_TEMP/all.json")
+          # the release of the last post, to list the commits since then
+          prev="${{ steps.rel.outputs.last_tag }}"
           files=()
           if [ -n "$prev" ]; then
             for r in ${{ matrix.extra }} ${{ matrix.repo }}; do
@@ -85,8 +86,8 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          tag="${{ steps.rel.outputs.tag }}"; m="${{ steps.rel.outputs.major }}"
-          branch="blog-${{ matrix.product }}-v$m"
+          tag="${{ steps.rel.outputs.tag }}"; v="${{ steps.rel.outputs.version }}"
+          branch="blog-${{ matrix.product }}-v$v"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git checkout -B "$branch"
@@ -94,7 +95,7 @@ jobs:
           git commit -m "Blog: draft post for ${{ matrix.product }} $tag"
           git push --force origin "$branch"
           {
-            echo "A draft blog post for **${{ matrix.repo }} $tag** (new major version $m)."
+            echo "A draft blog post for **${{ matrix.repo }} $tag** (new version $v)."
             echo
             echo "Before merging:"
             echo "1. Rewrite the \"In 30 seconds\" box and \"What changes for you\" in plain words (users, not developers)."
@@ -109,7 +110,7 @@ jobs:
           if gh pr view "$branch" >/dev/null 2>&1; then
             gh pr edit "$branch" --body-file "$RUNNER_TEMP/pr.md"
           else
-            gh pr create --head "$branch" --base main --title "Blog: ${{ matrix.product }} $m release post (draft)" --body-file "$RUNNER_TEMP/pr.md"
+            gh pr create --head "$branch" --base main --title "Blog: ${{ matrix.product }} $v release post (draft)" --body-file "$RUNNER_TEMP/pr.md"
           fi
 
   anniversary:
