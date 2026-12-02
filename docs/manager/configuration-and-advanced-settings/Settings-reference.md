@@ -40,7 +40,7 @@ Choose Language For Admin Area
 
 Type: a choice · After saving: takes effect at once
 
-Choices: 🇺🇸 English, 🇮🇷 Persian - فارسی, 🇨🇳 Chinese - 简体中文, 🇵🇹 Portuguese - Português, 🇷🇺 Russian - Русский, 🇲🇲 Burmese - မြန်မာဘာသာ
+Choices: English, Persian - فارسی, Chinese - 简体中文, Portuguese - Português, Russian - Русский, Burmese - မြန်မာဘာသာ
 
 ## Customizing User Page { #branding }
 
@@ -57,7 +57,7 @@ Select the language for the user interface to personalize your experience in the
 
 Type: a choice · After saving: takes effect at once
 
-Choices: 🇺🇸 English, 🇮🇷 Persian - فارسی, 🇨🇳 Chinese - 简体中文, 🇵🇹 Portuguese - Português, 🇷🇺 Russian - Русский, 🇲🇲 Burmese - မြန်မာဘာသာ
+Choices: English, Persian - فارسی, Chinese - 简体中文, Portuguese - Português, Russian - Русский, Burmese - မြန်မာဘာသာ
 
 ### 👁‍🗨 User Page Title { #branding_title }
 
@@ -154,7 +154,7 @@ It applies the appropriate settings for each country according to the filtering 
 
 Type: a choice · After saving: needs **Reinstall**
 
-Choices: 🇮🇷 Iran, 🇨🇳 China, Russia, 🇺🇳 Others
+Choices: Iran, China, Russia, Others
 
 ### 🪪 Default User Agent { #default_useragent_string }
 

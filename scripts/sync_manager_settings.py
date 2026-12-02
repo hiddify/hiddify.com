@@ -202,6 +202,8 @@ def write(lang, version, categories, settings, essential, choices, texts, compan
                 out += [t["notes"][k], ""]
             if choices.get(k):
                 items = [tr(lbl, lbl) if lbl.startswith(("config.", "lang.", "lib.")) else tr(lbl, lbl) for _, lbl in choices[k]]
+                # no flag emoji: there is none with the lion and sun for Iran, and fonts draw them differently
+                items = [re.sub(r"[\U0001F1E6-\U0001F1FF]{2}\s*", "", i) for i in items]
                 out += [f"{t['choices']}: " + "، ".join(md(i) for i in items) if lang == "fa" else f"{t['choices']}: " + ", ".join(md(i) for i in items), ""]
     return "\n".join(out).rstrip() + "\n", len(shown)
 
