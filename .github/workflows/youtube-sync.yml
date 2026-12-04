@@ -5,7 +5,7 @@
 #    data file does not list yet is added, in the category of its folder (group "New"). The pages are
 #    rebuilt too, which refreshes the "added" and "updated" dates behind the New / Updated badges.
 #    Runs when articles or the data files are pushed to main.
-# 2. New videos: once a day (and on demand from the Actions tab) it reads youtube.com/@hiddify's
+# 2. New videos: once a day at 18:00 Tehran (and on demand from the Actions tab) it reads youtube.com/@hiddify's
 #    RSS feed and adds new long videos (Shorts are skipped) to the guide pages (first category of
 #    their page; move them if needed) and to docs/instagram/index*.md (a square tile per video).
 # The changes are committed straight to main, and the "ci" workflow is started to deploy the site (a
@@ -26,7 +26,7 @@ on:
       - 'docs/core/*.md'
       - 'data/guides/**'
   schedule:
-    - cron: '30 5 * * *'   # every day 05:30 UTC (09:00 Tehran)
+    - cron: '30 14 * * *'  # every day 14:30 UTC (18:00 Tehran): videos usually go live around 16:00 Tehran
   workflow_dispatch:
 
 permissions:
