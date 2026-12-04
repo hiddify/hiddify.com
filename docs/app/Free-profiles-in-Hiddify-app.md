@@ -9,7 +9,7 @@ title: Free profiles in the Hiddify app
 No server and no link yet? The Hiddify app has a few **free profiles** you can add with one tap. They are meant for emergencies: they are shared by many people and there is no guarantee that they work.
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.2). The list of free profiles is loaded from the internet, so it can change without an app update. The profiles shown depend on the **Region** you chose (Settings → Routing).
+    This page is for Hiddify app **5.9** (5.9.15). The list of free profiles is loaded from the internet, so it can change without an app update. The profiles shown depend on the **Region** you chose (Settings → Routing).
 
 ## Add a free profile
 

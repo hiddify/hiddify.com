@@ -12,7 +12,7 @@ The Hiddify app can put a second free tunnel, **WARP** or **Psiphon**, in front 
 - **Proxy unblocker**: your proxy is reached *through* WARP or Psiphon. Use it when your own (personal) proxy is filtered: the unblocker gets the connection past the filter.
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.2). The screenshots come from Android; the options are the same on every platform. For the free WARP profile itself, see [How to use WARP in the Hiddify app](How-to-use-WARP-on-Hiddify-App.md).
+    This page is for Hiddify app **5.9** (5.9.15). The screenshots come from Android; the options are the same on every platform. For the free WARP profile itself, see [How to use WARP in the Hiddify app](How-to-use-WARP-on-Hiddify-App.md).
 
 ## The quick way: Quick settings
 

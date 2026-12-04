@@ -11,7 +11,7 @@ This page shows you how to download and install Hiddify app on your phone or com
 Hiddify app is built on **sing-box** (the engine that makes the connections). It supports many protocols, including VLESS, VMess, Trojan, Reality, TUIC, Hysteria, WireGuard, AmneziaWG, Naive and SSH, and it accepts sing-box, V2ray, Clash and Clash Meta subscription links. See the [full feature list](https://github.com/hiddify/hiddify-app/blob/main/README.md) on GitHub.
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.2), a pre-release for now. The download links below always give you the latest version. The store versions (Google Play, App Store, Microsoft Store) may still be on the stable version 5.5.5 for a while.
+    This page is for Hiddify app **5.9** (5.9.15), the current stable version. The download links below always give you the latest version. The store versions (Google Play, App Store, Microsoft Store) can take a few days to get a new version.
 
 ## Before you start
 

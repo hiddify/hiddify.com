@@ -9,7 +9,7 @@ title: Router mode of the Hiddify app on Linux
 **Router mode** turns a Linux computer that routes a network (a gateway, a mini PC between your modem and your Wi-Fi, a Raspberry Pi-like box) into a transparent proxy for every device behind it. Phones, TVs, consoles and IoT devices all go through Hiddify with no app and no settings on them.
 
 !!! note "Written for Hiddify app 5.9"
-    Router mode is new in Hiddify app **5.9** (5.9.2) and exists only on **Linux**. On a router with OpenWrt, use [Hiddify Core on OpenWrt](How-to-use-HiddifyCli-on-OpenWrt.md) instead; on a Linux server with no screen, see the [core's router mode](/core/).
+    Router mode is new in Hiddify app **5.9** (5.9.15) and exists only on **Linux**. On a router with OpenWrt, use [Hiddify Core on OpenWrt](How-to-use-HiddifyCli-on-OpenWrt.md) instead; on a Linux server with no screen, see the [core's router mode](/core/).
 
 ## What it covers
 

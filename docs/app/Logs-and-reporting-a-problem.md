@@ -9,7 +9,7 @@ title: Logs and reporting a problem in the Hiddify app
 When something does not work, the logs say why. This page shows where they are, how to save them, and how to send a report to the Hiddify developers without your servers or passwords in it.
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.2). The screenshots come from Android. On computers the Logs page is in the sidebar.
+    This page is for Hiddify app **5.9** (5.9.15). The screenshots come from Android. On computers the Logs page is in the sidebar.
 
 ## The Logs page
 

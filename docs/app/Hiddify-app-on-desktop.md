@@ -9,7 +9,7 @@ title: The Hiddify app on Windows, macOS and Linux
 On Windows, macOS and Linux, the Hiddify app works like on a phone, with a few things of its own: how it sends your traffic (VPN or system proxy), the administrator permission that VPN mode needs once, the tray icon, and starting with your computer.
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.6). To install the app, see [How to install the Hiddify app](How-to-install-Hiddify-app.md). On a computer the menu is a sidebar on the left (**Home**, **Profiles**, **Settings**, **Logs**, **About**) instead of the tabs at the bottom.
+    This page is for Hiddify app **5.9** (5.9.15). To install the app, see [How to install the Hiddify app](How-to-install-Hiddify-app.md). On a computer the menu is a sidebar on the left (**Home**, **Profiles**, **Settings**, **Logs**, **About**) instead of the tabs at the bottom.
 
 
 <img width=640 alt="The Hiddify app on a computer (Linux)" src="/assets/app/Hiddify-app-on-desktop/en-home.webp" style="display:block;margin:0 auto">

@@ -9,7 +9,7 @@ title: Import, export and reset settings, and edit a profile in the Hiddify app
 This page shows how to save all your Hiddify app settings to a file (to move them to another device, or to keep a copy), how to bring them back or reset them, and how to edit a profile.
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.2). The screenshots come from Android; the menus are the same on every platform.
+    This page is for Hiddify app **5.9** (5.9.15). The screenshots come from Android; the menus are the same on every platform.
 
 ## Export your settings
 

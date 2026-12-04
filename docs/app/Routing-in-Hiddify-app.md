@@ -14,7 +14,7 @@ Routing decides which traffic goes through the proxy, which goes straight to the
 </figure>
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.2). The screenshots come from Android. Everything on this page is the same on every platform.
+    This page is for Hiddify app **5.9** (5.9.15). The screenshots come from Android. Everything on this page is the same on every platform.
 
 ## Open the routing settings
 

@@ -9,7 +9,7 @@ title: The Hiddify app on Android TV
 Typing a long subscription link with a TV remote is slow. Since version 5.9, the Hiddify app on Android TV can take the link from your phone instead: scan a code on the TV, paste the link on your phone, and import it on the TV.
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.6) on Android TV and Google TV. The TV uses the Android app: see [How to install the Hiddify app](How-to-install-Hiddify-app.md). On the TV the menu is a sidebar on the left: **Home**, **Settings**, **Logs**, **About** (and **Profiles** once you have added a profile).
+    This page is for Hiddify app **5.9** (5.9.15) on Android TV and Google TV. The TV uses the Android app: see [How to install the Hiddify app](How-to-install-Hiddify-app.md). On the TV the menu is a sidebar on the left: **Home**, **Settings**, **Logs**, **About** (and **Profiles** once you have added a profile).
 
 ## Add a profile from your phone
 

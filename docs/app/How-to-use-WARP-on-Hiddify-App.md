@@ -5,7 +5,7 @@ This page explains how to use Cloudflare **WARP** in Hiddify app: the easy ways 
 **WARP** is a free VPN service from Cloudflare. It is based on **WireGuard**, a fast and simple VPN protocol. Hiddify app creates a WARP account for you and can add "noise" (extra fake packets) so that WARP traffic is harder for filters to detect and block.
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.6). Older versions had a separate `WARP` page in the settings, with a `Detour mode`; in the current versions WARP is part of `Chain`, described below.
+    This page is for Hiddify app **5.9** (5.9.15). Older versions had a separate `WARP` page in the settings, with a `Detour mode`; in the current versions WARP is part of `Chain`, described below.
 
 ## Before you start
 
@@ -78,7 +78,7 @@ The `Proxy unblocker` layer has more options, because it has to get past the fil
 ## The advanced way: write your own WARP config
 
 !!! note
-    The `warp://` link still works in 5.9.6. Add it with `Clipboard`; the `Manually` form only takes http(s) subscription links and says "Invalid URL" for a `warp://` link.
+    The `warp://` link still works in 5.9.15. Add it with `Clipboard`; the `Manually` form only takes http(s) subscription links and says "Invalid URL" for a `warp://` link.
 
 You can build a `warp://` link yourself and add it to the app like any other config (copy it, then tap `+` and `Clipboard`). The parts of the link are explained below.
 

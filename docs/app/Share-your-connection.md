@@ -9,7 +9,7 @@ title: Share your Hiddify connection (local proxy and network sharing)
 Besides the VPN, the Hiddify app opens a **local proxy** that other apps on the same device can use, and it can **share** the connection with other devices on your home Wi-Fi: a laptop, a TV, a game console. These options are in **Settings → Inbound**.
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.6). Each picture has a **Phone** and a **Computer** tab; the options are the same, computers have a few extra ports.
+    This page is for Hiddify app **5.9** (5.9.15). Each picture has a **Phone** and a **Computer** tab; the options are the same, computers have a few extra ports.
 
 ## Turn sharing on quickly
 

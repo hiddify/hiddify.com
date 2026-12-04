@@ -23,7 +23,7 @@ A few words you will see on this page:
 - **Proxy**: one server in your profile that your traffic can go through.
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.2). Version 5.9 is a pre-release for now; the stable version 5.5.5 does not have every feature on this page yet. The screenshots come from Android. On iPhone and on computers the steps are the same, but some screens look a little different.
+    This page is for Hiddify app **5.9** (5.9.15), the current stable version. The screenshots come from Android. On iPhone and on computers the steps are the same, but some screens look a little different.
 
 ## Add a profile to the app
 
@@ -244,7 +244,7 @@ This is the same command the password prompt runs. It is useful when no password
 **With the AppImage:** open a terminal and run the app with `sudo`. This example is for the AppImage in your `Downloads` folder; change the path if your file is somewhere else:
 
 ```bash
-sudo ~/Downloads/Hiddify-Linux-x64-AppImage.AppImage
+sudo ~/Downloads/Hiddify-Linux-x64.AppImage
 ```
 
 </details>

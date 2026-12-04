@@ -7,7 +7,7 @@ title: URL scheme in Hiddify app
 This page is for people who make subscription links, panels or bots for the Hiddify app: the links that open the app, what a subscription may contain, and the headers and link parameters the app reads.
 
 !!! info "Written for Hiddify app 5.9"
-    Everything on this page was checked against the code of Hiddify app 5.9.2 and the Hiddify Core it ships with.
+    Everything on this page was checked against the code of Hiddify app 5.9.15 and the Hiddify Core it ships with.
 
 ## Links that open the app { #download-configuration }
 

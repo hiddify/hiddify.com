@@ -9,7 +9,7 @@ title: DNS and TLS tricks in the Hiddify app
 This page explains **Settings → DNS** and **Settings → TLS tricks**. The defaults work for most people: change these only when a site does not open or your connection is blocked.
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.2). The screenshots come from Android; the options are the same on every platform.
+    This page is for Hiddify app **5.9** (5.9.15). The screenshots come from Android; the options are the same on every platform.
 
 ## DNS
 
