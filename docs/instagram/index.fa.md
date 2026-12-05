@@ -27,12 +27,17 @@ headless: true
     <!-- Post Grid Section -->
     <h1>پست‌های اینستاگرام</h1>
     <div class="grid">
+      <a href="https://www.youtube.com/watch?v=xgbRr1Ks9RY" target="_blank" class="post" title="Hiddify Routing Settings 🧭 Which sites and apps use the VPN? (Android, iPhone, Windows, Mac, Linux)">
+        <figure markdown="span">
+          <img src="/instagram/img/yt/xgbRr1Ks9RY.webp" alt="Hiddify Routing Settings 🧭 Which sites and apps use the VPN? (Android, iPhone, Windows, Mac, Linux)" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=7uBMQ9tx334" target="_blank" class="post" title="تنظیمات مسیریابی در هیدیفای 🧭 کدوم سایت و برنامه از فیلترشکن بره؟ اندروید، آیفون، ویندوز، مک، لینوکس">
         <figure markdown="span">
           <img src="/instagram/img/yt/7uBMQ9tx334.webp" alt="تنظیمات مسیریابی در هیدیفای 🧭 کدوم سایت و برنامه از فیلترشکن بره؟ اندروید، آیفون، ویندوز، مک، لینوکس" loading="lazy" decoding="async">
         </figure>
       </a>
-      <a href="https://www.youtube.com/watch?v=7L-qrI77fNg" target="_blank" class="post" title="Hiddify Extra security &amp; Proxy unblocker 🛡️ Which one should you turn on?">
+<a href="https://www.youtube.com/watch?v=7L-qrI77fNg" target="_blank" class="post" title="Hiddify Extra security &amp; Proxy unblocker 🛡️ Which one should you turn on?">
         <figure markdown="span">
           <img src="/instagram/img/yt/7L-qrI77fNg.webp" alt="Hiddify Extra security &amp; Proxy unblocker 🛡️ Which one should you turn on?" loading="lazy" decoding="async">
         </figure>
