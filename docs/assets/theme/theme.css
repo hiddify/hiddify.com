@@ -140,17 +140,23 @@ body[data-md-color-scheme]{background:var(--md-default-bg-color) !important;back
 
 /* narrower screens: the menu moves into the drawer, like the homepage's menu button */
 @media (max-width:1180px){
-  .hx-top__nav,.hx-ic--ai,.hx-lang{display:none}
+  .hx-top__nav{display:none}
   .hx-top__tools{margin-inline-start:auto}
   .hx-top__burger{display:block}
   .hx-top__in{gap:.8em}
 }
 @media (max-width:560px){
   .hx-stars{display:none}
-  .hx-fs button{padding-inline:.45em}
+  .hx-top__tools{gap:.15em}
+  .hx-ic,.hx-pal label.md-header__button{width:34px;height:34px}
+  .hx-fs button{padding-inline:.4em;height:28px;line-height:28px}
+  .hx-lang{padding-inline:.4em;gap:.2em}
+  .hx-lang svg{display:none}
+  .hx-top__burger{width:38px;margin-inline-start:-.2em}
   .hx-top__in{--hx-top-h:56px;padding:0 1em}
-  .hx-cta{padding:0 .9em}
 }
+/* the narrowest phones: the mark without the word, so every tool stays in the bar */
+@media (max-width:400px){.hx-top__brand span{display:none}.hx-top__in{padding:0 .7em}}
 
 /* the site menu inside the drawer: the brand at its top in the homepage's colours */
 .md-nav--primary .md-nav__title[for=__drawer]{background:var(--hx-surface) !important;color:var(--md-default-fg-color) !important;font-weight:800}
@@ -171,7 +177,7 @@ body[data-md-color-scheme]{background:var(--md-default-bg-color) !important;back
 .md-nav__link--active,.md-nav__item .md-nav__link--active{color:var(--md-primary-fg-color) !important;font-weight:700}
 
 /* when the bar's row does not fit (long menu, larger text), it takes the narrow form (theme.js) */
-.hx-compact .hx-top__nav,.hx-compact .hx-ic--ai,.hx-compact .hx-lang{display:none}
+.hx-compact .hx-top__nav,.hx-compact .hx-stars{display:none}
 .hx-compact .hx-top__tools{margin-inline-start:auto}
 .hx-compact .hx-top__burger{display:block}
 
@@ -205,3 +211,16 @@ body[data-md-color-scheme]{background:var(--md-default-bg-color) !important;back
 .hx-foot__lang{display:inline-flex;align-items:center;gap:.35em;font-weight:700;color:var(--hx-foot-fg) !important}
 .hx-foot__lang svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8}
 @media (max-width:600px){.hx-foot__row{flex-direction:column;align-items:flex-start;gap:.25em}.hx-foot__row b{min-width:0}}
+
+/* ---------- side list: the groups ("branches") stand apart from the articles ----------
+   A group is a tinted row with its own colour; the open group keeps its name pinned under the list's
+   title while you scroll through its articles, so you always see which group you are in. */
+.md-nav--primary .md-nav__item--nested>.md-nav__link{font-weight:800;color:var(--md-default-fg-color);background:color-mix(in srgb,var(--md-primary-fg-color) 7%,transparent);
+  border-radius:10px;padding:.42em .6em;margin:.35em 0 .15em}
+.md-nav--primary .md-nav__item--nested>.md-nav__toggle:checked~.md-nav__link{color:var(--md-primary-fg-color);background:color-mix(in srgb,var(--md-primary-fg-color) 12%,var(--md-default-bg-color))}
+@media screen and (min-width:76.25em){
+  .md-nav--primary .md-nav[data-md-level="1"]>.md-nav__list>.md-nav__item--nested>.md-nav__toggle:checked~.md-nav__link{
+    position:sticky;top:1.3rem;z-index:2;box-shadow:0 -.3rem 0 0 var(--md-default-bg-color),0 .45rem 0 0 var(--md-default-bg-color)}
+}
+/* the group's own first entry repeats its name: shown as "overview" text weight, not as a second heading */
+.md-nav--primary .md-nav__item--nested .md-nav>.md-nav__list>.md-nav__item:first-child>.md-nav__link:not(.md-nav__link--active){color:var(--md-default-fg-color--light)}
