@@ -48,7 +48,14 @@ def on_pages():
             for lang in ('fa', 'en'):
                 ids.update(c.get('videos', {}).get(lang) or [])
         ids.update((d.get('legacy') or {}).get('videos') or [])
+    ids.update(skipped())
     return ids
+
+
+def skipped():
+    """Videos that must never go on a guide page (data/guides/videos_skip.yml), e.g. the channel trailer."""
+    p = os.path.join(DATA, 'videos_skip.yml')
+    return set(yaml.safe_load(open(p, encoding='utf-8')) or []) if os.path.exists(p) else set()
 
 
 def prepend(page, lang, vid):
