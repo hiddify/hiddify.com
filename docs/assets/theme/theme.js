@@ -3,6 +3,7 @@
 (function () {
   var root = document.documentElement;
   var isFa = (root.lang || '').indexOf('fa') === 0;
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
 
   // ---- the bar takes the narrow form (menu button) when its row overflows
   var bar = document.querySelector('.hx-top__in');
@@ -32,8 +33,13 @@
     });
   });
 
+  // ---- the copyright's last year follows the visitor's clock, so it never goes stale between builds
+  var y = new Date().getFullYear();
+  document.querySelectorAll('[data-year]').forEach(function (e) {
+    if (y > 2025) e.textContent = isFa ? fa(y) : String(y);
+  });
+
   // ---- GitHub stars (read once per visit; without it the pill shows only the GitHub mark)
-  function fa(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
   function show(v) {
     var m = String(v).toUpperCase().replace(/,/g, '').match(/^([\d.]+)\s*([KM])?$/);
     if (!m) return;

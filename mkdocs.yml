@@ -3,7 +3,7 @@ site_author: Hiddify.com
 site_url: 'https://hiddify.com/'
 repo_url: https://github.com/hiddify/Hiddify-Next
 repo_name: hiddify/Hiddify-Next
-copyright: Copyright &copy; 2024 Hiddify
+copyright: Copyright &copy; 2022–present Hiddify   # the footer shows 2022–<this year> (overrides/partials/footer.html)
 site_description: The proxy manager platform.
 remote_branch: docs
 edit_uri: https://github.com/hiddify/hiddify.com/edit/main/docs/

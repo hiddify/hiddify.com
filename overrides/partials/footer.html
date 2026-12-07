@@ -1,56 +1,80 @@
-{#- Footer in the homepage's style (homepage/src/partials/eco.html .eco__foot), on the night colour.
-    The links are the same as the footer before it. -#}
+{#- One footer for the whole site, in the homepage's dark style.
+    Top: who we are and where to follow us (icons with their names). Middle: four plain columns, open, no
+    folding. Bottom: copyright (its last year is the build's year, and the script keeps it current), language,
+    back to top. -#}
 {% set fa = config.theme.language == "fa" %}
 {% set pre = "/fa/" if fa else "/" %}
+{% set ns = namespace(y=build_date_utc.year|string) %}
+{% if fa %}{% for d in "0123456789" %}{% set ns.y = ns.y | replace(d, "۰۱۲۳۴۵۶۷۸۹"[loop.index0]) %}{% endfor %}{% endif %}
 <footer class="md-footer hx-foot">
   <div class="hx-foot__in">
     <div class="hx-foot__top">
       <div class="hx-foot__about">
-        <a class="hx-foot__brand" href="{{ pre }}"><svg aria-hidden="true"><use href="#hd-mark"/></svg><span>{{ "هیدیفای" if fa else "Hiddify" }}</span><em>{{ "راهکار آزادی اینترنت" if fa else "Internet freedom solution" }}</em></a>
-        <p>{{ "برای اطمینان از دسترسی آسان به اینترنت بدون محدودیت با یک ابزار قدرتمند و حرفه‌ای ضد سانسور، ما را در شبکه‌های اجتماعی دنبال کنید." if fa else "To ensure seamless access to an unrestricted internet experience with a powerful and professional anti-censorship tool, follow us on social media." }}</p>
+        <a class="hx-foot__brand" href="{{ pre }}"><svg aria-hidden="true"><use href="#hd-mark"/></svg><span>{{ "هیدیفای" if fa else "Hiddify" }}</span></a>
+        <p class="hx-foot__tag">{{ "راهکار آزادی اینترنت؛ رایگان، متن‌باز و بدون تبلیغ." if fa else "Internet freedom solution: free, open source and ad-free." }}</p>
       </div>
-      <div class="hx-foot__socs">
-          <a class="hx-foot__soc hx-foot__soc--github" href="https://github.com/hiddify" target="_blank" rel="noopener" aria-label="{{ 'گیت‌هاب هیدیفای' if fa else "Hiddify on GitHub" }}" title="{{ 'گیت‌هاب هیدیفای' if fa else "Hiddify on GitHub" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
-          <a class="hx-foot__soc hx-foot__soc--telegram" href="https://t.me/hiddify" target="_blank" rel="noopener" aria-label="{{ 'کانال تلگرام هیدیفای' if fa else "Hiddify's Telegram channel" }}" title="{{ 'کانال تلگرام هیدیفای' if fa else "Hiddify's Telegram channel" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
-          <a class="hx-foot__soc hx-foot__soc--youtube" href="https://youtube.com/@hiddify" target="_blank" rel="noopener" aria-label="{{ 'یوتیوب هیدیفای' if fa else "Hiddify on YouTube" }}" title="{{ 'یوتیوب هیدیفای' if fa else "Hiddify on YouTube" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
-          <a class="hx-foot__soc hx-foot__soc--instagram" href="https://instagram.com/hiddify_com" target="_blank" rel="noopener" aria-label="{{ 'اینستاگرام هیدیفای' if fa else "Hiddify on Instagram" }}" title="{{ 'اینستاگرام هیدیفای' if fa else "Hiddify on Instagram" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hx-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFD600"/><stop offset=".35" stop-color="#FF7A00"/><stop offset=".6" stop-color="#FF0069"/><stop offset=".85" stop-color="#D300C5"/><stop offset="1" stop-color="#7638FA"/></linearGradient></defs><path fill="url(#hx-ig)" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913a5.885 5.885 0 0 0 1.384 2.126A5.868 5.868 0 0 0 4.14 23.37c.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558a5.898 5.898 0 0 0 2.126-1.384 5.86 5.86 0 0 0 1.384-2.126c.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913a5.89 5.89 0 0 0-1.384-2.126A5.847 5.847 0 0 0 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227a3.81 3.81 0 0 1-.899 1.382 3.744 3.744 0 0 1-1.38.896c-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421a3.716 3.716 0 0 1-1.379-.899 3.644 3.644 0 0 1-.9-1.38c-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 1 0 0-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg></a>
-          <a class="hx-foot__soc hx-foot__soc--x" href="https://x.com/hiddify_com" target="_blank" rel="noopener" aria-label="{{ 'هیدیفای در ایکس' if fa else "Hiddify on X" }}" title="{{ 'هیدیفای در ایکس' if fa else "Hiddify on X" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a>
+      <div class="hx-foot__follow">
+        <p>{{ "خبرها و نسخه‌های تازه را از این‌جا دنبال کنید" if fa else "Follow news and new versions" }}</p>
+        <div class="hx-foot__socs">
+          <a class="hx-foot__soc hx-foot__soc--github" href="https://github.com/hiddify" target="_blank" rel="noopener" aria-label="{{ 'گیت‌هاب هیدیفای' if fa else "Hiddify on GitHub" }}" title="{{ 'گیت‌هاب هیدیفای' if fa else "Hiddify on GitHub" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg><span>{{ "گیت‌هاب" if fa else "GitHub" }}</span></a>
+          <a class="hx-foot__soc hx-foot__soc--telegram" href="https://t.me/hiddify" target="_blank" rel="noopener" aria-label="{{ 'کانال تلگرام هیدیفای' if fa else "Hiddify's Telegram channel" }}" title="{{ 'کانال تلگرام هیدیفای' if fa else "Hiddify's Telegram channel" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>{{ "تلگرام" if fa else "Telegram" }}</span></a>
+          <a class="hx-foot__soc hx-foot__soc--youtube" href="https://youtube.com/@hiddify" target="_blank" rel="noopener" aria-label="{{ 'یوتیوب هیدیفای' if fa else "Hiddify on YouTube" }}" title="{{ 'یوتیوب هیدیفای' if fa else "Hiddify on YouTube" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span>{{ "یوتیوب" if fa else "YouTube" }}</span></a>
+          <a class="hx-foot__soc hx-foot__soc--instagram" href="https://instagram.com/hiddify_com" target="_blank" rel="noopener" aria-label="{{ 'اینستاگرام هیدیفای' if fa else "Hiddify on Instagram" }}" title="{{ 'اینستاگرام هیدیفای' if fa else "Hiddify on Instagram" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="hx-ig" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFD600"/><stop offset=".35" stop-color="#FF7A00"/><stop offset=".6" stop-color="#FF0069"/><stop offset=".85" stop-color="#D300C5"/><stop offset="1" stop-color="#7638FA"/></linearGradient></defs><path fill="url(#hx-ig)" d="M12 0C8.74 0 8.333.015 7.053.072 5.775.132 4.905.333 4.14.63c-.789.306-1.459.717-2.126 1.384S.935 3.35.63 4.14C.333 4.905.131 5.775.072 7.053.012 8.333 0 8.74 0 12s.015 3.667.072 4.947c.06 1.277.261 2.148.558 2.913a5.885 5.885 0 0 0 1.384 2.126A5.868 5.868 0 0 0 4.14 23.37c.766.296 1.636.499 2.913.558C8.333 23.988 8.74 24 12 24s3.667-.015 4.947-.072c1.277-.06 2.148-.262 2.913-.558a5.898 5.898 0 0 0 2.126-1.384 5.86 5.86 0 0 0 1.384-2.126c.296-.765.499-1.636.558-2.913.06-1.28.072-1.687.072-4.947s-.015-3.667-.072-4.947c-.06-1.277-.262-2.149-.558-2.913a5.89 5.89 0 0 0-1.384-2.126A5.847 5.847 0 0 0 19.86.63c-.765-.297-1.636-.499-2.913-.558C15.667.012 15.26 0 12 0zm0 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227a3.81 3.81 0 0 1-.899 1.382 3.744 3.744 0 0 1-1.38.896c-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421a3.716 3.716 0 0 1-1.379-.899 3.644 3.644 0 0 1-.9-1.38c-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06l.045.03zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 1 0 0-12.324zM12 16c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4zm7.846-10.405a1.441 1.441 0 0 1-2.88 0 1.44 1.44 0 0 1 2.88 0z"/></svg><span>{{ "اینستاگرام" if fa else "Instagram" }}</span></a>
+          <a class="hx-foot__soc hx-foot__soc--x" href="https://x.com/hiddify_com" target="_blank" rel="noopener" aria-label="{{ 'هیدیفای در ایکس' if fa else "Hiddify on X" }}" title="{{ 'هیدیفای در ایکس' if fa else "Hiddify on X" }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg><span>{{ "ایکس" if fa else "X" }}</span></a>
         </div>
+      </div>
     </div>
     <div class="hx-foot__cols">
       <div class="hx-foot__col">
-        <h2>{{ "دانلود اپ هیدیفای" if fa else "Get Hiddify app" }}</h2>
+        <h2>{{ "دریافت اپ هیدیفای" if fa else "Get the Hiddify app" }}</h2>
         <ul>
-          <li><a href="https://app.hiddify.com/ios" target="_blank" rel="noopener">{{ "iOS" if fa else "iOS" }}</a></li>
+          <li><a href="{{ pre }}app/How-to-install-Hiddify-app/">{{ "نصب اپ، قدم به قدم" if fa else "Install the app, step by step" }}</a></li>
           <li><a href="https://app.hiddify.com/play" target="_blank" rel="noopener">{{ "اندروید" if fa else "Android" }}</a></li>
+          <li><a href="https://app.hiddify.com/ios" target="_blank" rel="noopener">{{ "آیفون و آیپد" if fa else "iPhone and iPad" }}</a></li>
           <li><a href="https://app.hiddify.com/windows" target="_blank" rel="noopener">{{ "ویندوز" if fa else "Windows" }}</a></li>
-          <li><a href="https://app.hiddify.com/mac" target="_blank" rel="noopener">{{ "مک‌اواس" if fa else "macOS" }}</a></li>
+          <li><a href="https://app.hiddify.com/mac" target="_blank" rel="noopener">{{ "مک" if fa else "macOS" }}</a></li>
           <li><a href="https://app.hiddify.com/linux" target="_blank" rel="noopener">{{ "لینوکس" if fa else "Linux" }}</a></li>
         </ul>
       </div>
       <div class="hx-foot__col">
-        <h2>{{ "نصب هیدیفای‌منیجر" if fa else "Setup HiddifyManager" }}</h2>
+        <h2>{{ "راه‌اندازی هیدیفای‌منیجر" if fa else "Set up Hiddify Manager" }}</h2>
         <ul>
-          <li><a href="{{ pre }}manager/installation-and-setup/guide/">{{ "راهنمای اصلی" if fa else "Main Guide" }}</a></li>
+          <li><a href="{{ pre }}manager/installation-and-setup/guide/">{{ "راهنمای نصب" if fa else "Install guide" }}</a></li>
+          <li><a href="{{ pre }}manager/installation-and-setup/Install-Hiddify-using-Docker/">{{ "نصب با داکر" if fa else "Install with Docker" }}</a></li>
           <li><a href="{{ pre }}manager/installation-and-setup/Quick-installation-on-Hetzner-Servers/">{{ "هتزنر" if fa else "Hetzner" }}</a></li>
           <li><a href="{{ pre }}manager/installation-and-setup/Quick-Installation-on-Oracle-Cloud/">{{ "اوراکل" if fa else "Oracle" }}</a></li>
           <li><a href="{{ pre }}manager/installation-and-setup/Quick-installation-on-Vultr-Servers/">{{ "والتر" if fa else "Vultr" }}</a></li>
           <li><a href="{{ pre }}manager/installation-and-setup/Quick-Installation-on-OVH-Servers/">{{ "OVH" if fa else "OVH" }}</a></li>
           <li><a href="{{ pre }}manager/installation-and-setup/Quick-Installation-on-Microsoft-Azure/">{{ "آژور" if fa else "Azure" }}</a></li>
-          <li><a href="{{ pre }}manager/installation-and-setup/Install-Hiddify-using-Docker/">{{ "داکر" if fa else "Docker" }}</a></li>
         </ul>
       </div>
       <div class="hx-foot__col">
-        <h2>{{ "پشتیبانی" if fa else "Support" }}</h2>
+        <h2>{{ "یاد بگیرید" if fa else "Learn" }}</h2>
         <ul>
-          <li><a href="https://t.me/hiddify" target="_blank" rel="noopener">{{ "عضویت در گروه تلگرام" if fa else "Join Telegram Group" }}</a></li>
-          <li><a href="https://youtube.com/@hiddify" target="_blank" rel="noopener">{{ "عضویت در کانال یوتیوب" if fa else "Subscribe To YouTube" }}</a></li>
+          <li><a href="{{ pre }}app/">{{ "راهنمای اپ" if fa else "App Guide" }}</a></li>
+          <li><a href="{{ pre }}manager/">{{ "راهنمای منیجر" if fa else "Manager Guide" }}</a></li>
+          <li><a href="{{ pre }}core/">{{ "راهنمای هسته" if fa else "Core Guide" }}</a></li>
+          <li><a href="{{ pre }}blog/">{{ "بلاگ" if fa else "Blog" }}</a></li>
+          <li><a href="https://youtube.com/@hiddify" target="_blank" rel="noopener">{{ "ویدیوهای آموزشی" if fa else "Video tutorials" }}</a></li>
+        </ul>
+      </div>
+      <div class="hx-foot__col">
+        <h2>{{ "ما و شما" if fa else "Us and you" }}</h2>
+        <ul>
+          <li><a href="https://t.me/hiddify" target="_blank" rel="noopener">{{ "گروه تلگرام" if fa else "Telegram group" }}</a></li>
           <li><a href="{{ pre }}donation-and-support/">{{ "پشتیبانی و حمایت مالی" if fa else "Donation and support" }}</a></li>
           <li><a href="{{ pre }}about-us/">{{ "درباره ما" if fa else "About us" }}</a></li>
           <li><a href="{{ pre }}privacy-policy/">{{ "حریم شخصی" if fa else "Privacy Policy" }}</a></li>
+          <li><a href="https://github.com/hiddify" target="_blank" rel="noopener">{{ "کد متن‌باز در گیت‌هاب" if fa else "Open source on GitHub" }}</a></li>
         </ul>
       </div>
     </div>
-    <p class="hx-foot__copy">{{ config.copyright }}</p>
+    <div class="hx-foot__bar">
+      <p class="hx-foot__copy">© {{ "۲۰۲۲" if fa else "2022" }}–<span data-year>{{ ns.y }}</span> {{ "هیدیفای" if fa else "Hiddify" }}</p>
+      <div class="hx-foot__bar-end">
+        {% for alt in (config.extra.alternate or []) if alt.lang != config.theme.language %}{% if loop.first %}<a class="hx-foot__lang" href="{{ alt.link | url }}" hreflang="{{ alt.lang }}" lang="{{ alt.lang }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-3 3-3 14 0 17M12 3.5c3 3 3 14 0 17"/></svg>{{ "English" if fa else "فارسی" }}</a>{% endif %}{% endfor %}
+        <a class="hx-foot__up" href="#">{{ "بالای صفحه" if fa else "Back to top" }}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
+      </div>
+    </div>
   </div>
 </footer>
