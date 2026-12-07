@@ -11,20 +11,21 @@ headless: true
 
 <link rel="stylesheet" href="/instagram/styles.css">
  <div class="instagram">
-    <!-- Profile Section -->
-    <div class="profile-section">
-      <div class="profile-picture">
-        <img src="/instagram/img/HiddifyLogo.jpg" alt="Profile Picture">
-     
- </div>
-      <div class="profile-info">
-        
-        <p class="bio">Hiddify, Internet Freedom Solution</p>
-        <a href="https://instagram.com/hiddify_com" class="website-link" target="_blank">Instagram Page</a>
-      </div>
-    </div>
-    <!-- Post Grid Section -->
-    <h1>Instagram Posts</h1>
+    <!-- Link-in-bio header: who we are and the four things people come for (styles.css, ig.js) -->
+    <header class="ig-hero">
+      <img class="ig-hero__logo" src="/instagram/img/HiddifyLogo.jpg" alt="" width="96" height="96">
+      <p class="ig-hero__name">Hiddify</p>
+      <p class="ig-hero__tag">Internet freedom solution: free, open source and ad-free</p>
+      <nav class="ig-links">
+        <a class="ig-link ig-link--main" data-get-app href="/app/How-to-install-Hiddify-app/"><span class="ig-link__ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg></span><span><b>Get the Hiddify app</b><small data-get-app-os>Free, for every device</small></span></a>
+        <a class="ig-link" href="/manager/installation-and-setup/guide/"><span class="ig-link__ic ig-link__ic--mgr"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6.5" rx="2"/><rect x="4" y="13.5" width="16" height="6.5" rx="2"/><path d="M8 7.25h.01M8 16.75h.01"/></svg></span><span><b>Your own server with Hiddify Manager</b><small>Step-by-step install guide</small></span></a>
+        <a class="ig-link" href="https://t.me/hiddify" target="_blank" rel="noopener"><span class="ig-link__ic ig-link__ic--tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></span><span><b>Telegram channel</b><small>News and new versions</small></span></a>
+        <a class="ig-link" href="https://youtube.com/@hiddify" target="_blank" rel="noopener"><span class="ig-link__ic ig-link__ic--yt"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M10 15.5v-7l6 3.5z"/></svg></span><span><b>Hiddify on YouTube</b><small>All video tutorials</small></span></a>
+      </nav>
+    </header>
+    <!-- Videos: tiles below are added by tools/instagram_page.py; the chips are made by ig.js -->
+    <h1 class="ig-h">Video tutorials</h1>
+    <div class="ig-chips" hidden></div>
     <div class="grid">
       <a href="https://www.youtube.com/watch?v=xgbRr1Ks9RY" target="_blank" class="post" title="Hiddify Routing Settings 🧭 Which sites and apps use the VPN? (Android, iPhone, Windows, Mac, Linux)">
         <figure markdown="span">
@@ -520,3 +521,4 @@ headless: true
       </a>
     </div>
   </div>
+<script src="/instagram/ig.js" defer></script>
