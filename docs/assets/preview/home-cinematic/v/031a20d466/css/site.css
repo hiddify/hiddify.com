@@ -1002,6 +1002,50 @@ html:not(.intro-seen) body{overflow:hidden}
 /* short wide windows: the GitHub mark follows the other chips' smaller icons */
 @media (min-width:861px) and (max-height:680px){.desktop__os li.desktop__gh svg{width:16px;height:16px}}
 
+/* ===== desktop-sbar ===== */
+/* The status bar of the phones that show a screenshot of the app (the app chapter, the cross chapter, the manager):
+   the screenshots' own bar is erased (tools/phone-fit.py) and the frame draws the one of its own system, sized and
+   placed as on the real phone, its line centred on the island / camera hole of the frame. Sizes in cqw of the screen.
+   iPhone numbers from the hero phone (iPhone 18 Pro Max, 440 pt wide): time 17 pt at 52 pt from the edge. */
+.sbar{position:absolute;z-index:2;inset:0 0 auto 0;height:calc(var(--sb-c,7.3cqw) * 2);display:flex;align-items:center;justify-content:space-between;
+  pointer-events:none;color:#000}
+.sbar b{font:600 3.86cqw/1 -apple-system,'SF Pro Text','Helvetica Neue',Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.sbar__sys{display:flex;align-items:center;gap:1.5cqw}
+.sbar__sys svg{height:2.84cqw;width:auto;fill:currentColor}
+.sbar__batt{position:relative;display:block;width:6.14cqw;height:2.95cqw;border-radius:1cqw;box-shadow:inset 0 0 0 .23cqw rgba(0,0,0,.4)}
+.sbar__batt::after{content:"";position:absolute;right:-.64cqw;top:.95cqw;width:.36cqw;height:1.05cqw;border-radius:0 .34cqw .34cqw 0;background:currentColor;opacity:.45}
+.sbar__batt i{position:absolute;inset:.45cqw;border-radius:.57cqw;background:currentColor}
+.sbar--ios{padding:0 7.7cqw 0 11.8cqw}
+/* Android (Pixel-like): smaller medium-weight clock near the corner, filled Wi-Fi / signal, a plain battery */
+.sbar--android{padding:0 6.6cqw 0 7.4cqw}
+.sbar--android b{font:500 3.5cqw/1 'Google Sans','Roboto',Inter,system-ui,sans-serif;letter-spacing:0}
+.sbar--android .sbar__sys{gap:1.1cqw}
+.sbar--android .sbar__sys svg{height:3.1cqw}
+.sbar--android .sbar__batt{width:5.4cqw;height:2.7cqw;border-radius:.7cqw;box-shadow:none;background:currentColor}
+.sbar--android .sbar__batt::after{opacity:1;right:-.5cqw;width:.4cqw}
+.sbar--android .sbar__batt i{display:none}
+.sbar--light{color:#fff}
+.sbar--light .sbar__batt{box-shadow:inset 0 0 0 .23cqw rgba(255,255,255,.5)}
+
+/* the app chapter's phone: the screen is the container, the island's centre is 2.8 % of the phone height below the
+   top of the screen = 6.44 % of the screen's width */
+.desktop__phone .mobile__screen,.mobile__screen{container-type:inline-size}
+.mobile__screen .sbar{--sb-c:6.44cqw}
+/* cross chapter, Android: the screenshot is the figure's content box; the camera hole's centre is 2.5 % of --h below
+   it = 5.77 % of its width */
+.cross__phone--android{container-type:inline-size}
+.cross__phone--android .sbar{--sb-c:5.77cqw;inset:calc(var(--h) * .014) calc(var(--h) * .014) auto;z-index:1}
+
+/* the manager's phone: an iPhone with the island and its status bar over the panel's blue header, the page below it
+   (safe area: 59 of 956 pt) */
+.manager__screen{position:relative;container-type:inline-size;aspect-ratio:390/844;overflow:hidden;border-radius:9.5% / 4.4%;padding-top:13.4%;
+  background:linear-gradient(90deg,#1d50d7,#2766e7 50%,#3c82f3)}
+.manager__phone .manager__screen img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:0}
+.manager__screen .sbar{--sb-c:6.7cqw}
+.manager__island{position:absolute;z-index:3;left:37.3%;top:3.3cqw;width:25.4%;height:6.9cqw;border-radius:999px;background:#05060a}
+.manager__screen .sbar{color:#fff}
+.manager__screen .sbar__batt{box-shadow:inset 0 0 0 .23cqw rgba(255,255,255,.55)}
+
 /* ===== cross ===== */
 .cross__stage{--h:clamp(250px,51svh,500px);display:grid;grid-template-rows:auto 1fr auto;
   background:radial-gradient(46% 40% at 22% 70%,rgba(18,200,255,.20),transparent 70%),radial-gradient(46% 40% at 80% 64%,rgba(122,47,247,.18),transparent 70%),
