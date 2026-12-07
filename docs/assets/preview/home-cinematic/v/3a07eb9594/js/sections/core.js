@@ -122,7 +122,7 @@ export default async function init(ctx, el) {
     el.classList.add('is-stills');
     // a flip-book of the same scene: only the two frames around the scroll position are in the page
     const imgs = [0, 1].map(() => { const im = new Image(); im.alt = ''; im.width = im.height = data.size; im.decoding = 'sync'; stillBox.appendChild(im); return im; });
-    const url = (i) => `v/026bdb7103/img/core-still-${i}.webp`;
+    const url = (i) => `v/3a07eb9594/img/core-still-${i}.webp`;
     stills = { data, imgs, url, shown: [-1, -1] };
     // fetch them all in the background, in order, so scrolling never waits for a frame
     let k = 0;
@@ -228,7 +228,7 @@ export default async function init(ctx, el) {
   if (q.webgl && !q.lite) {
     try {
       const { createScene } = await import('./core/scene.js');
-      scene = await createScene({ canvas, q, modelUrl: 'v/026bdb7103/model/core.glb' });
+      scene = await createScene({ canvas, q, modelUrl: 'v/3a07eb9594/model/core.glb' });
       scene.resize(W, H, q.dpr * qScale);
       threadHeight();
       el.classList.add('is-live');
@@ -265,7 +265,7 @@ export default async function init(ctx, el) {
       const { createScene } = await import('./core/scene.js');
       const c = document.createElement('canvas');
       const q2 = { ...q, tier: 'mid', reduced: true };
-      const sc = await createScene({ canvas: c, q: q2, modelUrl: 'v/026bdb7103/model/core.glb', still: true });
+      const sc = await createScene({ canvas: c, q: q2, modelUrl: 'v/3a07eb9594/model/core.glb', still: true });
       sc.resize(size, size, 1);
       const S2 = makeState(q2); const f2 = fitFor(size, size); S2.viewW = 4.1;
       const t2 = buildTimeline(gsap, S2, q2, f2);

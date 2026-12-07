@@ -42,6 +42,16 @@ LANGS = {"fa": {"dir": OUT, "up": ""}, "en": {"dir": OUT / "en", "up": "../"}}
 DIST = SRC.parent / "dist"
 SITE_ASSETS = "/assets/preview/home-cinematic/"
 SITE_SWITCH = {"fa": "/", "en": "/fa/"}
+# The English homepage sends a Persian reader to /fa/, as the old homepage did (overrides/partials/alternate.html,
+# still on every English docs page): browser language fa*, or the time zone of Iran / Afghanistan / Tajikistan, and
+# the visitor came from outside the site (a click on "English" inside the site stays in English). Same switches as
+# there: the cookie languagePreference and ?fo1rce_lang keep the English page. Runs first, before anything is drawn.
+TO_FA = """<script data-cfasync="false">(function(){try{
+var l=navigator.languages||[navigator.language],fa=false;for(var i=0;i<l.length;i++)if(/^fa/i.test(l[i]||''))fa=true;
+var z=Intl.DateTimeFormat().resolvedOptions().timeZone;if(['Asia/Tehran','Asia/Kabul','Asia/Dushanbe'].indexOf(z)>=0)fa=true;
+var r=document.referrer||'',inside=/^https?:\\/\\/([\\w-]+\\.)*hiddify\\.com(\\/|$)/i.test(r)||r.indexOf('.app.github.dev')>=0;
+if(fa&&!inside&&!/(^|; )languagePreference=/.test(document.cookie)&&location.href.indexOf('fo1rce_lang')<0)location.replace('/fa/'+location.search+location.hash);
+}catch(e){}})();</script>"""
 
 ASSET_DIRS = ("js", "vendor", "media", "img", "fonts", "model")
 # document-relative asset URLs: attributes in the HTML, and string literals in our own scripts
@@ -193,6 +203,8 @@ def page(lang, strings, pre, index, js_keys, site=False):
             parts.append(f"<!-- {name} -->\n" + text.strip())
     html = (SRC / "shell.html").read_text().replace("<!--PARTIALS-->", "\n\n".join(parts))
     html = fill(html, s, lang, used)
+    if site and lang == "en":
+        html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + TO_FA, 1)
     left = KEY.findall(html) or re.findall(r"\{\{[^}]*\}\}", html)
     if left:
         raise BuildError(f"unresolved placeholder(s) in the {lang} page: {left[:5]}")
