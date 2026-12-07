@@ -42,11 +42,11 @@ html{font-size:calc(125% * var(--hx-fs,1))}
   --md-code-bg-color:#f2f4ff;--md-code-fg-color:#2a3150;
   --md-footer-bg-color:var(--hx-night);--md-footer-bg-color--dark:#000;
   --hx-surface:#fff;--hx-line:rgba(69,95,233,.14);--hx-top-bg:rgba(255,255,255,.9);--hx-top-line:rgba(12,16,34,.07);
-  --hx-glow-a:rgba(69,95,233,.10);--hx-glow-b:rgba(122,47,247,.07);
+  --hx-glow-a:rgba(69,95,233,.10);--hx-glow-b:rgba(122,47,247,.07);--hx-glow-c:rgba(18,200,255,.05);
 }
 [data-md-color-scheme=slate]{
   --md-hue:230;
-  --md-default-bg-color:#06070e;
+  --md-default-bg-color:#0b0e1c;
   --md-default-fg-color:rgba(243,245,255,.9);--md-default-fg-color--light:rgba(169,176,201,.92);
   --md-default-fg-color--lighter:rgba(169,176,201,.5);--md-default-fg-color--lightest:rgba(160,175,255,.14);
   --md-typeset-color:var(--md-default-fg-color);
@@ -54,16 +54,28 @@ html{font-size:calc(125% * var(--hx-fs,1))}
   --md-primary-bg-color:#fff;
   --md-accent-fg-color:#9d7bff;--md-accent-fg-color--transparent:rgba(157,123,255,.12);
   --md-typeset-a-color:#8ea1ff;
-  --md-code-bg-color:#0f1324;--md-code-fg-color:#d9def5;
+  --md-code-bg-color:#151a38;--md-code-fg-color:#d9def5;
   --md-footer-bg-color:var(--hx-night);--md-footer-bg-color--dark:#000;
-  --hx-surface:var(--hx-night-2);--hx-line:rgba(160,175,255,.16);--hx-top-bg:rgba(5,6,11,.88);--hx-top-line:rgba(255,255,255,.07);
-  --hx-glow-a:rgba(69,95,233,.16);--hx-glow-b:rgba(122,47,247,.12);
+  --hx-surface:#121733;--hx-line:rgba(160,175,255,.16);--hx-top-bg:rgba(11,14,28,.78);--hx-top-line:rgba(255,255,255,.07);
+  --hx-glow-a:rgba(69,95,233,.34);--hx-glow-b:rgba(122,47,247,.26);--hx-glow-c:rgba(18,200,255,.10);
 }
 /* the page: a soft glow at the top, like the homepage's light / dark chapters (replaces the old picture) */
 body[data-md-color-scheme]{background:var(--md-default-bg-color) !important;background-image:none !important}
 .md-container{background:
   radial-gradient(60rem 26rem at 85% -6rem,var(--hx-glow-a),transparent 70%),
-  radial-gradient(48rem 22rem at 10% -4rem,var(--hx-glow-b),transparent 70%) no-repeat;}
+  radial-gradient(48rem 22rem at 10% -4rem,var(--hx-glow-b),transparent 70%),
+  radial-gradient(40rem 30rem at 50% 115%,var(--hx-glow-c),transparent 70%) no-repeat;}
+/* dark: the night of the homepage's dark chapters, not flat black — a deep navy that turns violet
+   at the top, a faint star-dust grid, and cards a step lighter than the page */
+[data-md-color-scheme=slate] .md-container{background:
+  radial-gradient(60rem 28rem at 85% -6rem,var(--hx-glow-a),transparent 70%),
+  radial-gradient(50rem 24rem at 8% -4rem,var(--hx-glow-b),transparent 70%),
+  radial-gradient(46rem 34rem at 50% 112%,var(--hx-glow-c),transparent 70%),
+  radial-gradient(rgba(160,175,255,.07) 1px,transparent 1.2px) 0 0/26px 26px,
+  linear-gradient(180deg,#0e1230 0,#0b0e1c 38rem) no-repeat;}
+[data-md-color-scheme=slate] .md-typeset .admonition,[data-md-color-scheme=slate] .md-typeset details,
+[data-md-color-scheme=slate] .md-typeset table:not([class]){border-color:rgba(160,175,255,.16);box-shadow:0 18px 40px -28px rgba(0,0,0,.8)}
+[data-md-color-scheme=slate] .md-nav__title{background:transparent !important;box-shadow:none !important}
 .md-main{background:none}
 
 /* the old announcement strip: its links are in the footer now */
