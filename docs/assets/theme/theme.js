@@ -1,0 +1,56 @@
+/* The top bar's tools on article pages (same behaviour as the homepage, homepage/src/js/main.js):
+   text size (kept as "hd-fs", shared with the homepage) and the GitHub stars of the organisation. */
+(function () {
+  var root = document.documentElement;
+  var isFa = (root.lang || '').indexOf('fa') === 0;
+
+  // ---- the bar takes the narrow form (menu button) when its row overflows
+  var bar = document.querySelector('.hx-top__in');
+  function fitBar() {
+    if (!bar) return;
+    root.classList.remove('hx-compact');
+    if (bar.scrollWidth > bar.clientWidth + 1) root.classList.add('hx-compact');
+  }
+  fitBar();
+  addEventListener('resize', fitBar);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBar);
+
+  // ---- text size
+  var STEPS = [90, 100, 110, 120, 130];
+  var at = 1;
+  try { var s = Number(localStorage.getItem('hd-fs')); if (STEPS.indexOf(s) >= 0) at = STEPS.indexOf(s); } catch (e) { /* private mode */ }
+  var btns = [].slice.call(document.querySelectorAll('[data-fs]'));
+  function paint() { btns.forEach(function (b) { b.disabled = Number(b.dataset.fs) < 0 ? at === 0 : at === STEPS.length - 1; }); }
+  function apply() { root.style.setProperty('--hx-fs', String(STEPS[at] / 100)); }
+  paint();
+  btns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      at = Math.min(STEPS.length - 1, Math.max(0, at + Number(b.dataset.fs)));
+      try { localStorage.setItem('hd-fs', String(STEPS[at])); } catch (e) { /* private mode */ }
+      apply(); paint();
+      dispatchEvent(new Event('resize'));
+    });
+  });
+
+  // ---- GitHub stars (read once per visit; without it the pill shows only the GitHub mark)
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+  function show(v) {
+    var m = String(v).toUpperCase().replace(/,/g, '').match(/^([\d.]+)\s*([KM])?$/);
+    if (!m) return;
+    var txt = isFa ? fa(m[1]).replace('.', '٫') + (m[2] ? ' ' + { K: 'هزار', M: 'میلیون' }[m[2]] : '') : m[1] + (m[2] || '');
+    document.querySelectorAll('[data-stars]').forEach(function (b) { b.textContent = txt; b.parentNode.hidden = false; });
+    fitBar();
+  }
+  var saved = '';
+  try { saved = sessionStorage.getItem('hd-stars') || ''; } catch (e) { /* private mode */ }
+  if (saved) show(saved);
+  else fetch('https://img.shields.io/github/stars/hiddify?style=flat-square&label=', { mode: 'cors' })
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (svg) {
+      var ts = new DOMParser().parseFromString(svg, 'image/svg+xml').querySelectorAll('text');
+      var v = ts.length ? ts[ts.length - 1].textContent.trim() : '';
+      if (!v) return;
+      try { sessionStorage.setItem('hd-stars', v); } catch (e) { /* private mode */ }
+      show(v);
+    }).catch(function () {});
+})();

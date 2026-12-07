@@ -13,10 +13,9 @@ watch:
 theme:
   name: material
   logo: assets/hiddify-logo.svg
-  favicon: assets/ic_hiddify.png
+  favicon: assets/theme/favicon.png
   custom_dir: overrides
-  font:
-    text: Vazirmatn
+  font: false   # local Vazirmatn / Inter from assets/theme (no Google Fonts)
 
   palette:
     - media: "(prefers-color-scheme: light)"
@@ -160,10 +159,12 @@ extra_css:
   - assets/css/site.css
   - assets/css/cards.css
   - assets/css/guide.css
+  - assets/theme/theme.css
 extra_javascript:
   - assets/js/site.js
   - assets/js/search-spelling.js
-  - assets/js/svginject.js    
+  - assets/js/svginject.js
+  - assets/theme/theme.js    
 plugins:  
   - exclude:
       glob:

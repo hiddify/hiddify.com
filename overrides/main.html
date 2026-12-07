@@ -52,6 +52,7 @@
 
 {% block extrahead %}
   {{ super() }}
+  <script>try{var s=Number(localStorage.getItem('hd-fs'));if([90,110,120,130].indexOf(s)>=0)document.documentElement.style.setProperty('--hx-fs',String(s/100))}catch(e){}</script>
   {% if page and page.meta and page.meta.redirect %}
   <!-- Old page kept for its URL: send visitors to the page that replaced it (front matter "redirect:") -->
   <meta http-equiv="refresh" content="0; url={{ page.meta.redirect }}">
