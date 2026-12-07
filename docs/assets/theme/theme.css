@@ -224,3 +224,49 @@ body[data-md-color-scheme]{background:var(--md-default-bg-color) !important;back
 }
 /* the group's own first entry repeats its name: shown as "overview" text weight, not as a second heading */
 .md-nav--primary .md-nav__item--nested .md-nav>.md-nav__list>.md-nav__item:first-child>.md-nav__link:not(.md-nav__link--active){color:var(--md-default-fg-color--light)}
+
+/* =====================================================================================
+   ONE FAMILY of cards and buttons for every article (homepage style)
+   card    = the page's surface, a thin blue-tinted line, soft shadow; on hover it lifts and the line turns blue
+   primary = solid Hiddify-blue pill (like the homepage's buttons)
+   quiet   = outlined pill (like the top bar's pills); back links are quiet pills with a blue arrow disc
+   ===================================================================================== */
+:root{--hx-card-r:18px;--hx-card-sh:0 1px 2px rgba(12,16,34,.05),0 10px 28px -18px rgba(30,45,120,.35);
+  --hx-card-sh-h:0 0 0 1px rgba(111,134,255,.45),0 22px 44px -24px rgba(69,95,233,.65)}
+[data-md-color-scheme=slate]{--hx-card-sh:0 1px 0 rgba(255,255,255,.03) inset,0 14px 34px -22px rgba(0,0,0,.9);
+  --hx-card-sh-h:0 0 0 1px rgba(124,145,255,.5),0 22px 48px -24px rgba(69,95,233,.7)}
+
+/* cards */
+.md-typeset a.hi-card,.md-typeset a.hi-rc,.md-typeset a.hi-tile,.md-typeset .hi-opt,.md-typeset .hi-stat,
+.md-typeset .hi-sources li>a,.md-typeset .grid.cards>ul>li,.hg-card,.hg-cat{
+  background:var(--hx-surface) !important;border:1px solid var(--hx-line) !important;border-radius:var(--hx-card-r) !important;
+  box-shadow:var(--hx-card-sh) !important;transition:transform .22s var(--hx-ease),box-shadow .22s,border-color .22s !important}
+.md-typeset a.hi-card:hover,.md-typeset a.hi-rc:hover,.md-typeset a.hi-tile:hover,.md-typeset .hi-sources li>a:hover,
+.md-typeset .grid.cards>ul>li:hover,.hg-card:hover{
+  transform:translateY(-2px);border-color:transparent !important;box-shadow:var(--hx-card-sh-h) !important}
+.md-typeset a.hi-rc::before{display:none}
+.md-typeset a.hi-card:hover::after{background:var(--hx-blue);opacity:1}
+.md-typeset a.hi-rc:hover .hi-rc-go{fill:var(--md-primary-fg-color)}
+/* icon tiles inside cards: one shape */
+.md-typeset .hi-rc-ic,.hg-ic,.md-typeset .hi-ic{border-radius:14px !important}
+
+/* primary button */
+.md-typeset a.hi-cta,.md-typeset .md-button--primary{display:inline-flex;align-items:center;gap:.55em;padding:.8em 1.5em;border-radius:999px;border:0;
+  background:var(--hx-blue) !important;color:#fff !important;font-weight:700;text-decoration:none;
+  box-shadow:0 8px 22px -10px rgba(69,95,233,.85) !important;transition:transform .2s,box-shadow .2s,background .2s}
+.md-typeset a.hi-cta:hover,.md-typeset .md-button--primary:hover{background:var(--hx-blue-hi) !important;transform:translateY(-2px);box-shadow:0 14px 30px -12px rgba(69,95,233,.95) !important}
+
+/* quiet button */
+.md-typeset .md-button:not(.md-button--primary){display:inline-flex;align-items:center;gap:.5em;padding:.7em 1.3em;border-radius:999px;border:0;
+  background:transparent;color:var(--md-default-fg-color) !important;font-weight:700;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--md-default-fg-color) 22%,transparent);transition:box-shadow .2s,color .2s}
+.md-typeset .md-button:not(.md-button--primary):hover{color:var(--md-primary-fg-color) !important;box-shadow:inset 0 0 0 1.5px var(--md-primary-fg-color)}
+
+/* back link: a quiet pill with a blue disc */
+.md-typeset a.hi-back{background:var(--hx-surface) !important;border:1px solid var(--hx-line) !important;box-shadow:var(--hx-card-sh) !important;color:var(--md-default-fg-color) !important}
+.md-typeset a.hi-back::before{background:var(--hx-blue) !important}
+.md-typeset a.hi-back:hover{border-color:transparent !important;box-shadow:var(--hx-card-sh-h) !important;color:var(--md-primary-fg-color) !important}
+
+/* chips (guide filters, small tags) */
+.hg-nav a{border-radius:999px !important;background:var(--hx-surface) !important;border:1px solid var(--hx-line) !important;box-shadow:none !important}
+.hg-nav a:hover{border-color:var(--md-primary-fg-color) !important}
