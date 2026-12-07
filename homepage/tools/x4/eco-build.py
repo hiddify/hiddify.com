@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build src/partials/eco.html from eco.tpl.html.
-The FAQ is taken verbatim from docs/index.fa.md and docs/index.md (into src/i18n/gen/faq.<lang>.json);
+The FAQ is taken verbatim from homepage/old/index.fa.md and homepage/old/index.md (into src/i18n/gen/faq.<lang>.json);
 only decorative emoji are dropped. Run with the site venv (needs `markdown`):
   ~/hiddify.com/venv/bin/python -I tools/x4/eco-build.py
 """
@@ -9,7 +9,7 @@ import markdown
 
 H = pathlib.Path(__file__).parent
 SITE = pathlib.Path(__file__).resolve().parents[3]     # the repository root (<repo>/homepage/tools/x4/eco-build.py)
-src = (SITE / "docs/index.fa.md").read_text()   # (the stats below; the FAQ reads both languages)
+src = (SITE / "homepage/old/index.fa.md").read_text()   # (the stats below; the FAQ reads both languages)
 
 EMOJI = re.compile("[\U0001F000-\U0001FAFF☀-➿⬀-⯿️‍←-⇿]+")
 
@@ -18,9 +18,9 @@ def clean(s):
     s = re.sub(r"[ \t]+([:.،,])", r"\1", s)
     return re.sub(r"[ \t]{2,}$", "  ", s, flags=re.M)
 
-# ---- FAQ: `??? kind "question"` blocks, from the Persian and the English homepage (docs/index.fa.md, docs/index.md).
+# ---- FAQ: `??? kind "question"` blocks, from the Persian and the English homepage (homepage/old/index.fa.md, homepage/old/index.md).
 # The partial gets keys ({{eco.faq.N.q}}, {{eco.faq.N.a}}); the texts go to src/i18n/gen/faq.<lang>.json, read by build.py.
-FAQ_HEAD = {"fa": ("docs/index.fa.md", "## پرسش‌های پرتکرار"), "en": ("docs/index.md", "## Frequently Asked Questions")}
+FAQ_HEAD = {"fa": ("homepage/old/index.fa.md", "## پرسش‌های پرتکرار"), "en": ("homepage/old/index.md", "## Frequently Asked Questions")}
 
 def faq(lang):
     md, head = FAQ_HEAD[lang]

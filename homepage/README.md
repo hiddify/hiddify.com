@@ -14,7 +14,7 @@ hash for every change; the build keeps the previous complete build and removes o
   if Persian is left on the English page). Partials in `src/partials/` use `{{key}}`.
 - English pictures: put a file with the same name in `src/img/en/`; otherwise the Persian one is used.
 - `src/partials/eco.html` and `privacy.html` are generated: `venv/bin/python -I homepage/tools/x4/eco-build.py`
-  (the FAQ comes from `docs/index.fa.md` and `docs/index.md`).
+  (the FAQ comes from the previous homepage, kept in `homepage/old/`).
 - The preview pages are `noindex`; `build.py --index` builds an indexable copy.
 
 ## Check
@@ -30,3 +30,11 @@ page; `HD_BASE` points them at another server. Screenshots and scratch files go 
 
 Build, then commit only the current `v/<hash>/` folder and the two `index.html` files, and push `main`
 (the site workflow deploys every push to `main`).
+
+## The site's homepage
+
+`build.py` also writes `homepage/dist/index.fa.html` and `index.en.html`: the same pages with absolute asset
+paths, the language switch between `/` and `/fa/`, and indexable. `hooks/homepage.py` (in `mkdocs.yml`)
+writes them over `site/index.html` and `site/fa/index.html` after every site build, so commit `dist/` with the
+build. `docs/index.md` and `docs/index.fa.md` are stubs that keep the "Home" tab. The previous homepage is in
+`homepage/old/` and is not built.

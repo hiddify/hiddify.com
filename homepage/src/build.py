@@ -37,6 +37,11 @@ ORDER = ["intro", "hero", "stats", "desktop", "cross", "claims", "manager",
 
 # the two pages: where each is written, and the way from it back to OUT (where v/<hash>/ lives)
 LANGS = {"fa": {"dir": OUT, "up": ""}, "en": {"dir": OUT / "en", "up": "../"}}
+# The same two pages as the site's homepage (https://hiddify.com/ and /fa/): assets from the preview folder by
+# absolute path, the language switch between / and /fa/, indexable. hooks/homepage.py puts them in the built site.
+DIST = SRC.parent / "dist"
+SITE_ASSETS = "/assets/preview/home-cinematic/"
+SITE_SWITCH = {"fa": "/", "en": "/fa/"}
 
 ASSET_DIRS = ("js", "vendor", "media", "img", "fonts", "model")
 # document-relative asset URLs: attributes in the HTML, and string literals in our own scripts
@@ -175,9 +180,11 @@ def seo(lang, s, page_html, img_url, index, used):
     ])
 
 
-def page(lang, strings, pre, index, js_keys):
-    """The HTML of one language."""
+def page(lang, strings, pre, index, js_keys, site=False):
+    """The HTML of one language (site=True: the copy that is the site's homepage)."""
     s, up, used = strings[lang], LANGS[lang]["up"], set()
+    if site:
+        s, up = {**s, "switch.href": SITE_SWITCH[lang]}, SITE_ASSETS
     parts = []
     for name in ORDER:
         p = SRC / "partials" / f"{name}.html"
@@ -200,7 +207,8 @@ def page(lang, strings, pre, index, js_keys):
     js = {k: s[k] for k in sorted(js_keys)}
     html = html.replace("<!--I18N-->", '<script type="application/json" id="hd-i18n">'
                         + json.dumps(js, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>")
-    html = html.replace('"./vendor/three.bundle.js"', f'"./{up}{pre}vendor/three.bundle.js"')
+    lead = "" if up.startswith("/") else "./"           # (an absolute path must not get "./": ".//x" is another host)
+    html = html.replace('"./vendor/three.bundle.js"', f'"{lead}{up}{pre}vendor/three.bundle.js"')
     return html, used
 
 
@@ -243,6 +251,10 @@ def main():
         if lang == "en":
             check_english(html)
         pages[lang] = html
+        site_html, _ = page(lang, strings, pre, True, js_keys, site=True)
+        if lang == "en":
+            check_english(site_html)
+        pages["site-" + lang] = site_html
 
     VOUT.mkdir(parents=True, exist_ok=True)
     css = [(SRC / "css" / n).read_text() for n in ("tokens.css", "base.css")]
@@ -269,6 +281,8 @@ def main():
     for lang, cfg in LANGS.items():
         cfg["dir"].mkdir(parents=True, exist_ok=True)
         (cfg["dir"] / "index.html").write_text(pages[lang])
+        DIST.mkdir(parents=True, exist_ok=True)
+        (DIST / f"index.{lang}.html").write_text(pages["site-" + lang])
 
     # keep this build and the previous one (a page loaded a moment ago may still ask for it)
     # (only a COMPLETE build counts as "the previous one": a build that failed half way leaves a folder without
