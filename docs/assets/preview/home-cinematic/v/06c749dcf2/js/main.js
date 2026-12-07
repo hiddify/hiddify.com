@@ -321,6 +321,8 @@ document.addEventListener('click', (e) => {
 // The target's chapter is started first, the place is measured, and after the scroll has come to rest it is
 // measured again: chapters that start on the way, or a late change of height, must not leave the page short of it.
 let going = 0;
+// A chapter with data-at (0..1) is entered that far into its scroll story: the app chapter (0.28) opens where its
+// devices and its first point are shown, not on its empty first frame (the top bar's «دریافت», the rail, #desktop).
 async function goTo(t) {
   const my = ++going;
   if (root.classList.contains('menu-open')) setMenu(false);
@@ -329,6 +331,12 @@ async function goTo(t) {
   if (my !== going) return;
   // (a block inside a chapter stops a little below the top bar; a chapter itself goes right to the top)
   const want = () => {
+    const at = Math.min(1, Math.max(0, Number(t.dataset.at) || 0));
+    if (at) {
+      // the chapter's own scroll story (start 'top top'): its measured range, the one its animation follows
+      const st = ScrollTrigger.getAll().find((s) => s.trigger === t && s.vars.start === 'top top');
+      if (st) return Math.round(st.start + at * (st.end - st.start));
+    }
     const gap = t.classList.contains('sec') ? 0 : top.offsetHeight + 16;
     return Math.max(0, Math.round(t.getBoundingClientRect().top + scrollY) - gap) + Number(t.dataset.anchor || 0) * innerHeight;
   };
@@ -356,7 +364,7 @@ async function goTo(t) {
     clearInterval(iv);
     removeEventListener('touchstart', stop); removeEventListener('wheel', stop);
     const y2 = want();
-    if (Math.abs(y2 - scrollY) > 6) { if (lenis) lenis.scrollTo(y2, { immediate: true, force: true }); else scrollTo(0, y2); }
+    if (Math.abs(y2 - scrollY) > (t.dataset.at ? 1 : 6)) { if (lenis) lenis.scrollTo(y2, { immediate: true, force: true }); else scrollTo(0, y2); }
     if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
     t.focus({ preventScroll: true });
   }, 100);

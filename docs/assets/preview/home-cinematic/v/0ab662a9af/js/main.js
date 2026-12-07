@@ -1,6 +1,7 @@
 // Entry point. One rAF (gsap.ticker) drives Lenis, ScrollTrigger and every section.
 import { detect } from './quality.js';
 import { t, isFa, digits } from './i18n.js';
+import { osOrder } from './os.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
 gsap.registerPlugin(ScrollTrigger);
@@ -126,7 +127,8 @@ async function start(el) {
   started.add(id);
   tries[id] = (tries[id] || 0) + 1;
   try {
-    // a retry asks for a fresh copy: Safari keeps a failed module import and would fail again on the same address
+    // a retry asks for a fresh copy of the chapter's own file (a browser keeps a failed module import and fails
+    // again on the same address); the files it imports keep their addresses
     const m = await import(`./sections/${id}.js${tries[id] > 1 ? '?r=' + tries[id] : ''}`);
     await m.default(ctx, el);
     el.classList.add('is-ready');
@@ -149,17 +151,24 @@ const lazy = new IntersectionObserver((es) => {
   es.forEach((e) => { if (e.isIntersecting) { lazy.unobserve(e.target); start(e.target); } });
 }, { rootMargin: '150% 0px' });
 secs.forEach((el) => (eager.has(el.dataset.sec) ? start(el) : lazy.observe(el)));
-// fetch the code of every chapter once the page has loaded and is idle (code only: no picture, nothing runs), so a
-// chapter is ready when the reader gets there, even on a slow network where a late fetch left it unarranged
+// fetch the code of every chapter once the page has loaded and is idle, so a chapter is ready when the reader gets
+// there, even on a slow network where a late fetch left it unarranged. A plain fetch only warms the HTTP cache: a
+// failed one is not remembered by the module loader (a modulepreload would be, and cost the chapter a try).
+// Not with Save-Data / the light mode.
 const preloadChapters = () => {
+  if (q.lite || (navigator.connection && navigator.connection.saveData)) return;
   const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1200));
   idle(() => secs.forEach((el) => {
-    if (eager.has(el.dataset.sec)) return;
-    const l = document.createElement('link');
-    l.rel = 'modulepreload'; l.href = new URL(`./sections/${el.dataset.sec}.js`, import.meta.url).href;
-    document.head.appendChild(l);
+    if (eager.has(el.dataset.sec) || started.has(el.dataset.sec)) return;
+    fetch(new URL(`./sections/${el.dataset.sec}.js`, import.meta.url)).catch(() => {});
   }), { timeout: 4000 });
 };
+// the cross chapter shows the visitor's own system first; mark it now, so the device on screen before the chapter's
+// script arrives is the same one the script will start with
+{
+  const lead = document.querySelector(`#cross [data-item][data-key="${osOrder()[0]}"]`);
+  if (lead) lead.classList.add('is-lead');
+}
 if (document.readyState === 'complete') preloadChapters(); else addEventListener('load', preloadChapters, { once: true });
 
 // ---- sections whose height follows their content (stats, the ending): when one of them grows or shrinks after
@@ -193,7 +202,8 @@ function tone() {
   for (const s of chapters) if (s.offsetTop <= probe) cur = s;
   dots.forEach((d, i) => d.setAttribute('aria-current', chapters[i] === cur));
   // a section may override its tone while it animates (data-tone-now)
-  const head = [...secs].reverse().find((s) => s.offsetTop <= y + 32) || secs[0];
+  let head = secs[0];
+  for (let i = secs.length - 1; i >= 0; i--) if (secs[i].offsetTop <= y + 32) { head = secs[i]; break; }
   const t = (el) => el.dataset.toneNow || (el.dataset.theme === 'dark' ? 'dark' : 'light');
   top.dataset.tone = t(head);
   rail.dataset.tone = t(cur);
@@ -311,7 +321,9 @@ document.addEventListener('click', (e) => {
 // The target's chapter is started first, the place is measured, and after the scroll has come to rest it is
 // measured again: chapters that start on the way, or a late change of height, must not leave the page short of it.
 let going = 0;
-async function goTo(t) {
+// at: for a chapter, how far into its scroll story to stop (0..1), e.g. the top bar's «دریافت» lands where the app
+// chapter has shown its devices and its first point (0.275), not on its empty first frame
+async function goTo(t, at = 0) {
   const my = ++going;
   if (root.classList.contains('menu-open')) setMenu(false);
   const sec = t.closest('main > [data-sec]');
@@ -319,8 +331,10 @@ async function goTo(t) {
   if (my !== going) return;
   // (a block inside a chapter stops a little below the top bar; a chapter itself goes right to the top)
   const want = () => {
-    const gap = t.classList.contains('sec') ? 0 : top.offsetHeight + 16;
-    return Math.max(0, Math.round(t.getBoundingClientRect().top + scrollY) - gap) + Number(t.dataset.anchor || 0) * innerHeight;
+    const isSec = t.classList.contains('sec');
+    const gap = isSec ? 0 : top.offsetHeight + 16;
+    const into = isSec && at > 0 ? Math.round(at * Math.max(0, t.offsetHeight - innerHeight)) : 0;
+    return Math.max(0, Math.round(t.getBoundingClientRect().top + scrollY) - gap) + Number(t.dataset.anchor || 0) * innerHeight + into;
   };
   const y = want();
   if (lenis) ctx.scrollTo(y);
@@ -357,7 +371,7 @@ document.addEventListener('click', (e) => {
   const t = document.getElementById(a.getAttribute('href').slice(1));
   if (!t) return;
   e.preventDefault();
-  goTo(t);
+  goTo(t, Number(a.dataset.at) || 0);
 });
 // a link that arrives with a place (…#download) goes there once the intro has handed the page over
 ctx.introDone.then(() => {
