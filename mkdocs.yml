@@ -160,11 +160,13 @@ extra_css:
   - assets/css/cards.css
   - assets/css/guide.css
   - assets/theme/theme.css
+  - assets/theme/blog.css
 extra_javascript:
   - assets/js/site.js
   - assets/js/search-spelling.js
   - assets/js/svginject.js
-  - assets/theme/theme.js    
+  - assets/theme/theme.js
+  - assets/theme/blog.js    
 plugins:  
   - exclude:
       glob:

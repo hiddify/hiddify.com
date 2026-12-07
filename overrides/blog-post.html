@@ -101,9 +101,49 @@
         </div>
       </div>
     </div>
-    <article class="md-content__inner md-typeset">
+    {% set cat0 = (page.categories | first).title if page.categories else "" %}
+    <div class="hi-read" aria-hidden="true"><i></i></div>
+    <article class="md-content__inner md-typeset hi-post" data-cat="{{ cat0 | lower }}">
       {% block content %}
-        {% include "partials/content.html" %}
+        {#- (a block does not see variables set outside it, so they are set here) -#}
+        {% set fa = config.theme.language == "fa" %}
+        {% set cat = (page.categories | first).title if page.categories else "" %}
+        {% set cat_fa = {"Manager": "هیدیفای‌منیجر", "App": "اپ هیدیفای", "Anniversary": "سالگرد", "Hello": "خبر", "Project": "پروژه"} %}
+
+        {#- material/partials/content.html, with the post's top line, and its end (share, next step,
+            other posts) before the comments -#}
+        <div class="hi-post__top">
+          <a class="hi-post__back" href="{{ page.parent.url | url }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11h12z"/></svg>{{ "همهٔ پست‌ها" if fa else "All posts" }}</a>
+          {% if cat %}<span class="hi-pc__cat hi-pc__cat--{{ cat | lower }}">{{ cat_fa.get(cat, cat) if fa else cat }}</span>{% endif %}
+          <time datetime="{{ page.config.date.created }}">{%- if fa and page.meta.date_fa -%}{{ page.meta.date_fa }}{%- else -%}{{ page.config.date.created | date }}{%- endif -%}</time>
+          {% if page.config.readtime %}{% set time = page.config.readtime %}<span class="hi-pc__dot" aria-hidden="true">·</span><span>{% if time == 1 %}{{ lang.t("readtime.one") }}{% else %}{{ lang.t("readtime.other") | replace("#", time) }}{% endif %}</span>{% endif %}
+        </div>
+        {% include "partials/actions.html" %}
+        {% if "\x3ch1" not in page.content %}<h1>{{ page.title | d(config.site_name, true) }}</h1>{% endif %}
+        {{ page.content }}
+        <section class="hi-post__end">
+          <div class="hi-share">
+            <span>{{ "این پست را بفرستید" if fa else "Share this post" }}</span>
+            <a class="hi-share__a tg" target="_blank" rel="noopener" href="https://t.me/share/url?url={{ (config.site_url ~ page.url) | urlencode }}&text={{ page.title | urlencode }}" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>{{ "تلگرام" if fa else "Telegram" }}</a>
+            <a class="hi-share__a x" target="_blank" rel="noopener" href="https://x.com/intent/post?url={{ (config.site_url ~ page.url) | urlencode }}&text={{ page.title | urlencode }}" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.47l8.6-9.83L0 1.15h7.6l5.24 6.93zM17.6 20.64h2.04L6.49 3.24H4.3z"/></svg>{{ "ایکس" if fa else "X" }}</a>
+            <button class="hi-share__a copy" type="button" data-copy-link data-done="{{ 'کپی شد' if fa else 'Copied' }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg><b>{{ "کپی لینک" if fa else "Copy link" }}</b></button>
+          </div>
+          {% if cat in ["App", "Manager"] %}
+            <a class="hi-post__cta" href="{{ '/fa/' if fa else '/' }}{{ 'app/How-to-install-Hiddify-app/' if cat == 'App' else 'manager/installation-and-setup/guide/' }}">
+              <span class="hi-post__cta-ic"><svg aria-hidden="true"><use href="#hd-mark"/></svg></span>
+              <span><b>{{ ("اپ هیدیفای را نصب کنید" if fa else "Install the Hiddify app") if cat == "App" else ("هیدیفای‌منیجر را نصب کنید" if fa else "Install Hiddify Manager") }}</b>
+              <small>{{ ("رایگان، برای اندروید، آیفون، ویندوز، مک و لینوکس" if fa else "Free, for Android, iPhone, Windows, macOS and Linux") if cat == "App" else ("راهنمای قدم به قدم نصب روی سرور" if fa else "A step-by-step guide to installing it on a server") }}</small></span>
+              <svg class="hi-post__cta-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11H4z"/></svg>
+            </a>
+          {% endif %}
+          <nav class="hi-post__more" data-blog-index="{{ page.parent.url | url }}" aria-label="{{ 'پست‌های دیگر' if fa else 'More posts' }}" hidden>
+            <h2>{{ "پست‌های دیگر" if fa else "More posts" }}</h2>
+            <div class="hi-post__more-list"></div>
+          </nav>
+        </section>
+        {% if page.meta and (page.meta.git_revision_date_localized or page.meta.revision_date) %}{% include "partials/source-file.html" %}{% endif %}
+        {% include "partials/feedback.html" %}
+        {% include "partials/comments.html" %}
       {% endblock %}
     </article>
   </div>
