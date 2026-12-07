@@ -1,6 +1,6 @@
 {#- One quiet footer for the whole site. It follows the page: light on light pages, dark on dark ones.
     Brand and social icons; the download and set-up links as two labelled lines; then copyright
-    (2022 to this year, kept current by theme.js), a few links and the language. -#}
+    (2022 to this year, kept current by theme.js) and a few links. The language switch is in the top bar. -#}
 {% set fa = config.theme.language == "fa" %}
 {% set pre = "/fa/" if fa else "/" %}
 {% set ns = namespace(y=build_date_utc.year|string) %}
@@ -21,7 +21,7 @@
       <p class="hx-foot__row"><b>{{ "راه‌اندازی منیجر" if fa else "Set up Manager" }}</b><span><a href="{{ pre }}manager/installation-and-setup/guide/">{{ "راهنمای نصب" if fa else "Install guide" }}</a><a href="{{ pre }}manager/installation-and-setup/Install-Hiddify-using-Docker/">{{ "داکر" if fa else "Docker" }}</a><a href="{{ pre }}manager/installation-and-setup/Quick-installation-on-Hetzner-Servers/">{{ "هتزنر" if fa else "Hetzner" }}</a><a href="{{ pre }}manager/installation-and-setup/Quick-Installation-on-Oracle-Cloud/">{{ "اوراکل" if fa else "Oracle" }}</a><a href="{{ pre }}manager/installation-and-setup/Quick-installation-on-Vultr-Servers/">{{ "والتر" if fa else "Vultr" }}</a><a href="{{ pre }}manager/installation-and-setup/Quick-Installation-on-OVH-Servers/">{{ "OVH" if fa else "OVH" }}</a><a href="{{ pre }}manager/installation-and-setup/Quick-Installation-on-Microsoft-Azure/">{{ "آژور" if fa else "Azure" }}</a></span></p>
     <div class="hx-foot__bar">
       <p class="hx-foot__copy">© {{ "۲۰۲۲" if fa else "2022" }}–<span data-year>{{ ns.y }}</span> {{ "هیدیفای" if fa else "Hiddify" }}</p>
-      <nav class="hx-foot__small"><a href="https://t.me/hiddify" target="_blank" rel="noopener">{{ "گروه تلگرام" if fa else "Telegram group" }}</a><a href="{{ pre }}donation-and-support/">{{ "حمایت مالی" if fa else "Donate" }}</a><a href="{{ pre }}about-us/">{{ "درباره ما" if fa else "About us" }}</a><a href="{{ pre }}privacy-policy/">{{ "حریم شخصی" if fa else "Privacy" }}</a>{% for alt in (config.extra.alternate or []) if alt.lang != config.theme.language %}{% if loop.first %}<a class="hx-foot__lang" href="{{ alt.link | url }}" hreflang="{{ alt.lang }}" lang="{{ alt.lang }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c-3 3-3 14 0 17M12 3.5c3 3 3 14 0 17"/></svg>{{ "English" if fa else "فارسی" }}</a>{% endif %}{% endfor %}</nav>
+      <nav class="hx-foot__small"><a href="https://t.me/hiddify" target="_blank" rel="noopener">{{ "گروه تلگرام" if fa else "Telegram group" }}</a><a href="{{ pre }}donation-and-support/">{{ "حمایت مالی" if fa else "Donate" }}</a><a href="{{ pre }}about-us/">{{ "درباره ما" if fa else "About us" }}</a><a href="{{ pre }}privacy-policy/">{{ "حریم شخصی" if fa else "Privacy" }}</a></nav>
     </div>
   </div>
 </footer>
