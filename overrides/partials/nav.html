@@ -1,0 +1,25 @@
+{#- material/partials/nav.html: the drawer's head is the site's wordmark (as in the top bar) with a close
+    button; no old logo picture and no stars strip (the stars are in the top bar). -#}
+{% import "partials/nav-item.html" as item with context %}
+{% set class = "md-nav md-nav--primary" %}
+{% if "navigation.tabs" in features %}
+  {% set class = class ~ " md-nav--lifted" %}
+{% endif %}
+{% if "toc.integrate" in features %}
+  {% set class = class ~ " md-nav--integrated" %}
+{% endif %}
+{% set fa = config.theme.language == "fa" %}
+<nav class="{{ class }}" aria-label="{{ lang.t('nav') }}" data-md-level="0">
+  <label class="md-nav__title hx-drawer-head" for="__drawer">
+    <a href="{{ '/fa/' if fa else '/' }}" class="md-nav__button md-logo hx-drawer-brand" aria-label="{{ 'هیدیفای' if fa else 'Hiddify' }}" data-md-component="logo">
+      <svg aria-hidden="true"><use href="#hd-mark"/></svg><span>{{ "هیدیفای" if fa else "Hiddify" }}</span>
+    </a>
+    <span class="hx-drawer-x" aria-label="{{ 'بستن منو' if fa else 'Close the menu' }}"><i></i><i></i></span>
+  </label>
+  <ul class="md-nav__list" data-md-scrollfix>
+    {% for nav_item in nav %}
+      {% set path = "__nav_" ~ loop.index %}
+      {{ item.render(nav_item, path, 1) }}
+    {% endfor %}
+  </ul>
+</nav>

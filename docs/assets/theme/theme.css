@@ -270,3 +270,32 @@ body[data-md-color-scheme]{background:var(--md-default-bg-color) !important;back
 /* chips (guide filters, small tags) */
 .hg-nav a{border-radius:999px !important;background:var(--hx-surface) !important;border:1px solid var(--hx-line) !important;box-shadow:none !important}
 .hg-nav a:hover{border-color:var(--md-primary-fg-color) !important}
+
+/* ---------- the drawer (phones, tablets): it opens from the side of the menu button, i.e. the far end of the
+   bar (left in Persian, right in English), like the homepage's menu; its head is the site's wordmark ---------- */
+@media screen and (max-width:76.1875em){
+  [dir=ltr] .md-sidebar--primary{left:auto;right:-12.1rem}
+  [dir=rtl] .md-sidebar--primary{right:auto;left:-12.1rem}
+  [dir=ltr] [data-md-toggle=drawer]:checked~.md-container .md-sidebar--primary{transform:translateX(-12.1rem)}
+  [dir=rtl] [data-md-toggle=drawer]:checked~.md-container .md-sidebar--primary{transform:translateX(12.1rem)}
+  .md-sidebar--primary{width:min(15rem,86vw);background:var(--md-default-bg-color) !important}
+  [dir=ltr] .md-sidebar--primary{right:calc(-1 * min(15rem,86vw))}
+  [dir=rtl] .md-sidebar--primary{left:calc(-1 * min(15rem,86vw))}
+  [dir=ltr] [data-md-toggle=drawer]:checked~.md-container .md-sidebar--primary{transform:translateX(calc(-1 * min(15rem,86vw)))}
+  [dir=rtl] [data-md-toggle=drawer]:checked~.md-container .md-sidebar--primary{transform:translateX(min(15rem,86vw))}
+  .md-nav--primary .md-nav__title.hx-drawer-head{display:flex !important;align-items:center;justify-content:space-between;height:auto !important;
+    padding:.9rem 1rem !important;background:var(--md-default-bg-color) !important;border-bottom:1px solid var(--hx-line);font-size:16px;line-height:1.2;white-space:normal}
+  .md-nav--primary .hx-drawer-brand{display:inline-flex !important;align-items:center;gap:.5em;position:static !important;margin:0 !important;padding:0 !important;
+    font-weight:800;font-size:1.1em;color:var(--md-default-fg-color) !important}
+  .md-nav--primary .hx-drawer-brand svg{width:26px !important;height:26px !important;fill:var(--hx-blue)}
+  [data-md-color-scheme=slate] .md-nav--primary .hx-drawer-brand svg{fill:#fff}
+  .hx-drawer-x{position:relative;width:36px;height:36px;border-radius:50%;cursor:pointer;background:color-mix(in srgb,currentColor 8%,transparent)}
+  .hx-drawer-x i{position:absolute;left:10px;right:10px;top:17px;height:2px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+  .hx-drawer-x i+i{transform:rotate(-45deg)}
+  .md-nav--primary .md-nav__title.hx-drawer-head .md-nav__icon{display:none}
+}
+@media screen and (max-width:76.1875em){
+  /* inner panels of the drawer: their title row in the page's colours, not Material's tinted bar */
+  .md-nav--primary .md-nav__title:not(.hx-drawer-head){background:var(--md-default-bg-color) !important;color:var(--md-default-fg-color--light) !important;
+    border-bottom:1px solid var(--hx-line);box-shadow:none !important}
+}
