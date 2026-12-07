@@ -1,6 +1,7 @@
 // Entry point. One rAF (gsap.ticker) drives Lenis, ScrollTrigger and every section.
 import { detect } from './quality.js';
 import { t, isFa, digits } from './i18n.js';
+import { osOrder } from './os.js';
 
 const { gsap, ScrollTrigger, Lenis } = window;
 gsap.registerPlugin(ScrollTrigger);
@@ -126,7 +127,9 @@ async function start(el) {
   started.add(id);
   tries[id] = (tries[id] || 0) + 1;
   try {
-    const m = await import(`./sections/${id}.js`);
+    // a retry asks for a fresh copy of the chapter's own file (a browser keeps a failed module import and fails
+    // again on the same address); the files it imports keep their addresses
+    const m = await import(`./sections/${id}.js${tries[id] > 1 ? '?r=' + tries[id] : ''}`);
     await m.default(ctx, el);
     el.classList.add('is-ready');
     // a section that starts when the page is already scrolled must show its current progress at once
@@ -148,6 +151,25 @@ const lazy = new IntersectionObserver((es) => {
   es.forEach((e) => { if (e.isIntersecting) { lazy.unobserve(e.target); start(e.target); } });
 }, { rootMargin: '150% 0px' });
 secs.forEach((el) => (eager.has(el.dataset.sec) ? start(el) : lazy.observe(el)));
+// fetch the code of every chapter once the page has loaded and is idle, so a chapter is ready when the reader gets
+// there, even on a slow network where a late fetch left it unarranged. A plain fetch only warms the HTTP cache: a
+// failed one is not remembered by the module loader (a modulepreload would be, and cost the chapter a try).
+// Not with Save-Data / the light mode.
+const preloadChapters = () => {
+  if (q.lite || (navigator.connection && navigator.connection.saveData)) return;
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 1200));
+  idle(() => secs.forEach((el) => {
+    if (eager.has(el.dataset.sec) || started.has(el.dataset.sec)) return;
+    fetch(new URL(`./sections/${el.dataset.sec}.js`, import.meta.url)).catch(() => {});
+  }), { timeout: 4000 });
+};
+// the cross chapter shows the visitor's own system first; mark it now, so the device on screen before the chapter's
+// script arrives is the same one the script will start with
+{
+  const lead = document.querySelector(`#cross [data-item][data-key="${osOrder()[0]}"]`);
+  if (lead) lead.classList.add('is-lead');
+}
+if (document.readyState === 'complete') preloadChapters(); else addEventListener('load', preloadChapters, { once: true });
 
 // ---- sections whose height follows their content (stats, the ending): when one of them grows or shrinks after
 // the page has started (late numbers, a font arriving, an answer opened), every chapter below it moves, and the
@@ -180,7 +202,8 @@ function tone() {
   for (const s of chapters) if (s.offsetTop <= probe) cur = s;
   dots.forEach((d, i) => d.setAttribute('aria-current', chapters[i] === cur));
   // a section may override its tone while it animates (data-tone-now)
-  const head = secs.findLast((s) => s.offsetTop <= y + 32) || secs[0];
+  let head = secs[0];
+  for (let i = secs.length - 1; i >= 0; i--) if (secs[i].offsetTop <= y + 32) { head = secs[i]; break; }
   const t = (el) => el.dataset.toneNow || (el.dataset.theme === 'dark' ? 'dark' : 'light');
   top.dataset.tone = t(head);
   rail.dataset.tone = t(cur);

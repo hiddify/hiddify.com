@@ -192,3 +192,15 @@
 
 /* every visible device is clickable (the user asked: not only the focused one) */
 .cross__item.is-vis .cross__get,.cross__item.is-vis .cross__more{pointer-events:auto}
+
+/* until the script has placed the devices (a slow network: the chapter can be on screen before its module arrives),
+   only the first device is shown; without this all seven sit on top of each other in the middle */
+#cross:not(.is-ready):not(.is-failed) .cross__item:not(.is-lead){opacity:0;visibility:hidden}
+#cross:not(.is-ready):not(.is-failed) .cross__item.is-lead :is(.cross__get,.cross__more){pointer-events:auto}
+/* the script never came (three failed tries): a plain row of devices the reader swipes through */
+#cross.is-failed .cross__track{direction:inherit;flex-direction:row;display:flex;place-items:normal;align-items:center;gap:2rem;overflow-x:auto;scroll-snap-type:x mandatory;
+  padding-inline:max(var(--pad),calc(50% - 90px));overscroll-behavior-x:contain}
+#cross.is-failed .cross__item{grid-area:auto;flex:none;scroll-snap-align:center;
+  transform:none!important;opacity:1!important;visibility:visible!important}/* (a script that broke half-way left its own places on them) */
+#cross.is-failed .cross__get,#cross.is-failed .cross__more{pointer-events:auto}
+#cross.is-failed .cross__dots{visibility:hidden}
