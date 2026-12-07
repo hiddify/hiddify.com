@@ -1,0 +1,89 @@
+.config__stage{background:
+  radial-gradient(46% 44% at 20% 34%,rgba(18,200,255,.16),transparent 70%),radial-gradient(50% 50% at 40% 62%,rgba(122,47,247,.14),transparent 70%),var(--paper)}
+.config__grid{height:100%;display:grid;grid-template-columns:minmax(0,40fr) minmax(0,60fr);grid-template-rows:minmax(0,1fr) auto;
+  column-gap:clamp(1.5rem,4vw,4rem);padding-top:calc(var(--top-h) + 1rem);padding-bottom:clamp(1rem,4svh,2.5rem)}
+.config__copy{align-self:center}
+.config__h{margin-top:.4rem;font-size:clamp(1.8rem,min(3.3vw,6.2svh),3.3rem)}
+.config__lede{margin-top:1rem}
+
+.config__sky{position:relative;align-self:stretch;min-height:0}
+.config__orbits{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.config__orbits ellipse{fill:none;stroke:rgba(69,95,233,.42);stroke-width:1.5;vector-effect:non-scaling-stroke;stroke-dasharray:2 7;stroke-linecap:round}
+.config__core{position:absolute;left:50%;top:50%;width:clamp(64px,8.5vw,112px);aspect-ratio:1;margin:calc(clamp(64px,8.5vw,112px) / -2) 0 0 calc(clamp(64px,8.5vw,112px) / -2);
+  display:grid;place-items:center;border-radius:28%;background:linear-gradient(140deg,#12c8ff,#455FE9 45%,#7a2ff7);
+  box-shadow:0 0 0 10px rgba(69,95,233,.12),0 0 0 26px rgba(69,95,233,.06),0 24px 60px rgba(69,95,233,.55)}
+.config__core svg{width:54%;height:54%;fill:#fff}
+
+.config__chips{position:absolute;inset:0;pointer-events:none}
+.config__chip{position:absolute;left:0;top:0;white-space:nowrap;font-weight:700;font-size:var(--chip-fs);line-height:1;padding:.62em .95em;border-radius:999px;
+  color:#1b2a8f;background:#eef1ff;box-shadow:inset 0 0 0 1.5px rgba(69,95,233,.6),0 6px 16px rgba(40,56,160,.14);will-change:transform}
+.config__chip[data-g="1"]{color:#075f86;background:#e3f8ff;box-shadow:inset 0 0 0 1.5px rgba(10,170,225,.7),0 6px 16px rgba(10,120,170,.14)}
+.config__chip[data-g="2"]{color:#4a1aa8;background:#f2eaff;box-shadow:inset 0 0 0 1.5px rgba(122,47,247,.6),0 6px 16px rgba(90,40,170,.14)}
+.config__chip[data-g="3"]{color:#0a6a49;background:#e4faf1;box-shadow:inset 0 0 0 1.5px rgba(22,176,125,.7),0 6px 16px rgba(20,120,90,.14)}
+
+.config__sky{--chip-fs:clamp(.78rem,1.12vw,1.08rem)}
+.config__groups{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;gap:clamp(1.4rem,6svh,3.6rem) clamp(1rem,3vw,3rem)}
+.config__group h3{margin:0 0 .8rem;font-size:clamp(.85rem,1.1vw,1.05rem);font-weight:800;color:var(--ink-2);display:flex;align-items:center;gap:.5rem;opacity:0}
+.config__group h3::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.config__group:nth-child(2) h3::before{background:var(--cyan)}
+.config__group:nth-child(3) h3::before{background:var(--violet)}
+.config__group:nth-child(4) h3::before{background:var(--ok)}
+.config__group ul{display:flex;flex-wrap:wrap;gap:.6rem;margin:0;padding:0;list-style:none;justify-content:flex-end}
+.config__group li{visibility:hidden;white-space:nowrap;font-weight:700;font-size:var(--chip-fs);line-height:1;padding:.62em .95em;border-radius:999px}
+/* without JS / before init the groups are simply readable */
+html:not(.js) .config__group li,.config__stage:not(.is-live) .config__group li{visibility:visible;box-shadow:inset 0 0 0 1px rgba(69,95,233,.18)}
+.config__stage:not(.is-live) .config__group h3{opacity:1}
+
+.config__tools{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:clamp(.8rem,3svh,2rem) 0 0;padding:0;list-style:none;
+  border-top:2px solid rgba(69,95,233,.28)}
+.config__tools li{position:relative;padding:clamp(.8rem,2.4svh,1.4rem) .25rem 0;display:grid;justify-items:start;gap:.3rem}
+.config__tools li::before{content:"";position:absolute;top:-4px;inset-inline-start:.25rem;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.config__tools li:nth-child(2){--tc:#0aaae1}.config__tools li:nth-child(3){--tc:var(--violet)}.config__tools li:nth-child(4){--tc:#c81fd8}.config__tools li:nth-child(5){--tc:#16b07d}.config__tools li:nth-child(6){--tc:#e2820e}
+.config__tools li::before{background:var(--tc,var(--blue))!important}
+.config__tools svg{width:26px;height:26px;fill:none;stroke:var(--tc,var(--blue));stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.config__tools b{font-size:clamp(.9rem,1.15vw,1.08rem);font-weight:800;line-height:1.5}
+.config__tools small{font-size:.74rem;font-weight:600;color:var(--ink-3)}
+
+/* iPad landscape / small laptop */
+@media (max-width:1100px){
+  .config__grid{grid-template-columns:minmax(0,38fr) minmax(0,62fr)}
+  .config__tools svg{width:22px;height:22px}
+}
+/* tablet portrait + phones: copy on top, sky in the middle, tools as a 3x2 strip */
+@media (max-width:860px){
+  .config__grid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;row-gap:.5rem}
+  .config__copy{align-self:start;padding-top:clamp(.5rem,2svh,1.5rem)}
+  .config__lede{display:none}
+  .config__tools{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:.2rem}
+  .config__tools li{padding-top:.7rem}
+  .config__tools li:nth-child(n+4){border-top:1px solid var(--line);margin-top:.5rem}
+  .config__tools li:nth-child(n+4)::before{display:none}
+  .config__sky{--chip-fs:clamp(.7rem,1.7vw,.9rem)}
+}
+@media (max-width:640px){
+  .config__h{font-size:clamp(1.6rem,7.4vw,2.2rem)}
+  .config__h br{display:none}
+  .config__sky{--chip-fs:.69rem}
+  .config__groups{grid-template-columns:minmax(0,1fr);gap:.7rem}
+  .config__group h3{margin-bottom:.4rem;font-size:.78rem}
+  .config__group ul{gap:.35rem}
+  .config__chip,.config__group li{padding:.55em .8em}
+  .config__tools svg{width:20px;height:20px}
+  .config__tools b{font-size:.8rem}
+  .config__tools small{font-size:.66rem}
+  .config__core{width:56px;margin:-28px 0 0 -28px}
+}
+/* short phones: smaller type so the groups never run into the headline, tools as one compact row of names */
+@media (max-width:640px) and (max-height:700px){
+  .config__h{font-size:1.3rem}
+  .config__copy{padding-top:.2rem}
+  .config__sky{--chip-fs:.6rem}
+  .config__groups{gap:.4rem}
+  .config__group h3{margin-bottom:.25rem;font-size:.7rem}
+  .config__group ul{gap:.25rem}
+  .config__chip,.config__group li{padding:.5em .7em}
+  .config__tools small,.config__tools svg{display:none}
+  .config__tools li{padding-top:.45rem}
+  .config__tools li:nth-child(n+4){margin-top:.25rem}
+  .config__tools b{font-size:.72rem}
+}

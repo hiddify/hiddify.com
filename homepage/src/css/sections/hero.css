@@ -1,0 +1,107 @@
+.hero__stage{perspective:2200px;perspective-origin:50% 40%;background:var(--mist)}
+.hero__bg{position:absolute;inset:0;background:
+  radial-gradient(52% 60% at 76% 54%,rgba(69,95,233,.16),transparent 70%),
+  radial-gradient(48% 56% at 22% 58%,rgba(122,60,240,.11),transparent 70%),
+  radial-gradient(60% 40% at 50% 0%,#fff,transparent 80%)}
+/* the same black as the next section, so no seam shows where the two stages meet; the glow fades before the end */
+.hero__night{position:absolute;inset:0;background:#000;opacity:0}
+.hero__nightglow{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 55%,#0b1030,transparent 75%)}
+
+.hero__head{position:absolute;z-index:6;inset:calc(var(--top-h) + 3.2svh) 0 auto 0;padding-inline:var(--pad);text-align:center}
+.hero__title{margin-top:.35rem;font-size:clamp(1.65rem,3.5vw,3.5rem);font-weight:800;line-height:1.28;letter-spacing:-.015em;text-wrap:balance}
+.hero__duo{display:none;margin-top:.9rem;justify-content:center;align-items:center;gap:.5rem;font-size:.8125rem;font-weight:700;color:var(--ink-2)}
+.hero__duo span{display:inline-flex;align-items:center;gap:.35rem;padding:.3rem .75rem;border-radius:999px;background:#fff;box-shadow:var(--shadow-1)}
+.hero__duo svg{width:14px;height:14px;fill:var(--blue)}
+
+.hero__world{position:absolute;inset:0;transform-origin:50% 60%}
+.hero__links,.hero__fx,.hero__gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.has-gl .hero__fx{display:none}
+/* the SVG paths only carry the geometry of the stream; the light itself is drawn on the canvases */
+.hero__dir{position:absolute;left:0;top:0;z-index:4;padding:.18rem .7rem;border-radius:999px;font-size:.75rem;font-weight:800;color:#fff;opacity:0;white-space:nowrap;pointer-events:none}
+.hero__dir--a{background:linear-gradient(90deg,var(--cyan),var(--blue))}
+.hero__dir--b{background:linear-gradient(90deg,var(--violet),var(--magenta))}
+.hero__links{overflow:visible}
+.hero__link{opacity:0}
+.hero__link--a{stroke:url(#hero-ga)}
+.hero__link--b{stroke:url(#hero-gb)}
+.hero__phone,.hero__dash{position:absolute;left:50%;top:50%;will-change:transform}
+/* the size of each device comes from its own stylesheet (hero-phone.css, hero-dash.css) */
+.hero__phone{width:max-content;z-index:3}
+.hero__dash{z-index:2}
+
+.hero__tag{position:absolute;inset:100% 0 auto 0;margin-top:26px;text-align:center;line-height:1.5;color:var(--ink-2)}
+.hero__tag b{display:block;font-size:30px;font-weight:800;color:var(--ink)}
+.hero__tag span{font-size:21px}
+.hero__tag--phone{inset-inline:-60%}
+.hero__halo{position:absolute;inset:-12% -42%;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(69,95,233,.42),rgba(122,60,240,.16) 55%,transparent)}
+
+.hero__caps{position:absolute;z-index:6;inset:auto 0 6svh 0;height:0;pointer-events:none}
+.hero__cap{position:absolute;inset:auto 0 0 0;margin-inline:auto;padding-inline:var(--pad);max-width:44em;text-align:center;
+  font-size:clamp(1.1rem,1.9vw,1.75rem);font-weight:750;line-height:1.5;opacity:0;text-wrap:balance}
+.hero__cap[data-cap="3"]{color:var(--snow);font-size:clamp(1.4rem,3vw,2.75rem);font-weight:800}
+.hero__thread{position:absolute;z-index:4;left:50%;top:50%;width:3px;height:50%;margin-left:-1.5px;border-radius:3px;opacity:0;
+  transform-origin:50% 0;background:linear-gradient(#38c6f4,#455FE9 35%,#7a3cf0);
+  box-shadow:0 0 16px 2px rgba(69,95,233,.85),0 0 70px 10px rgba(122,60,240,.45)}
+.hero__hint{position:absolute;z-index:6;left:50%;bottom:1.6svh;width:22px;height:34px;margin-left:-11px;border-radius:12px;
+  box-shadow:inset 0 0 0 1.5px rgba(12,16,34,.28)}
+.hero__hint i{position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--blue);
+  animation:hero-hint 1.8s var(--ease) infinite}
+@keyframes hero-hint{0%{transform:translateY(0);opacity:1}70%,100%{transform:translateY(11px);opacity:0}}
+.rm .hero__hint i{animation:none}
+
+/* ================= vertical composition (phones, portrait tablets) ================= */
+[data-layout="v"] .hero__tag{display:none}
+[data-layout="v"] .hero__duo{display:flex}
+[data-layout="v"] .hero__hint{display:none}
+[data-layout="v"] .hero__caps{bottom:auto;top:calc(var(--top-h) + 2.2svh)}
+[data-layout="v"] .hero__cap{inset:0 0 auto 0;max-width:22em;font-size:clamp(.95rem,2.6vw,1.3rem);line-height:1.55}
+[data-layout="v"] .hero__cap[data-cap="3"]{font-size:clamp(1.25rem,4.4vw,2rem)}
+@media (max-width:640px){.hero__head{inset-block-start:calc(var(--top-h) + 1.6svh)}}
+/* the devices are placed by the script: nothing of the scene is shown before it has run */
+#hero:not(.is-ready) .hero__world,#hero:not(.is-ready) .hero__head{visibility:hidden}
+/* one light only: the short beam of the core scene (the hero no longer draws its own, which did not line up with it) */
+.hero__thread{display:none}
+
+/* ===== live hero (no scroll story): floating phone, entrance veil ===== */
+.hero__enter{position:absolute;inset:0;z-index:5;background:var(--mist);pointer-events:none;will-change:opacity}
+.hero__halo{opacity:1}
+/* the phone floats: a slow, small bob (transform only). Its own layer, so the tilt set by the script stays. */
+.hero__phone .ph,.hero__phone .hero__halo{animation:hero-float 6.5s ease-in-out infinite;will-change:transform}
+.hero__dash>:first-child{animation:hero-float 8s ease-in-out -3s infinite reverse;--float:4px}
+@keyframes hero-float{0%,100%{transform:translate3d(0,calc(var(--float,9px) * -1),0) rotate(-.35deg)}50%{transform:translate3d(0,var(--float,9px),0) rotate(.35deg)}}
+.is-idle .hero__phone .ph,.is-idle .hero__phone .hero__halo,.is-idle .hero__dash>:first-child,
+.rm .hero__phone .ph,.rm .hero__phone .hero__halo,.rm .hero__dash>:first-child{animation-play-state:paused}
+[data-layout="v"] .hero__dash>:first-child{animation:none}
+[data-layout="v"] .hero__phone .ph{--float:7px}
+@media (max-height:700px){.hero__hint{display:none}}
+
+/* ===== only the two devices on the first screen ===== */
+.hero__head.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);inset:auto;padding:0}
+.hero__dash>:first-child{animation:none}
+
+/* ===== the two actions under the devices (placed by the script) ===== */
+.hero__btn{position:absolute;left:0;top:0;z-index:4;display:inline-flex;align-items:center;gap:.5rem;height:48px;padding-inline:1.35rem;border-radius:999px;
+  font-weight:800;font-size:.98rem;white-space:nowrap;transition:box-shadow .25s var(--ease),filter .25s}
+.hero__btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero__btn--app{background:var(--blue);color:#fff;box-shadow:0 12px 28px -10px rgba(69,95,233,.7)}
+.hero__btn--mgr{background:#0b0d16;color:#fff;box-shadow:0 12px 28px -12px rgba(12,16,34,.6)}
+.hero__btn:hover{filter:brightness(1.12);box-shadow:0 16px 34px -10px rgba(69,95,233,.75)}
+[data-layout="v"] .hero__btn{height:44px;padding-inline:.95rem;font-size:.84rem;gap:.4rem}
+[data-layout="v"] .hero__btn svg{width:17px;height:17px}
+/* the «ارسال» / «دریافت» tags on the streams: removed at the user's request (the script still places them) */
+.hero__dir{display:none}
+
+/* the first screen is exactly one screen tall and scrolls away at once (it used to stay pinned for half a screen) */
+#hero{height:100svh}
+
+/* ===== the slogan is back on the first screen, above the two devices; a line of text beside each device ===== */
+.hero__head{inset-block-start:calc(var(--top-h) + 1.6svh);pointer-events:none}
+.hero__head .kicker{font-size:clamp(.8rem,1.1vw,1rem)}
+.hero__title{margin-top:.15rem;font-size:clamp(1.25rem,2.7vw,2.7rem);line-height:1.35}
+.hero__note{position:absolute;left:0;top:0;z-index:4;margin:0;width:max-content;max-width:min(44vw,30rem);text-align:center;
+  font-size:clamp(.8rem,1.05vw,1rem);font-weight:700;line-height:1.5;color:var(--ink-2);text-wrap:balance}
+[data-layout="v"] .hero__note{font-size:.74rem;max-width:45vw;line-height:1.45}
+[data-layout="v"] .hero__title{font-size:clamp(1.15rem,5.2vw,1.6rem)}
+[data-layout="v"] .hero__head .kicker{font-size:.74rem}
+@media (max-height:520px){.hero__head .kicker{display:none}.hero__title{font-size:1.15rem}}

@@ -1,0 +1,9 @@
+# working files of the homepage tools (screenshots, backups, scratch), never committed
+shots/
+snapshots/
+build/
+i18n-work/
+attic/
+tools/core-bundle/node_modules/
+tools/_chk.mjs
+__pycache__/

@@ -1,0 +1,121 @@
+/* The English page (html[dir="ltr"]): the same layout, mirrored where the Persian one is laid out right to left.
+   Most rules of the page use logical properties (inline-start / inline-end) and follow by themselves; this file
+   only holds what is physical on purpose in the Persian page (scenes set direction:ltr with right-to-left
+   children, positions in left / right, arrows) and the English font. */
+
+/* ---------- type: Inter for the English page (docs/assets/webfonts/Inter-var.woff2, a local copy) ---------- */
+@font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:swap;src:url(../fonts/Inter-var.woff2) format('woff2')}
+html[dir="ltr"]{--font:'Inter','Vazirmatn',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+html[dir="ltr"] body{line-height:1.6}
+html[dir="ltr"] .kicker{letter-spacing:.01em}
+html[dir="ltr"] .hd-win{font-family:'Inter',system-ui,sans-serif}
+/* the switch back to Persian is written in Persian */
+html[dir="ltr"] .top__lang{font-family:'Vazirmatn',system-ui,sans-serif;font-size:.8rem;letter-spacing:0}
+
+/* ---------- bar, menu sheet, chapter rail, download dialogs ---------- */
+html[dir="ltr"] .menu__list a::after{transform:rotate(-135deg)}
+html[dir="ltr"] .rail a span{transform:translateX(6px)}
+html[dir="ltr"] .rail a:hover span,html[dir="ltr"] .rail a:focus-visible span{transform:none}
+html[dir="ltr"] .ldl__what b{text-align:start}
+html[dir="ltr"] .ldl__head{background:linear-gradient(240deg,rgba(18,200,255,.14),rgba(122,47,247,.12))}
+
+/* ---------- hero: the phone's app screen (the real app in English is laid out left to right) ---------- */
+html[dir="ltr"] .app__bar{padding:0 12px 0 16px}
+html[dir="ltr"] .app__proxy-2{justify-content:flex-start}
+html[dir="ltr"] .app__chev{transform:scaleX(-1)}
+html[dir="ltr"] .app__quick{padding:0 8px 0 16px}
+/* the dashboard (admin_v2 in English: sidebar on the left); its rows of mixed direction were written for rtl */
+html[dir="ltr"] .hd-legend span{direction:ltr}
+html[dir="ltr"] .hd-axis span{direction:ltr}
+html[dir="ltr"] .hd-box{direction:ltr}
+html[dir="ltr"] .hd-tr .ltr{text-align:left}
+html[dir="ltr"] .hd-top{background:linear-gradient(90deg,#2f6df1,#4257e0 55%,#5a4ee8)}
+html[dir="ltr"] .hd-card::before{background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 25%,transparent))}
+
+/* ---------- the app chapter: the copy on the left, the computer and phone on the right ---------- */
+html[dir="ltr"] .desktop{direction:rtl}
+html[dir="ltr"] .desktop>*{direction:ltr}
+@media (min-width:901px){html[dir="ltr"] .desktop{padding-left:var(--pad);padding-right:max(var(--pad),64px)}}
+html[dir="ltr"] .desktop__phone{right:auto;left:-5%}
+html[dir="ltr"] .desktop__chip[data-c="tray"]{right:auto;left:-3%}
+html[dir="ltr"] .desktop__chip[data-c="login"]{left:auto;right:-3%}
+@media (max-width:860px){
+  html[dir="ltr"] .desktop__phone{left:-11%}
+  html[dir="ltr"] .desktop__chip[data-c="tray"]{left:2%}
+  html[dir="ltr"] .desktop__chip[data-c="login"]{right:2%}
+}
+html[dir="ltr"] .desktop__sheen{background:linear-gradient(255deg,rgba(255,255,255,.5),transparent 22%)}
+
+/* ---------- all devices: the strip runs the other way (cross.js); captions and buttons read left to right ---------- */
+html[dir="ltr"] .cross__cap,html[dir="ltr"] .cross__get,html[dir="ltr"] .cross__gets,html[dir="ltr"] .cross__split{direction:ltr}
+html[dir="ltr"] .cross__menu a,html[dir="ltr"] .cross__menu b,html[dir="ltr"] .cross__menu a>span{text-align:left}
+html[dir="ltr"] .cross__get{padding:.35rem 1.3rem .35rem 1.15rem}
+
+/* ---------- slogans ---------- */
+html[dir="ltr"] .claims__row li{direction:ltr}
+
+/* ---------- manager: the phone and the fragments change sides with the panel ---------- */
+html[dir="ltr"] .manager__phone{left:auto;right:-4%}
+html[dir="ltr"] .manager__bit[data-b="server"]{right:auto;left:-5%}
+html[dir="ltr"] .manager__bit[data-b="users"]{right:auto;left:-7%}
+html[dir="ltr"] .manager__bit[data-b="phone"]{left:auto;right:12%}
+html[dir="ltr"] .manager__bit[data-b="tg"]{right:auto;left:-3%}
+html[dir="ltr"] .manager__bit[data-b="backup"]{left:auto;right:-6%}
+@media (max-width:1100px){
+  html[dir="ltr"] .manager__bit[data-b="server"],html[dir="ltr"] .manager__bit[data-b="users"]{left:-2%}
+  html[dir="ltr"] .manager__bit[data-b="backup"]{right:-2%}
+  html[dir="ltr"] .manager__phone{right:-1%}
+}
+@media (max-width:860px){
+  html[dir="ltr"] .manager__phone{left:auto;right:2%}
+  html[dir="ltr"] .manager__bits{left:0;right:30%}
+}
+@media (max-width:640px){html[dir="ltr"] .manager__bits{left:0;right:36%}}
+
+/* ---------- privacy: the copy on the left, the real code shows on the right ---------- */
+html[dir="ltr"] .privacy__veil{background:linear-gradient(90deg,rgba(5,6,11,.94) 0%,rgba(5,6,11,.82) 38%,rgba(5,6,11,.28) 72%,rgba(5,6,11,.12) 100%)}
+html[dir="ltr"] .privacy__lens{-webkit-mask-image:linear-gradient(270deg,#000 0,#000 46%,transparent 66%);mask-image:linear-gradient(270deg,#000 0,#000 46%,transparent 66%)}
+html[dir="ltr"] .privacy__lens::before,html[dir="ltr"] .privacy__lens::after{background:linear-gradient(270deg,#12c8ff,rgba(91,123,255,.9) 30%,rgba(122,47,247,.5) 48%,transparent 64%)}
+html[dir="ltr"] .privacy__lens .privacy__code{background:linear-gradient(270deg,rgba(69,95,233,.22),transparent 60%)}
+html[dir="ltr"] .privacy__ol{padding-left:calc(44vw + clamp(3rem,6vw,7rem))}
+html[dir="ltr"] .privacy__file{left:auto;right:clamp(1rem,3vw,3rem)}
+@media (max-width:1100px){html[dir="ltr"] .privacy__veil{background:linear-gradient(90deg,rgba(5,6,11,.95) 0%,rgba(5,6,11,.86) 50%,rgba(5,6,11,.4) 100%)}}
+@media (max-width:820px){
+  html[dir="ltr"] .privacy__ol{padding-inline:2.6rem 1rem}
+  html[dir="ltr"] .privacy__veil{background:linear-gradient(180deg,rgba(5,6,11,.72),rgba(5,6,11,.86) 45%,rgba(5,6,11,.93))}
+  html[dir="ltr"] .privacy__lens{-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+  html[dir="ltr"] .privacy__file{right:auto}
+}
+
+/* ---------- advanced settings: the grouped names start at the left ---------- */
+html[dir="ltr"] .config__group ul{justify-content:flex-start}
+
+/* ---------- the bar: the English tab names are longer than the Persian ones; set the row a little tighter so the
+   whole menu still fits from 1181 px (the Persian bar fits there as it is) ---------- */
+@media (min-width:1181px) and (max-width:1520px){
+  html[dir="ltr"] .top{gap:.7rem}
+  html[dir="ltr"] .top__nav{gap:.75rem;font-size:.84rem;margin-inline-start:.6rem}
+  html[dir="ltr"] .top__tools{gap:.35rem}
+  html[dir="ltr"] .top__stars{padding-inline:.5rem;gap:.3rem}
+}
+@media (min-width:1181px) and (max-width:1320px){
+  html[dir="ltr"] .top__nav{gap:.6rem;font-size:.79rem;letter-spacing:-.005em;margin-inline-start:.4rem}
+  html[dir="ltr"] .top__brand{font-size:1.05rem}
+  html[dir="ltr"] .top__cta{padding-inline:.9rem}
+}
+@media (min-width:1181px) and (max-width:1240px){html[dir="ltr"] .top__nav{gap:.5rem;font-size:.77rem}html[dir="ltr"] .top{gap:.55rem}}
+
+/* ---------- the app chapter's headline is longer in English: it may take two lines instead of running under the window */
+html[dir="ltr"] .desktop__copy .h1{white-space:normal;text-wrap:balance;font-size:clamp(1.9rem,3.2vw,3.3rem)}
+
+/* ---------- privacy: the English statements are longer ("On your own server"): one line each, a size smaller ---------- */
+html[dir="ltr"] .privacy__lines{font-size:clamp(1.7rem,min(4.1vw,7.4svh),4rem)}
+html[dir="ltr"] .privacy__lines li{white-space:nowrap}
+@media (max-width:820px){html[dir="ltr"] .privacy__lines{font-size:clamp(1.45rem,min(7.6vw,6.4svh),3.4rem)}}
+
+/* ---------- hero on phones: the English button labels are longer; smaller type, and no icon on the narrowest screens ---------- */
+html[dir="ltr"] [data-layout="v"] .hero__btn{font-size:.72rem;padding-inline:.7rem;gap:.3rem}
+@media (max-width:400px){html[dir="ltr"] [data-layout="v"] .hero__btn svg{display:none}}
+
+/* ---------- network: the note is centred on phones (the Persian rule leans on its short text) ---------- */
+@media (max-width:640px){html[dir="ltr"] .network__note{left:50%;right:auto;transform:translateX(-50%)}}

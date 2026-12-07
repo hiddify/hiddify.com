@@ -1,0 +1,20 @@
+// Opens the site menu sheet on a phone-sized WebKit page and shoots it (light and dark chapter behind).
+import { createRequire } from 'node:module';
+import { PAGE } from './page.mjs';
+const require = createRequire('/home/dev/.claude/hiddify/pw/');
+const { webkit } = require('playwright');
+const b = await webkit.launch();
+const p = await b.newPage({ viewport: { width: 393, height: 852 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+await p.goto(PAGE + '?nointro&lite=0', { waitUntil: 'load' });
+await p.waitForTimeout(2000);
+await p.tap('.top__burger'); await p.waitForTimeout(900);
+console.log('open', await p.evaluate(() => [document.documentElement.className, getComputedStyle(document.getElementById('menu')).visibility]));
+await p.screenshot({ path: 'shots/menu-open.png' });
+await p.tap('.top__burger'); await p.waitForTimeout(700);
+await p.evaluate(() => scrollTo(0, document.getElementById('privacy').offsetTop + 900)); await p.waitForTimeout(1500);
+await p.tap('.top__burger'); await p.waitForTimeout(900);
+await p.screenshot({ path: 'shots/menu-open-dark.png' });
+await p.keyboard.press('Escape'); await p.waitForTimeout(600);
+console.log('closed', await p.evaluate(() => document.documentElement.classList.contains('menu-open')), errs.length ? errs : 'no errors');
+await b.close();

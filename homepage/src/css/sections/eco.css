@@ -1,0 +1,173 @@
+#eco{background:var(--night)}
+.eco__scene{position:relative;height:calc(230 * var(--lenk) * 1svh)}
+.eco__stage{--ch:clamp(230px,42svh,400px);background:var(--night)}
+
+/* the intro ribbon comes back. The dark, blurred, slowed look is baked into a tiny 320x120 clip
+   (tools/audit/eco-ribbon.sh): the page only scales it up, with no filter, blend mode or backdrop blur */
+.eco__ribbon{position:absolute;inset:0;overflow:hidden;opacity:.62;will-change:opacity}
+.eco__ribbon video{position:absolute;inset:6% 0 auto 0;width:100%;height:82%;object-fit:cover}
+.eco__shade{position:absolute;inset:0;background:
+  radial-gradient(60% 55% at 50% 52%,rgba(5,6,11,.15),rgba(5,6,11,.82) 78%),
+  linear-gradient(180deg,rgba(5,6,11,.75),rgba(5,6,11,0) 28%,rgba(5,6,11,0) 70%,var(--night))}
+
+.eco__in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;gap:clamp(1.2rem,5svh,3.4rem);padding-top:var(--top-h)}
+.eco__head{text-align:center}
+.eco__h{margin-top:.4rem;font-weight:800;letter-spacing:-.02em;line-height:1.2;font-size:clamp(1.9rem,min(4.6vw,7.4svh),4.4rem)}
+.eco__h .grad-text{background-image:linear-gradient(100deg,#3fd6ff,#7f95ff 45%,#c77dff)}
+
+.eco__duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(2rem,.42fr) auto minmax(2rem,.42fr) minmax(0,1fr);align-items:start}
+.eco__col{display:flex;flex-direction:column;align-items:center;min-width:0}
+.eco__card{width:100%;height:var(--ch);display:grid;grid-template-rows:minmax(0,1fr) auto;gap:clamp(.6rem,2svh,1.1rem);padding:clamp(.9rem,2.4svh,1.5rem);
+  border-radius:var(--r-l);background:linear-gradient(160deg,rgba(30,40,104,.9),rgba(9,12,38,.94));
+  box-shadow:inset 0 0 0 1.5px rgba(110,150,255,.5),0 30px 80px rgba(0,0,0,.55),0 0 80px rgba(69,95,233,.4);will-change:transform,opacity}
+.eco__shot{position:relative;margin:0;min-height:0;overflow:hidden;border-radius:var(--r-m);background:#f4f6fb}
+.eco__shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.eco__shot--phone img{object-position:50% 40%}
+.eco__shot--panel img{object-position:0 0}
+.eco__txt{text-align:center}
+.eco__txt h3{margin:0;font-size:clamp(1.15rem,1.7vw,1.6rem);font-weight:800}
+.eco__txt p{font-size:clamp(.8rem,1vw,.95rem);color:var(--snow-2);line-height:1.6}
+
+/* the Hiddify pair: glowing link through the core */
+.eco__link{position:relative;height:var(--ch);--p:1}
+.eco__link i{position:absolute;inset-inline:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;overflow:hidden;transform:scaleX(var(--p));transform-origin:100% 50%;
+  background:linear-gradient(90deg,#7a2ff7,#5b7bff 50%,#12c8ff);box-shadow:0 0 22px rgba(91,123,255,1)}
+.eco__link i{height:3px;margin-top:-1.5px}
+.eco__link--b i{transform-origin:100% 50%}
+.eco__link em,.eco__wire em{position:absolute;inset:0;animation:eco-run 2.6s linear infinite;animation-play-state:paused}
+.eco__link em::before{content:"";position:absolute;right:0;top:50%;width:26px;height:5px;margin-top:-2.5px;border-radius:6px;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.8)}
+.eco__link--b em{animation-delay:-1.3s}
+.eco__scene.is-on .eco__link em,.eco__scene.is-on .eco__wire em{animation-play-state:running}
+@keyframes eco-run{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@keyframes eco-run-y{from{transform:translateY(-100%)}to{transform:translateY(100%)}}
+.eco__core{position:relative;height:var(--ch);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;will-change:transform}
+.eco__gem{width:clamp(56px,6.4vw,92px);aspect-ratio:1;display:grid;place-items:center;border-radius:30%;
+  background:linear-gradient(140deg,#12c8ff,#455FE9 45%,#7a2ff7);box-shadow:0 0 0 1px rgba(255,255,255,.35) inset,0 0 50px rgba(69,95,233,.95),0 0 120px rgba(122,47,247,.6)}
+.eco__gem svg{width:54%;height:54%;fill:#fff}
+.eco__core b{position:absolute;top:calc(50% + clamp(56px,6.4vw,92px) / 2 + .7rem);font-size:.78rem;font-weight:700;letter-spacing:.04em;color:var(--snow-2);white-space:nowrap}
+
+/* each one also works alone: a plain, healthy wire to a neutral partner (never dimmer or slower) */
+.eco__solo{display:flex;flex-direction:column;align-items:center;--p:1;--o:1}
+.eco__wire{position:relative;width:2px;height:clamp(22px,5.5svh,54px);overflow:hidden;background:rgba(230,236,255,.8);transform:scaleY(var(--p));transform-origin:50% 0}
+.eco__wire em{animation-name:eco-run-y}
+.eco__wire em::before{content:"";position:absolute;left:0;top:0;width:100%;height:12px;background:#fff}
+.eco__other{display:flex;align-items:center;gap:.5rem;padding:.55rem 1.1rem;border-radius:999px;font-weight:700;font-size:clamp(.82rem,1.05vw,1rem);
+  color:#fff;background:rgba(20,26,70,.92);box-shadow:inset 0 0 0 1.5px rgba(220,226,255,.6);opacity:var(--o);white-space:nowrap}
+.eco__other svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+@media (max-width:1100px){.eco__duo{grid-template-columns:minmax(0,1fr) minmax(1.5rem,.22fr) auto minmax(1.5rem,.22fr) minmax(0,1fr)}}
+/* tablet portrait + phones: vertical story. cards are rows, the partner sits beside each card */
+@media (max-width:760px){
+  .eco__stage{--ch:clamp(92px,15svh,132px)}
+  .eco__in{gap:clamp(1rem,3.4svh,2rem)}
+  .eco__head{text-align:start}
+  .eco__h{font-size:clamp(1.7rem,8vw,2.6rem)}
+  .eco__duo{grid-template-columns:minmax(0,1fr);justify-items:stretch}
+  .eco__col{flex-direction:row;align-items:center}
+  .eco__card{flex:1;min-width:0;grid-template-rows:none;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.8rem;padding:.7rem;border-radius:20px}
+  .eco__shot{width:calc(var(--ch) - 1.4rem);height:calc(var(--ch) - 1.4rem);border-radius:12px}
+  .eco__shot--phone img{object-position:50% 36%;transform:scale(1.5)}
+  .eco__txt{text-align:start}
+  .eco__txt p{font-size:.78rem}
+  .eco__solo{flex-direction:row;flex:none}
+  .eco__wire{width:clamp(14px,5vw,30px);height:2px;transform:scaleX(var(--p));transform-origin:100% 50%}
+  .eco__wire em{animation-name:eco-run}
+  .eco__wire em::before{left:auto;right:0;width:10px;height:100%}
+  .eco__other{white-space:normal;width:6.6rem;padding:.5rem .7rem;border-radius:14px;font-size:.74rem;line-height:1.5;gap:.4rem}
+  .eco__other svg{flex:none;width:15px;height:15px}
+  .eco__link{height:clamp(22px,4.4svh,40px);width:calc(100% - 6.6rem - clamp(14px,5vw,30px))}
+  .eco__link i{inset:0 auto 0 50%;width:2px;height:auto;margin:0 0 0 -1px;transform:scaleY(var(--p));transform-origin:50% 0}
+  .eco__link em{animation-name:eco-run-y}
+  .eco__link em::before{right:auto;left:0;top:0;margin:0;width:100%;height:14px}
+  .eco__core{height:auto;flex-direction:row;justify-content:center;gap:.7rem;width:calc(100% - 6.6rem - clamp(14px,5vw,30px))}
+  .eco__gem{width:46px}
+  .eco__core b{position:static}
+}
+@media (max-width:760px) and (min-width:560px){.eco__in{max-width:560px}}
+@media (max-width:760px){.eco__card{height:auto;min-height:var(--ch)}}
+@media (max-width:420px){
+  .eco__shot{width:64px;height:64px}
+  .eco__card{gap:.6rem;padding:.6rem}
+  .eco__txt h3{font-size:1.02rem}
+  .eco__txt p{font-size:.72rem;line-height:1.55}
+  .eco__other{width:5.6rem;font-size:.7rem;padding:.45rem .55rem}
+  .eco__other svg{display:none}
+  .eco__link,.eco__core{width:calc(100% - 5.6rem - clamp(14px,5vw,30px))}
+}
+
+/* ---------- flow: downloads, stats, FAQ, footer ---------- */
+.eco__flow{position:relative;background:linear-gradient(180deg,var(--night),var(--night-2) 30%,var(--night))}
+.eco__get{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.4vw,2rem);padding-block:clamp(2rem,7svh,5rem) clamp(3rem,10svh,7rem)}
+.eco__getcol{padding:clamp(1.3rem,2.6vw,2.4rem);border-radius:var(--r-l);background:linear-gradient(160deg,rgba(40,54,140,.4),rgba(12,16,48,.6));box-shadow:inset 0 0 0 1.5px rgba(110,150,255,.32)}
+.eco__gh{font-size:var(--t-h2);font-weight:800;line-height:1.3}
+.eco__gp{color:var(--snow-2);margin-top:.2rem}
+.eco__os{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.3rem}
+.eco__os a{display:inline-flex;align-items:center;gap:.55rem;min-height:48px;padding:.5rem 1.1rem;border-radius:999px;font-weight:700;font-size:.95rem;
+  background:#fff;color:var(--ink);transition:transform .25s var(--ease),box-shadow .25s}
+.eco__os a:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(111,134,255,.4)}
+.eco__os a.is-main{background:var(--blue);color:#fff;padding-inline:1.4rem;box-shadow:0 0 0 1px rgba(255,255,255,.2) inset,0 10px 34px rgba(69,95,233,.55)}
+.eco__os a.is-main img{filter:brightness(0) invert(1)}
+.eco__os img{width:22px;height:22px}
+.eco__more{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;margin-top:1.2rem;font-size:.9rem;font-weight:600}
+.eco__more a{color:#b9c5ff;padding-block:.55rem;text-decoration:underline;text-decoration-color:rgba(185,197,255,.35);text-underline-offset:.35em}
+.eco__more a:hover{text-decoration-color:currentColor}
+
+.eco__sh{text-align:center}
+.eco__sh p{color:var(--snow-2);margin-top:.3rem}
+.eco__sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(1.5rem,5svh,3rem);border-block:1px solid var(--line-d)}
+.eco__stat{display:grid;align-content:start;justify-items:center;gap:.2rem;text-align:center;padding:clamp(1.2rem,3.4svh,2.2rem) .6rem;transition:background .25s}
+.eco__stat:hover{background:rgba(255,255,255,.04)}
+.eco__stat:nth-child(n+5){border-top:1px solid var(--line-d)}
+.eco__stat b{font-size:clamp(1.7rem,3.4vw,3.1rem);font-weight:800;line-height:1.2;letter-spacing:-.01em;min-height:1.2em;
+  background:linear-gradient(100deg,#fff,#8fe6ff 55%,#c08cff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.eco__stat span{font-size:.85rem;color:var(--snow-2);line-height:1.6;max-width:16em}
+
+.eco__faq{padding-block:clamp(3rem,11svh,8rem) clamp(3rem,9svh,6rem);max-width:54rem;margin-inline:auto}
+.eco__faq>h3{text-align:center}
+.eco__qs{margin-top:clamp(1.2rem,4svh,2.4rem);border-top:1px solid var(--line-d)}
+.eco__q{border-bottom:1px solid var(--line-d)}
+.eco__q summary{display:flex;align-items:center;gap:1rem;min-height:64px;padding-block:1rem;cursor:pointer;list-style:none;font-weight:700;font-size:clamp(1rem,1.3vw,1.2rem)}
+.eco__q summary::-webkit-details-marker{display:none}
+.eco__q summary span{flex:1}
+.eco__q summary i{flex:none;position:relative;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line-d);transition:transform .3s var(--ease),background .3s}
+.eco__q summary i::before,.eco__q summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;margin:-.75px 0 0 -5.5px;background:currentColor}
+.eco__q summary i::after{transform:rotate(90deg)}
+.eco__q[open] summary i{transform:rotate(45deg);background:rgba(111,134,255,.25)}
+.eco__a{padding:0 0 1.6rem;color:var(--snow-2);font-size:.97rem;line-height:1.95}
+.eco__a p{margin:.6rem 0}
+.eco__a ol,.eco__a ul{margin:.6rem 0;padding-inline-start:1.4rem}
+.eco__a li{margin-block:.5rem}
+.eco__a strong{color:var(--snow)}
+.eco__a a{color:#b9c5ff;text-decoration:underline;text-underline-offset:.3em;overflow-wrap:anywhere}
+
+.eco__foot{border-top:1px solid var(--line-d)}
+.eco__footin{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem 2rem;padding-block:1.6rem max(1.6rem,env(safe-area-inset-bottom))}
+.eco__brand{display:flex;align-items:center;gap:.6rem;font-weight:800}
+.eco__brand svg{width:24px;height:24px;fill:#fff}
+.eco__brand em{font-style:normal;font-weight:500;font-size:.85rem;color:var(--snow-2);margin-inline-start:.4rem}
+.eco__fnav{display:flex;flex-wrap:wrap;gap:.2rem 1.4rem;font-size:.9rem;color:var(--snow-2)}
+.eco__fnav a{padding-block:.7rem}
+.eco__fnav a:hover{color:#fff}
+
+@media (max-width:900px){.eco__sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.eco__stat:nth-child(n+3){border-top:1px solid var(--line-d)}}
+@media (max-width:760px){
+  .eco__get{grid-template-columns:minmax(0,1fr)}
+  .eco__os a{flex:1 1 auto;justify-content:center}
+  .eco__sh{text-align:start}.eco__faq>h3{text-align:start}
+}
+
+.eco__free{display:flex;flex-wrap:wrap;gap:.4rem;margin:.2rem 0 .9rem}
+.eco__free span{padding:.2rem .75rem;border-radius:999px;font-size:.8rem;font-weight:700;color:#fff;background:linear-gradient(110deg,#0088ff,var(--blue) 60%,var(--violet))}
+
+/* footer: the social networks as their own marks */
+.eco__socs{display:flex;flex-wrap:wrap;gap:.6rem}
+.eco__soc{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.06);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);color:#fff;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.eco__soc svg{width:22px;height:22px}
+.eco__soc--telegram{color:#26A5E4}
+.eco__soc--youtube{color:#FF0000}
+.eco__soc:hover{transform:translateY(-3px);background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),0 10px 24px -10px currentColor}
+/* the cut-out parts of the two marks are white in the originals (play triangle, paper plane) */
+.eco__soc--youtube svg{background:linear-gradient(#fff,#fff) center/42% 42% no-repeat}
+.eco__soc--telegram svg{background:radial-gradient(circle,#fff 62%,transparent 64%)}
+.eco__stats{padding-top:clamp(2.5rem,8svh,5.5rem)}

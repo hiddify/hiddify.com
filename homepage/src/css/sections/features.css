@@ -1,0 +1,71 @@
+/* Stacking cards: the heading stays, every card sticks at the same place and the next one slides up over it.
+   The stacking itself is pure CSS (position: sticky), so it follows the finger exactly and reverses by itself;
+   the script only pushes the covered card back a little (transform / opacity). */
+.features{--bg:var(--mist);--head:9.5rem;--stick:calc(var(--top-h) + var(--head));--card-h:min(58svh,30rem);
+  /* room below the last card, so it lands on the stack while the section still fills the screen */
+  padding-block:clamp(3rem,9svh,7rem) max(8svh,calc(100svh - var(--stick) - var(--card-h) - 3.5rem + 5svh))}
+.features__wrap{position:relative}
+.features__head{position:sticky;top:var(--top-h);z-index:1;height:var(--head);display:flex;flex-direction:column;justify-content:center;
+  text-align:center;background:linear-gradient(var(--mist) 78%,transparent)}
+.features__head .h1{font-size:clamp(1.6rem,3.6vw,3.25rem);margin-top:.35rem}
+.features__stack{list-style:none;margin:0 auto;padding:0;max-width:60rem}
+.features__card{position:sticky;top:calc(var(--stick) + var(--i) * .7rem);height:var(--card-h);margin-bottom:42svh}
+.features__card:last-child{margin-bottom:0}
+.features__in{position:relative;height:100%;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:clamp(1rem,3vw,3rem);
+  padding:clamp(1.25rem,3vw,3rem);border-radius:var(--r-xl);background:#fff;overflow:hidden;transform-origin:50% 0;will-change:transform;
+  box-shadow:0 0 0 1px rgba(69,95,233,.1),0 -14px 40px -22px rgba(20,30,110,.35),0 40px 80px -40px rgba(20,30,110,.35)}
+/* the accent of the card: a vivid band of light in its corner */
+.features__in::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--a) 26%,transparent),transparent 62%),
+             radial-gradient(60% 80% at 100% 100%,color-mix(in srgb,var(--b) 22%,transparent),transparent 60%)}
+.features__in::after{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--a),var(--b))}
+/* the shade that falls on a card when the next one covers it */
+.features__shade{position:absolute;inset:0;border-radius:inherit;background:#2a3aa8;opacity:0;pointer-events:none;z-index:3}
+.features__text{position:relative;z-index:1}
+.features__no{display:block;font-size:clamp(1.15rem,1.8vw,1.6rem);font-weight:800;letter-spacing:.06em;
+  background:linear-gradient(90deg,var(--a),var(--b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.features__text h3{margin:.3rem 0 .7rem;font-size:clamp(1.4rem,2.9vw,2.5rem);font-weight:800;line-height:1.3;letter-spacing:-.01em}
+.features__text h3 em{font-style:normal;font-size:.42em;font-weight:700;vertical-align:middle;padding:.2em .7em;border-radius:999px;
+  background:color-mix(in srgb,var(--a) 16%,#fff);color:color-mix(in srgb,var(--a) 70%,#000)}
+.features__text p{font-size:clamp(.95rem,1.25vw,1.15rem);line-height:1.9;color:var(--ink-2);max-width:30em}
+.features__text small{display:block;margin-top:.7rem;font-size:.8rem;color:var(--ink-3)}
+.features__art{position:relative;z-index:1;display:grid;place-items:center;min-width:0}
+
+/* ---- the small pictures inside the cards (HTML only) ---- */
+.features__art>div{width:min(100%,22rem);padding:1.1rem;border-radius:1.4rem;background:rgba(255,255,255,.86);
+  box-shadow:0 0 0 1px rgba(12,16,34,.06),0 24px 50px -24px rgba(20,30,110,.4);font-size:.9rem;font-weight:700}
+.fx-toggle{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;font-size:1rem}
+.fx-toggle i,.fx-apps i{flex:none;width:2.6rem;height:1.5rem;border-radius:1rem;background:#d5d9ea;position:relative;transition:none}
+.fx-toggle i::after,.fx-apps i::after{content:"";position:absolute;top:.2rem;inset-inline-start:.2rem;width:1.1rem;height:1.1rem;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.fx-toggle i,.fx-apps i.is-on{background:linear-gradient(90deg,var(--a),var(--b))}
+.fx-toggle i::after,.fx-apps i.is-on::after{inset-inline-start:1.3rem}
+.fx-row{display:flex;justify-content:space-between;align-items:center;padding:.75rem .9rem;margin-top:.5rem;border-radius:.9rem;background:#f3f5ff}
+.fx-row em{font-style:normal;font-size:.72rem;padding:.15rem .6rem;border-radius:999px;color:#fff;background:var(--c)}
+.fx-hub{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;text-align:center}
+.fx-hub span,.fx-chips span{padding:.7rem .4rem;border-radius:.9rem;background:#f3f5ff}
+.fx-hub b,.fx-chips b{grid-column:1/-1;padding:.7rem;border-radius:.9rem;color:#fff;background:linear-gradient(90deg,var(--a),var(--b));text-align:center}
+.fx-chips{display:grid;gap:.55rem;text-align:center}
+.fx-seg small{display:block;margin-bottom:.6rem;color:var(--ink-3);font-size:.78rem;text-align:left}
+.fx-seg div{display:grid;grid-template-columns:repeat(4,auto);gap:.3rem;padding:.3rem;border-radius:.9rem;background:#eef0fb;font-size:.78rem;text-align:center}
+.fx-seg span{padding:.6rem .3rem;border-radius:.65rem}
+.fx-seg .is-on{color:#fff;background:linear-gradient(90deg,var(--a),var(--b));box-shadow:0 6px 16px -6px var(--b)}
+.fx-chain{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.35rem;text-align:center}
+.fx-chain span{padding:.6rem .7rem;border-radius:.8rem;background:#f3f5ff}
+.fx-chain .is-on{color:#fff;background:linear-gradient(90deg,var(--a),var(--b))}
+.fx-chain i{width:1.1rem;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--a),var(--b))}
+.fx-chain small{flex-basis:100%;margin-top:.7rem;font-size:.78rem;font-weight:600;color:var(--ink-2)}
+.fx-apps{display:grid;gap:.5rem}
+.fx-apps div{display:flex;justify-content:space-between;align-items:center;padding:.65rem .9rem;border-radius:.9rem;background:#f3f5ff}
+
+/* ---- phones and narrow screens: text above, picture below, shorter stick ---- */
+@media (max-width:760px){
+  .features{--head:7.6rem;--card-h:min(64svh,31rem)}
+  .features__in{grid-template-columns:1fr;grid-template-rows:auto 1fr;align-items:start;gap:.9rem;padding:1.3rem 1.2rem 1.1rem;border-radius:var(--r-l)}
+  .features__card{margin-bottom:36svh;top:calc(var(--stick) + var(--i) * .45rem)}
+  .features__text p{line-height:1.8}
+  .features__art{align-self:end}
+  .features__art>div{padding:.8rem;font-size:.82rem}
+  .fx-row,.fx-apps div{padding:.55rem .8rem;margin-top:.4rem}
+  .fx-hub span,.fx-chips span,.fx-hub b,.fx-chips b{padding:.55rem .4rem}
+}
+@media (max-height:640px){.features{--card-h:68svh}.features__text small{display:none}}

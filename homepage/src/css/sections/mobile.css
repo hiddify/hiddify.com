@@ -1,0 +1,83 @@
+.mobile{--ph:min(68svh,720px);display:grid;grid-template-rows:auto 1fr;justify-items:center;padding-top:calc(var(--top-h) + 3svh);padding-bottom:4svh}
+/* the night of the 3D core lifts like a curtain with a lit edge (transform only, no grey cross-fade) */
+.mobile__night{position:absolute;inset:-2% 0 auto 0;height:106%;background:#000;z-index:5;pointer-events:none;will-change:transform;
+  border-radius:0 0 50% 50%/0 0 7% 7%}
+.mobile__night::after{content:"";position:absolute;inset:auto 6% 0 6%;height:3px;border-radius:3px;background:var(--grad);
+  box-shadow:0 0 22px 3px rgba(69,95,233,.9),0 0 70px 10px rgba(122,47,247,.55)}
+.mobile__halo{position:absolute;left:50%;top:58%;width:min(120vw,1180px);aspect-ratio:1;margin:calc(min(120vw,1180px) / -2) 0 0 calc(min(120vw,1180px) / -2);
+  background:radial-gradient(34% 34% at 36% 38%,rgba(18,200,255,.30),transparent 70%),radial-gradient(36% 36% at 66% 62%,rgba(226,60,240,.20),transparent 70%),
+    radial-gradient(closest-side,rgba(69,95,233,.34),rgba(122,47,247,.16) 46%,transparent 70%);pointer-events:none;will-change:transform,opacity}
+.mobile__head{position:relative;z-index:2;text-align:center;padding-inline:var(--pad)}
+.mobile__head .h1{margin-top:.2em}
+.mobile__os{list-style:none;margin:.9rem 0 0;padding:0;display:flex;justify-content:center;gap:.6rem}
+.mobile__os li{display:flex;align-items:center;gap:.4rem;padding:.25rem .8rem;border-radius:999px;background:#fff;box-shadow:0 0 0 1.5px rgba(69,95,233,.18),var(--shadow-1);
+  font-size:.82rem;font-weight:700;color:var(--ink-2)}
+.mobile__rig{position:relative;z-index:2;align-self:center;height:var(--ph);aspect-ratio:786/1704;perspective:1500px}
+.mobile__device{position:absolute;inset:0;padding:calc(var(--ph)*.013);border-radius:calc(var(--ph)*.078);
+  background:linear-gradient(140deg,#3b3f4e,#0b0c12 38%,#14151d 62%,#454959);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 0 0 calc(var(--ph)*.005) #0a0b10,0 1px 0 rgba(255,255,255,.2);
+  transform-style:preserve-3d;will-change:transform}
+.mobile__device::before,.mobile__device::after{content:"";position:absolute;width:calc(var(--ph)*.006);background:#23252f;border-radius:2px}
+.mobile__device::before{left:calc(var(--ph)*-.005);top:22%;height:9%}
+.mobile__device::after{right:calc(var(--ph)*-.005);top:27%;height:13%}
+.mobile__screen{position:relative;height:100%;border-radius:calc(var(--ph)*.066);overflow:hidden;background:#f7f7fb;isolation:isolate}
+.mobile__s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+.mobile__island{position:absolute;left:50%;top:calc(var(--ph)*.026);width:24%;height:calc(var(--ph)*.03);margin-left:-12%;border-radius:999px;background:#05060a}
+.mobile__glare{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(112deg,rgba(255,255,255,.26),rgba(255,255,255,0) 26%,rgba(255,255,255,0) 72%,rgba(255,255,255,.10))}
+.mobile__tap{position:absolute;z-index:2;left:50%;top:48.5%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;border-radius:50%;
+  border:2px solid var(--blue);background:rgba(69,95,233,.12);opacity:0}
+.mobile__shadow{position:absolute;left:-12%;right:-12%;bottom:-9%;height:16%;background:radial-gradient(closest-side,rgba(18,26,96,.5),rgba(18,26,96,.18) 55%,transparent);will-change:transform}
+.mobile__pulse{position:absolute;inset:0;pointer-events:none}
+.mobile__pulse i{position:absolute;left:50%;top:48.5%;width:150%;aspect-ratio:1;margin:-75% 0 0 -75%;border-radius:50%;will-change:transform,opacity;
+  border:2px solid rgba(69,95,233,.75);box-shadow:0 0 0 1px rgba(18,200,255,.35),inset 0 0 40px rgba(69,95,233,.18)}
+.mobile__pulse i:nth-child(2){border-color:rgba(122,47,247,.7)}
+
+.mobile__tags{list-style:none;margin:0;padding:0}
+.mobile__tag{position:absolute;display:grid;gap:.1rem;width:max-content;max-width:min(26vw,300px);padding:.75rem 1.1rem;border-radius:var(--r-m);
+  background:#fff;box-shadow:0 1px 2px rgba(7,11,31,.08),0 14px 34px rgba(40,56,160,.16);border:1.5px solid rgba(69,95,233,.2);will-change:transform,opacity;--tc:var(--blue)}
+.mobile__tag[data-t="2"]{--tc:#12a5e6}.mobile__tag[data-t="3"]{--tc:var(--violet)}.mobile__tag[data-t="4"]{--tc:#c81fd8}
+.mobile__tag b{color:var(--ink)}
+.mobile__tag b{font-size:clamp(1rem,1.35vw,1.3rem);font-weight:800;line-height:1.5}
+.mobile__tag>span{font-size:.92rem;color:var(--ink-2)}
+.mobile__tag::before{content:"";position:absolute;top:50%;width:clamp(18px,3vw,44px);height:2.5px;margin-top:-1px;background:var(--tc);border-radius:2px}
+.mobile__tag::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-3.5px;border-radius:50%;background:var(--tc);box-shadow:0 0 0 4px color-mix(in srgb,var(--tc) 22%,transparent)}
+.mobile__tag[data-side="r"]{left:calc(100% + clamp(26px,4vw,64px))}
+.mobile__tag[data-side="r"]::before{right:100%}
+.mobile__tag[data-side="r"]::after{right:calc(100% + clamp(18px,3vw,44px) - 2px)}
+.mobile__tag[data-side="l"]{right:calc(100% + clamp(26px,4vw,64px))}
+.mobile__tag[data-side="l"]::before{left:100%}
+.mobile__tag[data-side="l"]::after{left:calc(100% + clamp(18px,3vw,44px) - 2px)}
+.mobile__tag[data-t="1"]{top:12%}
+.mobile__tag[data-t="2"]{top:34%}
+.mobile__tag[data-t="3"]{top:56%}
+.mobile__tag[data-t="4"]{top:76%}
+
+@media (min-width:1600px){.mobile{--ph:min(68svh,780px)}}
+@media (max-width:900px){.mobile__tag{max-width:27vw;padding:.55rem .8rem}.mobile__tag>span{font-size:.78rem}}
+/* phones: one caption at a time under the device */
+@media (max-width:640px){
+  .mobile{--ph:min(56svh,520px);grid-template-rows:auto 1fr auto;padding-bottom:calc(5svh + 76px)}
+  .mobile__head .h1{font-size:clamp(1.7rem,8vw,2.2rem)}
+  .mobile__os{margin-top:.5rem}
+  .mobile__tag,.mobile__tag[data-side]{left:50%;right:auto;top:calc(100% + 18px);width:min(84vw,340px);max-width:none;margin-left:calc(min(84vw,340px) / -2);
+    text-align:center;justify-items:center}
+  .mobile__tag::before,.mobile__tag::after{display:none}
+}
+/* short and wide (a phone held sideways, a low laptop window): the phone must fit under the headline */
+@media (min-width:861px) and (max-height:700px){.mobile{--ph:min(54svh,720px)}}
+/* the chapter comes up over the dark, empty lower half of the core stage (no long black stretch between the two) */
+#mobile{margin-top:-44svh;z-index:3}
+/* its dark curtain meets the structure with a soft edge, not a line across the pedestal */
+#mobile::before{content:"";position:absolute;inset:-8svh 0 auto 0;height:8svh;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.6) 55%,#000)}
+/* the curtain is now only a short rounded cap on top of the chapter (it used to be a full black screen that lifted) */
+.mobile__night{inset:-1px 0 auto 0;height:9svh;border-radius:0 0 50% 50%/0 0 100% 100%;will-change:auto}
+/* no cap and no line any more: the dark of the core melts into this chapter (above it: transparent to black,
+   inside it: black to nothing) */
+.mobile__night{display:none}
+#mobile::after{content:"";position:absolute;inset:-1px 0 auto 0;height:8svh;z-index:6;pointer-events:none;
+  background:linear-gradient(#000 0%,rgba(0,0,0,.8) 20%,rgba(0,0,0,.42) 50%,rgba(0,0,0,.13) 78%,transparent 100%)}
+
+/* the 3D core chapter is gone: this chapter follows the hero directly (both light), no overlap and no dark join */
+#mobile{margin-top:0}
+#mobile::before,#mobile::after{display:none}

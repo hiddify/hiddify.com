@@ -1,0 +1,57 @@
+#core{--bg:#000}
+.core__stage{background:#000;color:var(--snow)}
+.core__gl,.core__stills{position:absolute;inset:0;width:100%;height:100%}
+.core__gl{opacity:0;transition:opacity .6s}
+#core.is-live .core__gl{opacity:1}
+.core__stills{display:none}
+#core.is-stills .core__stills{display:block}
+#core.is-stills .core__gl{display:none}
+.core__stills img{position:absolute;left:50%;top:var(--core-still-y,50%);width:var(--core-still,100svh);height:var(--core-still,100svh);max-width:none;
+  transform:translate(-50%,-50%);opacity:0;will-change:opacity}
+
+/* the pedestal melts into black at the bottom, like the reference */
+.core__floor{position:absolute;inset:auto 0 0 0;height:34%;pointer-events:none;
+  background:linear-gradient(to top,#000 6%,rgba(0,0,0,.72) 45%,transparent)}
+
+/* the light thread handed over by the hero: lands on the structure */
+.core__thread{position:absolute;left:50%;top:0;width:2px;height:var(--core-thread,40svh);margin-left:-1px;transform-origin:50% 100%;
+  background:linear-gradient(to bottom,rgba(122,60,240,.0),var(--violet) 18%,var(--blue-hi) 70%,#dff0ff);border-radius:2px;
+  box-shadow:0 0 14px 2px rgba(69,95,233,.75),0 0 46px 6px rgba(122,60,240,.4);pointer-events:none}
+
+.core__copy{position:absolute;inset:calc(var(--top-h) + 5svh) 0 auto 0;text-align:center;padding-inline:var(--pad);pointer-events:none}
+.core__copy .kicker{margin-bottom:.6rem}
+.core__copy .h1{font-size:clamp(1.6rem,3.6vw,3.25rem)}
+
+.core__leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.core__leaders line{stroke:rgba(150,200,255,.85);stroke-width:1.2}
+.core__leaders circle{fill:#e6f1ff}
+.core__leaders g{opacity:0}
+
+.core__labels{position:absolute;inset:0;margin:0;padding:0;list-style:none;pointer-events:none}
+.core__labels li{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;will-change:transform}
+.core__labels b{display:block;font-weight:700;font-size:clamp(.875rem,1.25vw,1.15rem);line-height:1;padding:.6em 1em;border-radius:999px;
+  color:#fff;background:rgba(9,13,36,.9);box-shadow:inset 0 0 0 1px rgba(120,160,255,.55),0 6px 22px rgba(0,0,0,.5)}
+.core__labels li[data-layer="core"] b{box-shadow:inset 0 0 0 1.5px rgba(18,200,255,.9),0 0 26px rgba(69,95,233,.7)}
+
+.core__veil{position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(46% 40% at 50% 50%,transparent 0,transparent 45%,rgba(0,0,0,.85) 80%,#000 100%)}
+
+@media (max-width:700px){
+  .core__copy{inset-block-start:calc(var(--top-h) + 3svh)}
+  .core__labels b{font-size:.75rem;padding:.5em .8em}
+  .core__floor{height:26%}
+}
+
+/* wide screens: the headline sits beside the structure, never over the logo */
+@media (min-width:1000px) and (min-aspect-ratio:5/4){
+  .core__copy{inset:36svh var(--pad) auto auto;width:min(20vw,19rem);padding:0;text-align:start}
+  .core__copy .h1{font-size:clamp(1.4rem,2.1vw,2.4rem);line-height:1.4}
+}
+/* the stage slides up over the last, already black, part of the hero: a short passage, not a long black screen */
+#core{z-index:2}
+/* a soft edge where the dark stage rises over the light hero */
+#core::before{content:"";position:absolute;inset:-8svh 0 auto 0;height:8svh;pointer-events:none;background:linear-gradient(transparent,rgba(0,0,0,.55) 60%,#000)}
+/* the beam is short: only its last stretch above the mark is lit, fading in from nothing at the top */
+.core__thread{background:linear-gradient(to bottom,transparent calc(100% - 22svh),var(--violet) calc(100% - 13svh),var(--blue-hi) calc(100% - 4svh),#dff0ff);box-shadow:none;filter:drop-shadow(0 0 5px rgba(91,123,255,.85))}
+/* the stills are square: their lower edge melts into the black instead of ending in a line */
+.core__stills img{-webkit-mask-image:linear-gradient(#000 70%,transparent 97%);mask-image:linear-gradient(#000 70%,transparent 97%)}

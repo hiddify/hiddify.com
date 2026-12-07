@@ -1,0 +1,57 @@
+<section class="sec" id="hero" data-sec="hero" data-title="{{hero.sec.title}}" data-theme="mist" style="--len:100">
+  <div class="stage hero__stage">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__night" aria-hidden="true"><i class="hero__nightglow"></i></div>
+
+    <header class="hero__head">
+      <p class="kicker">{{hero.kicker}}</p>
+      <h1 class="hero__title">{{hero.title}}</h1>
+    </header>
+
+    <div class="hero__world">
+      <svg class="hero__links" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id="hero-ga" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#38c6f4"/><stop offset="1" stop-color="#455FE9"/>
+          </linearGradient>
+          <linearGradient id="hero-gb" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#7a3cf0"/><stop offset="1" stop-color="#d05ce3"/>
+          </linearGradient>
+        </defs>
+        <path class="hero__link hero__link--a" pathLength="1" fill="none"/>
+        <path class="hero__link hero__link--b" pathLength="1" fill="none"/>
+      </svg>
+      <canvas class="hero__fx" aria-hidden="true"></canvas>
+      <canvas class="hero__gl" aria-hidden="true"></canvas>
+      <span class="hero__dir hero__dir--a" aria-hidden="true">{{hero.dir}}</span>
+      <span class="hero__dir hero__dir--b" aria-hidden="true">{{hero.dir_2}}</span>
+
+      <!-- ============ HiddifyManager dashboard (left) ============ -->
+      <div class="hero__dash" dir="ltr" lang="en" role="img" aria-label="{{hero.dash.label}}">
+        <div class="sd">
+          <div class="sd__body"><div class="sd__screen">
+        <!--@include _hero-dash-->
+          <i class="sd__glare"></i></div></div>
+          <div class="sd__stand"><i></i></div>
+        </div>
+      </div>
+
+      <!-- ============ iPhone with the Hiddify app (right) ============ -->
+      <div class="hero__phone">
+        <i class="hero__halo" aria-hidden="true"></i>
+        <!--@include _hero-phone-->
+      </div>
+
+      <p class="hero__note hero__note--app">{{hero.note}}</p>
+      <p class="hero__note hero__note--mgr">{{hero.note_2}}</p>
+      <a class="hero__btn hero__btn--app" href="#cross"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg>{{hero.btn}}</a>
+      <a class="hero__btn hero__btn--mgr" href="#manager"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="6" rx="1.800"/><rect x="3.500" y="13.500" width="17" height="6" rx="1.800"/><path d="M7 7.500h.01M7 16.500h.01"/></svg>{{hero.btn_2}}</a>
+    </div>
+
+    <i class="hero__enter" aria-hidden="true"></i>
+    <div class="hero__caps">
+      <p class="hero__cap" data-cap="3">{{hero.cap}}</p>
+    </div>
+    <i class="hero__thread" aria-hidden="true"></i>
+  </div>
+</section>

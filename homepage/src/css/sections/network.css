@@ -1,0 +1,24 @@
+.network{display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:calc(var(--top-h) + 3svh) var(--pad) 4svh;
+  background:radial-gradient(70% 50% at 28% 60%,rgba(18,120,255,.22),transparent 70%),radial-gradient(70% 55% at 76% 58%,rgba(122,47,247,.22),transparent 70%),
+    radial-gradient(120% 80% at 50% 62%,#0a1038 0%,var(--night) 62%)}
+.network__map,.network__dots{position:absolute;inset:0;width:100%;height:100%}
+.network__dots{will-change:transform,opacity}
+.network__head{position:relative;z-index:2;text-align:center}
+.network__head .h1{margin-top:.2em}
+.network__head .lede{margin:.7rem auto 0;color:var(--snow-2)}
+.network__facts{position:relative;z-index:2;grid-row:3;list-style:none;margin:0 0 .9rem;padding:0;display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.network__facts li{padding:.3rem .95rem;border-radius:999px;border:1.5px solid rgba(110,150,255,.5);background:rgba(8,12,40,.9);font-size:.85rem;font-weight:700;color:#dbe4ff}
+.network__link{position:relative;z-index:2;grid-row:4;display:inline-flex;align-items:center;gap:.6rem;padding:.7rem 1.4rem;border-radius:999px;
+  background:linear-gradient(120deg,#0b8fd6,#455FE9 50%,#7a2ff7);border:1.5px solid rgba(190,220,255,.7);
+  box-shadow:0 0 44px rgba(69,95,233,.7),0 10px 30px rgba(0,0,0,.4);font-weight:800;font-size:clamp(.9rem,1.2vw,1.1rem);color:#fff;will-change:transform,opacity}
+.network__link svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round}
+.network__note{position:absolute;z-index:2;inset-inline-end:var(--pad);bottom:1.2svh;font-size:.72rem;color:#8d98c4}
+@media (max-width:640px){
+  .network{padding-bottom:5svh}
+  .network__head .h1{font-size:clamp(1.6rem,7.4vw,2.1rem)}
+  .network__head .lede{font-size:.95rem}
+  .network__facts li{font-size:.76rem;padding:.25rem .7rem}
+  .network__link{font-size:.86rem;padding:.6rem 1rem}
+  .network__note{inset-inline-end:50%;transform:translateX(-50%);white-space:nowrap;bottom:.6svh}
+}
+.network__head .lede,.network__head .h1{text-wrap:balance}

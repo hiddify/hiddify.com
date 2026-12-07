@@ -1,0 +1,18 @@
+/* The intro is an opaque white layer by CSS alone: nothing of the site can show before the animation. */
+.intro{position:fixed;inset:0;z-index:100;overflow:hidden;background:#fff;contain:strict}
+html.intro-seen .intro:not(.is-running){display:none}
+/* once the script runs, the white moves to its own layer so it can fade on the compositor */
+.intro.is-running{background:transparent}
+.intro__white{position:absolute;inset:0;background:#fff}
+.intro__gl{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* the mark: its optical centre (445, 465.5 of the 890 box) sits on the centre of the screen */
+.intro__logo{position:absolute;left:50%;top:50%;width:var(--intro-l,240px);height:var(--intro-l,240px);
+  transform:translate(-50%,-52.3%);overflow:visible;pointer-events:none}
+.intro__logo{opacity:0;will-change:opacity}
+.intro__white{will-change:opacity}
+.intro__skip{position:absolute;inset-block-end:max(28px,env(safe-area-inset-bottom));inset-inline-start:50%;transform:translateX(50%);
+  min-height:44px;padding:.5rem 1.4rem;border-radius:999px;font-size:.875rem;font-weight:600;color:#5b6380;
+  background:rgba(12,16,34,.045);opacity:0;visibility:hidden;transition:background .2s,color .2s}
+.intro__skip:hover{background:rgba(12,16,34,.09);color:var(--ink)}
+/* while the intro runs the page under it stays still */
+html:not(.intro-seen) body{overflow:hidden}

@@ -1,0 +1,151 @@
+/* ================= iPhone 18 Pro Max =================
+   Real proportions: body 78.0 x 163.4 mm, display 6.9" 2868 x 1320 px at 460 ppi (440 x 956 pt at @3x).
+   1 pt = 0.1657 mm, so the body is 471 x 986 pt and the border round the glass is 15 pt. Black finish. */
+.ph{position:relative;width:471px;height:986px;padding:15px;border-radius:78px;
+  background:
+    linear-gradient(100deg,rgba(255,255,255,.2) 0%,rgba(255,255,255,0) 7%,rgba(255,255,255,0) 93%,rgba(255,255,255,.14) 100%),
+    linear-gradient(180deg,#3b3c41 0%,#1d1e22 12%,#141518 50%,#1d1e22 88%,#35363b 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 0 0 3.5px #17181b,inset 0 0 0 4.500px rgba(255,255,255,.07),
+    0 80px 120px -46px rgba(24,36,140,.55),0 40px 64px -34px rgba(7,11,31,.5),0 0 0 1px rgba(0,0,0,.5)}
+.ph__defs{position:absolute}
+/* keys: Action button and volume on the left, side button and Camera Control on the right */
+.ph__key{position:absolute;width:4px;border-radius:2px;background:linear-gradient(90deg,#0e0f11,#3d3e44 60%,#232428)}
+.ph__key--action{left:-3px;top:168px;height:38px}
+.ph__key--up{left:-3px;top:236px;height:66px}
+.ph__key--down{left:-3px;top:318px;height:66px}
+.ph__key--side{right:-3px;top:262px;height:108px;transform:scaleX(-1)}
+.ph__key--camera{right:-1.500px;top:594px;height:64px;width:2.500px;background:#0a0a0c;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+/* antenna lines of the unibody */
+.ph__band{position:absolute;left:0;right:0;height:3px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.16) 4px,transparent 4px,transparent calc(100% - 4px),rgba(255,255,255,.12) calc(100% - 4px))}
+.ph__band--t{top:104px}
+.ph__band--b{bottom:104px}
+.ph__screen{position:relative;width:440px;height:956px;border-radius:63px;overflow:hidden;background:#faf8ff;
+  box-shadow:0 0 0 1.500px #000;transform:translateZ(0);isolation:isolate}
+/* the smaller Dynamic Island of the 18 Pro (Face ID's infrared camera sits under the display) */
+.ph__island{position:absolute!important;left:50%;top:14px;width:104px;height:34px;margin-left:-52px;border-radius:17px;background:#000;z-index:5}
+.ph__island i{position:absolute;right:11px;top:11px;width:12px;height:12px;border-radius:50%;
+  background:radial-gradient(circle at 40% 35%,#2a3050,#0b0c14 60%,#000)}
+.ph__glare{position:absolute;inset:0 -60%;z-index:6;pointer-events:none;
+  background:linear-gradient(112deg,transparent 31%,rgba(255,255,255,.17) 42%,rgba(255,255,255,.03) 49%,transparent 57%)}
+
+/* ================= Hiddify app 5.9.11, home screen =================
+   Rebuilt from lib/features/home/widget/home_page.dart and friends. Material 3 light scheme from the
+   app's seed 0xFF293CA0; sizes are the app's own logical pixels (the screen is 440 x 956). */
+.app{--pri:#4c5c92;--pri-c:#dce1ff;--sec-c:#dee1f9;--surf:#faf8ff;--surf-c:#eeedf4;--surf-ch:#e8e7ef;--surf-cl:#f4f3fa;
+  --on:#1a1b21;--on-v:#45464f;--outline:#757680;--idle:#4a4d8b;--green:#44a334;
+  position:absolute;inset:0;color:var(--on);font-size:14px;line-height:1.43;background:var(--surf);-webkit-font-smoothing:antialiased}
+.app svg{display:block}
+.app>*{position:absolute}
+/* the sky behind the button and the faint world map (opacity .09, tinted grey), as in HomePage */
+.app__sky{inset:118px 0 114px;background:
+  radial-gradient(110% 70% at 50% 42.500%,rgba(255,255,255,.55),rgba(255,255,255,0) 50%,rgba(0,0,0,.045) 100%)}
+.app__sky::before{content:"";position:absolute;inset:0;background:url(../img/hero-map.webp) 50% 50%/cover no-repeat;opacity:.24;filter:grayscale(1)}
+.app__status{inset:0 0 auto 0;height:62px;padding:21px 34px 0 52px;display:flex;justify-content:space-between;align-items:flex-start;z-index:4}
+.app__status b{font:600 17px/22px -apple-system,'SF Pro Text','Helvetica Neue',Inter,system-ui,sans-serif;letter-spacing:-.2px;color:#000}
+.app__sys{display:flex;align-items:center;gap:7px;height:22px}
+.app__sys svg{height:12.500px;width:auto;fill:#000}
+.app__batt{position:relative;display:block;width:27px;height:13px;border-radius:4.500px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.app__batt::after{content:"";position:absolute;right:-2.800px;top:4.200px;width:1.600px;height:4.600px;border-radius:0 1.500px 1.500px 0;background:rgba(0,0,0,.45)}
+.app__batt i{position:absolute;inset:2px;border-radius:2.500px;background:#000}
+.app__bar{inset:62px 0 auto 0;height:56px;padding:0 16px 0 12px;display:flex;align-items:center;justify-content:space-between}
+.app__brand{display:flex;align-items:center;gap:8px}
+.app__brand svg{width:24px;height:24px;fill:#455FE9}
+.app__brand b{font-size:22px;font-weight:500;line-height:28px}
+.app__brand small{margin-inline-start:-2px;padding:1px 4px;border-radius:4px;background:var(--sec-c);color:#161b2c;font-size:12px;line-height:16px}
+.app__plus{width:40px;height:40px;padding:8px;stroke:var(--pri);stroke-width:2.200;fill:none;stroke-linecap:round}
+.app__profile{inset:126px 16px auto 16px;display:flex;border:1px solid var(--outline);border-radius:16px;background:rgba(250,248,255,.7)}
+.app__refresh{width:52px;display:grid;place-items:center;border-inline-end:1px solid var(--outline)}
+.app__refresh svg{width:24px;height:24px;fill:var(--on)}
+.app__profile-main{flex:1;min-width:0;padding:10px 14px 9px}
+.app__profile-t{display:flex;justify-content:space-between;align-items:center;font-size:16px;line-height:24px}
+.app__profile-t b{font-weight:500}
+.app__profile-t svg{width:24px;height:24px;fill:var(--on)}
+.app__meter{display:block;height:4px;margin:7px 0 6px;border-radius:2px;background:var(--pri-c);overflow:hidden}
+.app__meter i{display:block;width:6.400%;height:100%;border-radius:2px;background:var(--pri)}
+.app__profile-m{display:flex;justify-content:space-between;font-size:12px;line-height:16px;color:var(--on-v)}
+
+/* the connect button: the app draws it with EclipseButtonPainter; here the same drawing on a canvas
+   (button 148, with 110 of room round it for its light) */
+.app__center{left:0;right:0;top:413px;display:flex;flex-direction:column;align-items:center;will-change:transform}
+.app__btn{position:relative;width:148px;height:148px;border-radius:50%;-webkit-tap-highlight-color:transparent}
+.app__cv{position:absolute;left:-110px;top:-110px;width:368px;height:368px;max-width:none;pointer-events:none}
+.app__ink{position:absolute;inset:0;border-radius:50%;background:rgba(0,0,0,.09);opacity:0}
+.app__label{position:relative;width:100%;height:24px;margin-top:24px;font-size:16px;font-weight:500;line-height:24px;letter-spacing:.1px}
+.app__l{position:absolute;inset:0;text-align:center;opacity:0}
+.app__l[data-l="idle"]{opacity:1}
+.app__ping{display:flex;align-items:center;gap:6px;height:36px;margin-top:4px;padding:0 14px;border-radius:18px;background:var(--surf-ch);opacity:0}
+.app__ping svg{width:20px;height:20px;fill:var(--on)}
+.app__ping-arc{fill:none;stroke:var(--on);stroke-width:1.800;stroke-linecap:round}
+.app__ping b{font-size:14px;font-weight:600}
+.app__ping span{font-size:14px;color:var(--on-v)}
+
+/* ActiveProxyFooter: one step row, 76 high, the flag in a 56 wide rail with its state badge */
+.app__proxy{inset:auto 16px 162px 16px;height:76px;display:flex;align-items:center;border-radius:12px;background:var(--surf-cl);
+  box-shadow:0 1px 2px rgba(0,0,0,.2),0 1px 3px 1px rgba(0,0,0,.08);opacity:0}
+.app__rail{width:56px;display:grid;place-items:center;flex:none}
+.app__flag{position:relative;width:36px;height:28px}
+.app__flag>i{position:absolute;inset:0;border-radius:5px;background:#c8102e;overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.12)}
+.app__flag>i::before,.app__flag>i::after{content:"";position:absolute;background:#fff}
+.app__flag>i::before{inset:0 auto 0 11px;width:4.500px}
+.app__flag>i::after{inset:11.700px 0 auto 0;height:4.500px}
+.app__flag em{position:absolute;top:-7px;inset-inline-end:-7px;width:16px;height:16px;border-radius:50%;background:var(--green);box-shadow:0 0 0 2px var(--surf-cl)}
+.app__flag em svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;transform:scale(.72)}
+.app__proxy-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.app__proxy-1{display:flex;align-items:center;gap:2px;font-size:12px;font-weight:500;line-height:16px;letter-spacing:.3px;color:var(--pri)}
+.app__proxy-1>svg{width:13px;height:13px;fill:var(--pri)}
+.app__dot{margin:0 7px;color:var(--outline)}
+.app__chip{display:inline-flex;align-items:center;height:20px;padding:0 2px 0 8px;border-radius:6px;background:rgba(76,92,146,.14);
+  color:var(--on);font-size:13px;font-weight:500;letter-spacing:.15px}
+.app__chip svg{width:16px;height:16px;fill:var(--on)}
+.app__proxy-2{display:flex;justify-content:flex-end;font-size:12px;font-weight:500;line-height:16px;letter-spacing:.3px;color:var(--on-v)}
+.app__proxy-2 span:first-child{color:var(--on);font-family:var(--mono);letter-spacing:0}
+.app__chev{width:24px;height:24px;margin-inline-end:12px;fill:none;stroke:var(--on-v);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+.app__quick{left:50%;bottom:114px;height:32px;padding:0 16px 0 8px;display:flex;align-items:center;gap:4px;white-space:nowrap;transform:translateX(-50%);
+  border-radius:16px 16px 0 0;background:var(--pri-c);font-size:14px;line-height:20px}
+.app__quick svg{width:16px;height:16px;fill:var(--on)}
+.app__nav{inset:auto 0 0 0;height:114px;padding:12px 0 46px;display:flex;justify-content:space-around;background:var(--surf-c);
+  font-size:12px;font-weight:500;line-height:16px;color:var(--on-v)}
+.app__nav span{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.app__nav i{display:grid;place-items:center;width:64px;height:32px;border-radius:16px}
+.app__nav .is-on{color:var(--on)}
+.app__nav .is-on i{background:var(--sec-c)}
+.app__nav svg{width:24px;height:24px;fill:none;stroke:var(--on-v);stroke-width:2.200;stroke-linecap:round}
+.app__nav .is-on svg{stroke:#161b2c}
+.app__nav svg.is-fill{fill:var(--on-v);stroke:none}
+.app__home{left:50%;bottom:8px;width:144px;height:5px;margin-left:-72px;border-radius:3px;background:#000;z-index:4}
+
+/* ===== Burgundy finish (iPhone 18 Pro Max): deep wine aluminium, lighter along the edges ===== */
+.ph{background:
+    linear-gradient(100deg,rgba(255,214,222,.34) 0%,rgba(255,255,255,0) 7%,rgba(255,255,255,0) 93%,rgba(255,214,222,.24) 100%),
+    linear-gradient(180deg,#8a3346 0%,#5c1c2c 12%,#4a1422 50%,#5a1b2b 88%,#84303f 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,205,215,.34),inset 0 0 0 3.5px #2a0c14,inset 0 0 0 4.5px rgba(255,255,255,.07),
+    0 80px 120px -46px rgba(70,20,60,.5),0 40px 64px -34px rgba(31,7,14,.5),0 0 0 1px rgba(40,8,16,.6)}
+.ph__key{background:linear-gradient(90deg,#3a0f1a,#8a3346 60%,#5c1c2c)}
+.ph__key--camera{background:#2a0c14;box-shadow:inset 0 0 0 .5px rgba(255,205,215,.3)}
+.ph__band{background:linear-gradient(90deg,rgba(255,214,222,.28) 0,rgba(255,214,222,.28) 4px,transparent 4px,transparent calc(100% - 4px),rgba(255,214,222,.2) calc(100% - 4px))}
+
+/* ===== a real body: the phone has a side (8.75 mm = 53 pt), seen when it is turned ===== */
+.hero__phone,.ph{transform-style:preserve-3d}
+.ph__key--side,.ph__key--camera{display:none}
+.ph__side{position:absolute;left:calc(100% - 2px);top:76px;bottom:76px;width:53px;transform-origin:0 50%;transform:rotateY(90deg);
+  transform-style:preserve-3d;border-radius:8px 26px 26px 8px;
+  background:linear-gradient(90deg,#b0596c 0%,#7c2c40 9%,#5a1b2b 40%,#4a1422 70%,#6c2436 93%,#8f3b4f 100%);
+  box-shadow:inset 0 0 0 1px rgba(255,205,215,.2)}
+/* antenna lines cross the side too */
+.ph__side::before,.ph__side::after{content:"";position:absolute;left:0;right:0;height:3px;background:rgba(255,214,222,.26)}
+.ph__side::before{top:38px}.ph__side::after{bottom:38px}
+.ph__side-btn,.ph__side-cam{position:absolute;left:30%;width:40%;border-radius:8px;transform:translateZ(3px)}
+.ph__side-btn{top:186px;height:108px;background:linear-gradient(90deg,#c0687b,#8a3346 30%,#6a2233 75%,#9a4155);
+  box-shadow:0 0 0 1px rgba(40,8,16,.5),inset 0 1px 0 rgba(255,220,228,.5)}
+.ph__side-cam{top:518px;height:66px;transform:none;background:linear-gradient(90deg,#3a0f1a,#2a0c14 60%,#4a1422);
+  box-shadow:inset 0 0 0 1px rgba(255,205,215,.22)}
+
+/* ===== the body is a rendered 3D model; the live screen is laid on its display with a matrix3d
+   (homography of the display's four corners, written by tools/phone-render.py) ===== */
+.hero__phone,.ph{transform-style:flat}
+.ph{width:380px;height:859px;padding:0;border-radius:0;background:none;box-shadow:none}
+.ph__key,.ph__band,.ph__side{display:none}
+.ph__body{position:absolute;inset:0;width:100%;height:100%;max-width:none;pointer-events:none}
+.ph__screen{position:absolute;left:0;top:0;transform-origin:0 0;transform:matrix3d(0.71868613,-0.036596787,0,-8.5207886e-05,0,0.83186389,0,0,0,0,1,0,12.822565,31.869249,0,1);box-shadow:none;backface-visibility:hidden}

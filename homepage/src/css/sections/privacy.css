@@ -1,0 +1,64 @@
+.privacy__stage{background:
+  radial-gradient(80% 60% at 18% 30%,rgba(40,90,255,.34),transparent 70%),
+  radial-gradient(60% 50% at 80% 85%,rgba(122,47,247,.30),transparent 70%),var(--night)}
+
+/* the real source code, twice: a soft copy behind frosted glass and a sharp copy inside the lens */
+.privacy__code{position:absolute;inset:0;direction:ltr;text-align:left;font-family:var(--mono);
+  font-size:clamp(11px,.92vw,15px);line-height:1.9;color:#8fa0e8;will-change:transform}
+.privacy__code--soft{opacity:.6}
+.privacy__code--soft .privacy__ol li,.privacy__code--soft .privacy__ol i{color:transparent;text-shadow:0 0 6px rgba(150,170,255,.9)}
+.privacy__code--soft .privacy__ol li::before{color:transparent;text-shadow:0 0 5px rgba(110,125,180,.8)}
+.privacy__code--soft .privacy__ol .k{text-shadow:0 0 6px rgba(190,150,255,.95)}
+.privacy__code--soft .privacy__ol .s{text-shadow:0 0 6px rgba(90,230,200,.9)}
+.privacy__ol{margin:0;padding:6svh clamp(3rem,6vw,7rem) 0;list-style:none;counter-reset:none;will-change:transform}
+.privacy__ol li{position:relative;height:1.9em;white-space:pre}
+.privacy__ol li::before{content:attr(value);position:absolute;left:-3.2em;width:2.4em;text-align:right;color:#5a678f;opacity:.7}
+.privacy__ol i{font-style:normal}
+.privacy__ol .k{color:#c3a2ff}
+.privacy__ol .s{color:#5ee8cc}
+.privacy__ol .c{color:#6f7aa6}
+.privacy__veil{position:absolute;inset:0;background:
+  linear-gradient(270deg,rgba(5,6,11,.94) 0%,rgba(5,6,11,.82) 38%,rgba(5,6,11,.28) 72%,rgba(5,6,11,.12) 100%)}
+.privacy__lens{position:absolute;left:0;top:var(--lens-top,calc(var(--top-h) + 8px));width:100%;height:24svh;overflow:hidden;will-change:transform;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 46%,transparent 66%);mask-image:linear-gradient(90deg,#000 0,#000 46%,transparent 66%)}
+.privacy__lens::before,.privacy__lens::after{content:"";position:absolute;left:0;right:0;height:2px;z-index:1;
+  background:linear-gradient(90deg,#12c8ff,rgba(91,123,255,.9) 30%,rgba(122,47,247,.5) 48%,transparent 64%)}
+.privacy__lens::before{top:0}.privacy__lens::after{bottom:0}
+.privacy__lens .privacy__code{color:#e3e9ff;background:linear-gradient(90deg,rgba(69,95,233,.22),transparent 60%)}
+.privacy__file{position:absolute;left:clamp(1rem,3vw,3rem);bottom:clamp(1rem,4svh,2.5rem);display:flex;align-items:center;gap:.5rem;
+  padding:.35rem .8rem;border-radius:999px;font-family:var(--mono);font-size:.75rem;color:#a9b0c9;
+  background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px rgba(160,175,255,.16)}
+.privacy__file b{font-weight:600;color:#dfe5ff}
+.privacy__file b::before{content:"/";margin-inline-end:.5rem;color:#5a678f}
+
+.privacy__grid{position:relative;height:100%;display:flex;align-items:center}
+.privacy__copy{width:min(100%,46rem);padding-top:var(--top-h)}
+.privacy__h{font-size:var(--t-h2);font-weight:750;line-height:1.3;margin-top:.4rem;color:var(--snow)}
+.privacy__lines{list-style:none;margin:clamp(1rem,3.2svh,2.4rem) 0 0;padding:0;font-weight:850;letter-spacing:-.02em;
+  font-size:clamp(2.1rem,min(6.2vw,9.6svh),5.75rem);line-height:1.22}
+/* waiting lines are a crisp outline, not a grey: they fill with light as the scroll reaches them */
+.privacy__lines li{position:relative;width:fit-content;color:transparent;-webkit-text-stroke:1.2px rgba(120,145,255,.42)}
+.privacy__lines .on{position:absolute;inset:0;white-space:nowrap;opacity:0;
+  -webkit-text-stroke:0;background:linear-gradient(100deg,#fff 8%,#8fe6ff 48%,#b48cff 86%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  padding-block:.14em;margin-block:-.14em}
+.privacy__foot{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.5rem;margin-top:clamp(1.2rem,4svh,2.6rem)}
+.privacy__note{color:var(--snow-2);font-size:var(--t-lede)}
+.privacy__btn{background:#fff;color:var(--ink)}
+.privacy__btn:hover{box-shadow:0 12px 34px rgba(111,134,255,.4)}
+
+/* iPad landscape and smaller laptops */
+@media (max-width:1100px){
+  .privacy__veil{background:linear-gradient(270deg,rgba(5,6,11,.95) 0%,rgba(5,6,11,.86) 50%,rgba(5,6,11,.4) 100%)}
+}
+/* tablet portrait + phones: code becomes a full backdrop, lens spans the width */
+@media (max-width:820px){
+  .privacy__code{font-size:11px;line-height:1.85}
+  .privacy__ol{padding-inline:2.6rem 1rem}
+  .privacy__veil{background:linear-gradient(180deg,rgba(5,6,11,.72),rgba(5,6,11,.86) 45%,rgba(5,6,11,.93))}
+  .privacy__lens{--lens-top:calc(var(--top-h) + 3.2rem);height:16svh;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent);opacity:.55}
+  .privacy__file{left:auto;right:auto;inset-inline-start:var(--pad);bottom:auto;top:calc(var(--top-h) + .75rem)}
+  .privacy__file span{display:none}.privacy__file b::before{display:none}
+  .privacy__grid{align-items:flex-end;padding-bottom:max(2.2rem,env(safe-area-inset-bottom))}
+  .privacy__lines{font-size:clamp(2rem,min(10.5vw,7.4svh),4.2rem)}
+}
+@media (max-width:820px) and (min-width:641px){.privacy__grid{align-items:center;padding-bottom:0}}

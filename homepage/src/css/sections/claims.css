@@ -1,0 +1,19 @@
+/* Slogans: a big statement, then three rows of pills that glide in opposite directions with the scroll. */
+.claims{--bg:var(--mist);padding-block:clamp(4rem,14svh,9rem);overflow:clip}
+.claims__head{text-align:center}
+.claims__title{margin-top:.5rem;font-size:clamp(2.2rem,7vw,6rem)}
+.claims__lede{margin:1rem auto 0;text-align:center}
+.claims__rows{margin-top:clamp(2rem,6svh,4rem);display:grid;gap:clamp(.7rem,1.6vw,1.2rem);direction:ltr}
+.claims__row{list-style:none;margin:0;padding:0;display:flex;gap:clamp(.7rem,1.6vw,1.2rem);width:max-content;will-change:transform}
+.claims__row li{direction:rtl;flex:none;display:flex;align-items:center;gap:.6em;padding:.62em 1.3em;border-radius:999px;white-space:nowrap;
+  font-size:clamp(1.05rem,2.2vw,1.9rem);font-weight:750;color:var(--ink);background:#fff;
+  box-shadow:0 0 0 1px rgba(69,95,233,.12),0 10px 24px -14px rgba(30,45,150,.35)}
+.claims__row li::before{content:"";flex:none;width:.5em;height:.5em;border-radius:50%;background:var(--grad)}
+.claims__row li.is-key{color:#fff;background:linear-gradient(110deg,#0088ff,var(--blue) 55%,var(--violet));box-shadow:0 14px 30px -14px rgba(69,95,233,.7)}
+.claims__row li.is-key::before{background:#fff}
+/* smaller on wide screens (the user found it too big on desktop); phones keep their sizes (the lower bounds) */
+.claims{padding-block:clamp(3.5rem,10svh,6.5rem)}
+.claims__title{font-size:clamp(2.2rem,4.6vw,4rem)}
+.claims__rows{margin-top:clamp(1.6rem,4.5svh,2.8rem);gap:clamp(.6rem,1vw,.9rem)}
+.claims__row{gap:clamp(.6rem,1vw,.9rem)}
+.claims__row li{font-size:clamp(1.05rem,1.45vw,1.3rem);padding:.58em 1.2em}

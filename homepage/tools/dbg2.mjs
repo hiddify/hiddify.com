@@ -1,0 +1,11 @@
+import { createRequire } from 'node:module';
+import { PAGE } from './page.mjs';
+const require = createRequire('/home/dev/.claude/hiddify/pw/');
+const { chromium } = require('playwright');
+const b = await chromium.launch();
+const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+await p.goto(PAGE + '?nointro', { waitUntil: 'load' });
+await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+await p.waitForTimeout(5000);
+console.log(JSON.stringify(await p.evaluate(() => [...document.querySelectorAll('.eco__stat b')].map((b) => [b.textContent, getComputedStyle(b).direction, getComputedStyle(b).unicodeBidi]))));
+await b.close();

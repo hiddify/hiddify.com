@@ -1,0 +1,206 @@
+        <div class="hd-win" dir="{{dir}}" lang="{{lang}}">
+          <!-- compact layout (phones): REAL screenshots of the 14.5.0b2 admin dashboard (mobile view, Persian), with only the
+               moving values drawn live on top: the two tile values, the two speed chips and the network chart -->
+          <div class="hd-real" aria-hidden="true">
+            <img class="hd-real__top" src="img/hero-dash-real-top.webp" width="390" height="62" alt="" decoding="async">
+            <div class="hd-real__tiles">
+              <img src="img/hero-dash-real-tiles.webp" width="390" height="167" alt="" decoding="async">
+              <b class="hd-real__val" style="right:29px" data-n="r-online">{{dash.val}}</b>
+              <b class="hd-real__val" style="right:215.2px" data-n="r-usage">{{dash.val_2}}</b>
+              <i class="hd-real__flash" style="left:200px;width:176px"></i><i class="hd-real__flash" style="left:14px;width:176px"></i>
+            </div>
+            <div class="hd-real__card">
+              <div class="hd-real__net">
+                <img src="img/hero-dash-real-net.webp" width="350" height="237" alt="" decoding="async">
+                <span class="hd-real__chip hd-real__chip--dn" dir="ltr" data-n="r-dn">{{dash.chip}}</span>
+                <span class="hd-real__chip hd-real__chip--up" dir="ltr" data-n="r-up">{{dash.chip_2}}</span>
+                <svg class="hd-real__chart" viewBox="0 0 313 152" preserveAspectRatio="none" data-chart="r-net">
+                  <path class="g-grid" d="M50 12H313M50 44H313M50 76H313M50 108H313M50 140H313"/>
+                </svg>
+                <div class="hd-real__axis" dir="ltr"><span>{{dash.axis.span}}</span><span>{{dash.axis.span_2}}</span><span>{{dash.axis.span_3}}</span><span>{{dash.axis.span_2}}</span><span>{{dash.axis.span}}</span></div>
+              </div>
+              <img src="img/hero-dash-real-netend.webp" width="350" height="12" alt="" decoding="async">
+            </div>
+          </div>
+          <!-- HiddifyManager 14.5.0b2 admin panel (admin_v2): shell, labels and chart colours follow the real source -->
+          <svg class="hd-defs" width="0" height="0" aria-hidden="true">
+            <defs>
+              <symbol id="hdi-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.500v-5.500h-5V20H4z"/></symbol>
+              <symbol id="hdi-users" viewBox="0 0 24 24"><circle cx="9" cy="8.500" r="3.200"/><path d="M3 19.500c.600-3.400 3-5 6-5s5.400 1.600 6 5M16 5.600a3.200 3.200 0 0 1 0 5.800M17.500 14.800c2 .600 3.200 2.200 3.500 4.700"/></symbol>
+              <symbol id="hdi-sitemap" viewBox="0 0 24 24"><rect x="9" y="3.500" width="6" height="5" rx="1"/><rect x="3" y="15.500" width="6" height="5" rx="1"/><rect x="15" y="15.500" width="6" height="5" rx="1"/><path d="M12 8.500V12M6 15.500V12h12v3.500"/></symbol>
+              <symbol id="hdi-inbox" viewBox="0 0 24 24"><path d="M4 13 6.500 5h11L20 13v6H4zM4 13h4.500l1 2.500h5l1-2.500H20"/></symbol>
+              <symbol id="hdi-server" viewBox="0 0 24 24"><rect x="4" y="4.500" width="16" height="6" rx="1.500"/><rect x="4" y="13.500" width="16" height="6" rx="1.500"/><path d="M7.500 7.500h.01M7.500 16.500h.01"/></symbol>
+              <symbol id="hdi-wrench" viewBox="0 0 24 24"><path d="M14.500 5a4.500 4.500 0 0 0-4.200 6.200L4.500 17l2.500 2.500 5.800-5.800A4.500 4.500 0 0 0 19 9.500l-2.800 2.800-2.500-2.500L16.500 7a4.500 4.500 0 0 0-2-2z"/></symbol>
+              <symbol id="hdi-at" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.500"/><path d="M15.500 12v1.500a2.200 2.200 0 0 0 4.500 0V12a8 8 0 1 0-3.200 6.400"/></symbol>
+              <symbol id="hdi-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h8M16 17h4"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+              <symbol id="hdi-directions" viewBox="0 0 24 24"><path d="M12 3.500 20.500 12 12 20.500 3.500 12zM9 13.500V11h5M12 9l2 2-2 2"/></symbol>
+              <symbol id="hdi-cog" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.500v2.200M12 18.300v2.200M3.500 12h2.200M18.300 12h2.200M6 6l1.600 1.600M16.400 16.400 18 18M6 18l1.600-1.600M16.400 7.600 18 6"/></symbol>
+              <symbol id="hdi-telegram" viewBox="0 0 24 24"><path d="M20.500 4.500 3.500 11l5.500 2 2 5.500 3-4 4 3z"/><path d="M9 13l7-5.500"/></symbol>
+              <symbol id="hdi-edit" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="6" rx="1.500"/><rect x="4" y="13" width="16" height="6" rx="1.500"/><path d="M7.500 8h4M7.500 16h7"/></symbol>
+              <symbol id="hdi-save" viewBox="0 0 24 24"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></symbol>
+              <symbol id="hdi-bolt" viewBox="0 0 24 24"><path d="M13 3 5.500 13.500H11L10 21l8-11h-5.500z"/></symbol>
+              <symbol id="hdi-code" viewBox="0 0 24 24"><path d="M8.500 7.500 4 12l4.500 4.500M15.500 7.500 20 12l-4.500 4.500"/></symbol>
+              <symbol id="hdi-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8.500 16v-4M12.500 16V8M16.500 16v-6"/></symbol>
+              <symbol id="hdi-pulse" viewBox="0 0 24 24"><path d="M3 12.500h4l2.500-6 4 11 2.500-5H21"/></symbol>
+              <symbol id="hdi-bars" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+              <symbol id="hdi-user" viewBox="0 0 24 24"><circle cx="12" cy="8.500" r="3.500"/><path d="M5 20c.800-4 3.600-5.500 7-5.500s6.200 1.500 7 5.500"/></symbol>
+              <symbol id="hdi-bell" viewBox="0 0 24 24"><path d="M6.500 16.500V11a5.500 5.500 0 0 1 11 0v5.500l1.500 1.500H5zM10 20.500h4"/></symbol>
+              <symbol id="hdi-out" viewBox="0 0 24 24"><path d="M10 5H5.500v14H10M14 8l4 4-4 4M18 12H9.500"/></symbol>
+              <symbol id="hdi-cal" viewBox="0 0 24 24"><rect x="4.500" y="6" width="15" height="13.500" rx="2"/><path d="M4.500 10.500h15M8.500 4v3.500M15.500 4v3.500"/></symbol>
+              <symbol id="hdi-down" viewBox="0 0 24 24"><path d="M12 5v14M6.500 13.500 12 19l5.500-5.500"/></symbol>
+              <symbol id="hdi-up" viewBox="0 0 24 24"><path d="M12 19V5M6.500 10.500 12 5l5.500 5.500"/></symbol>
+              <symbol id="hdi-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6.500" rx="7" ry="2.800"/><path d="M5 6.500v11c0 1.500 3.100 2.800 7 2.800s7-1.300 7-2.800v-11M5 12c0 1.500 3.100 2.800 7 2.800s7-1.300 7-2.800"/></symbol>
+            </defs>
+          </svg>
+
+          <header class="hd-top">
+            <span class="hd-top__menu"><svg><use href="#hdi-bars"/></svg></span>
+            <span class="hd-top__logo"><svg><use href="#hd-mark"/></svg></span>
+            <span class="hd-top__name"><b>{{dash.name.b}}</b><small class="ltr">v14.5.0b2</small></span>
+            <span class="hd-top__sp"></span>
+            <span class="hd-top__ic hd-top__ic--bell"><svg><use href="#hdi-bell"/></svg></span>
+            <span class="hd-top__ic"><svg><use href="#hdi-user"/></svg></span>
+            <span class="hd-top__ic"><svg><use href="#hdi-sliders"/></svg></span>
+            <span class="hd-top__ic"><svg><use href="#hdi-out"/></svg></span>
+          </header>
+
+          <div class="hd-body">
+            <aside class="hd-side">
+              <small>{{dash.hd-side.small}}</small>
+              <span class="is-on" style="--c:#3b82f6"><i><svg><use href="#hdi-home"/></svg></i>{{dash.is-on}}</span>
+              <span style="--c:#8b5cf6"><i><svg><use href="#hdi-users"/></svg></i>{{dash.hd-side.span}}</span>
+              <span style="--c:#6366f1"><i><svg><use href="#hdi-sitemap"/></svg></i>{{dash.hd-side.span_2}}</span>
+              <span style="--c:#06b6d4"><i><svg><use href="#hdi-inbox"/></svg></i>{{dash.hd-side.span_3}}</span>
+              <span style="--c:#14b8a6"><i><svg><use href="#hdi-server"/></svg></i>{{dash.hd-side.span_4}}</span>
+              <span style="--c:#f97316"><i><svg><use href="#hdi-wrench"/></svg></i>{{dash.hd-side.span_5}}</span>
+              <small>{{dash.hd-side.small_2}}</small>
+              <span style="--c:#6366f1"><i><svg><use href="#hdi-at"/></svg></i>{{dash.hd-side.span_6}}</span>
+              <span style="--c:#ec4899"><i><svg><use href="#hdi-sliders"/></svg></i>{{dash.hd-side.span_7}}</span>
+              <span style="--c:#22c55e"><i><svg><use href="#hdi-directions"/></svg></i>{{dash.hd-side.span_8}}</span>
+              <span style="--c:#0ea5e9"><i><svg><use href="#hdi-cog"/></svg></i>{{dash.hd-side.small_2}}</span>
+              <span style="--c:#0ea5e9"><i><svg><use href="#hdi-telegram"/></svg></i>{{dash.hd-side.span_9}}</span>
+              <span style="--c:#14b8a6"><i><svg><use href="#hdi-edit"/></svg></i>{{dash.hd-side.span_10}}</span>
+              <span style="--c:#22c55e"><i><svg><use href="#hdi-save"/></svg></i>{{dash.hd-side.span_11}}</span>
+              <span style="--c:#f59e0b"><i><svg><use href="#hdi-bolt"/></svg></i>{{dash.hd-side.span_12}}</span>
+            </aside>
+
+            <div class="hd-main">
+              <div class="hd-head">
+                <span class="hd-head__ic"><svg><use href="#hdi-home"/></svg></span>
+                <div><b>{{dash.is-on}}</b><small>{{dash.hd-head.small}}</small></div>
+                <span class="hd-live">{{dash.hd-live}}</span>
+              </div>
+              <div class="hd-tool">
+                <span class="hd-sel">{{dash.hd-sel}}<svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></span>
+                <span class="hd-seg"><span>{{dash.hd-seg.span}}</span><span class="is-on">{{dash.is-on_2}}</span><span>{{dash.hd-seg.span_2}}</span><span>{{dash.hd-seg.span_3}}</span></span>
+                <span class="hd-btn"><svg><use href="#hdi-cal"/></svg></span>
+                <span class="hd-btn hd-btn--w">{{dash.hd-btn}}<svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12"/></svg></span>
+              </div>
+
+              <div class="hd-tiles">
+                <div class="hd-tile" data-k="online" style="--c:#10b981">
+                  <div class="hd-tile__top">
+                    <div><p class="hd-tile__label">{{dash.label}}</p><p class="hd-tile__scope hd-tile__scope--live">{{dash.scope}}</p></div>
+                    <span class="hd-tile__ic"><svg><use href="#hdi-users"/></svg></span>
+                  </div>
+                  <p class="hd-tile__value">{{dash.value}}</p>
+                  <svg class="hd-spark" data-spark="online" viewBox="0 0 200 40" preserveAspectRatio="none"></svg>
+                  <p class="hd-tile__cap">{{dash.cap}}</p>
+                </div>
+                <div class="hd-tile" data-k="usage" style="--c:#6366f1">
+                  <div class="hd-tile__top">
+                    <div><p class="hd-tile__label">{{dash.label_2}}</p><p class="hd-tile__scope"><svg><use href="#hdi-cal"/></svg>{{dash.scope_2}}</p></div>
+                    <span class="hd-tile__ic"><svg><use href="#hdi-chart"/></svg></span>
+                  </div>
+                  <p class="hd-tile__value">{{dash.value_2}}</p>
+                  <svg class="hd-spark" data-spark="usage" viewBox="0 0 200 40" preserveAspectRatio="none"></svg>
+                  <p class="hd-tile__cap"><span class="hd-chip hd-chip--up">{{dash.hd-chip}}</span></p>
+                </div>
+                <div class="hd-tile" data-k="avg" style="--c:#06b6d4">
+                  <div class="hd-tile__top">
+                    <div><p class="hd-tile__label">{{dash.label_3}}</p><p class="hd-tile__scope"><svg><use href="#hdi-cal"/></svg>{{dash.scope_2}}</p></div>
+                    <span class="hd-tile__ic"><svg><use href="#hdi-pulse"/></svg></span>
+                  </div>
+                  <p class="hd-tile__value">{{dash.value_3}}</p>
+                  <svg class="hd-spark" data-spark="avg" viewBox="0 0 200 40" preserveAspectRatio="none"></svg>
+                  <p class="hd-tile__cap"><span class="hd-chip" data-chip="lastday">{{dash.hd-chip_2}}</span></p>
+                </div>
+                <div class="hd-tile" data-k="peak" style="--c:#f59e0b">
+                  <div class="hd-tile__top">
+                    <div><p class="hd-tile__label">{{dash.label_4}}</p><p class="hd-tile__scope"><svg><use href="#hdi-cal"/></svg>{{dash.scope_2}}</p></div>
+                    <span class="hd-tile__ic"><svg><use href="#hdi-bolt"/></svg></span>
+                  </div>
+                  <p class="hd-tile__value">{{dash.value_4}}</p>
+                  <svg class="hd-spark" data-spark="peak" viewBox="0 0 200 40" preserveAspectRatio="none"></svg>
+                  <p class="hd-tile__cap">{{dash.cap_2}}</p>
+                </div>
+              </div>
+
+              <div class="hd-row">
+                <section class="hd-card hd-usage" style="--c:#6366f1">
+                  <header class="hd-card__h">
+                    <span class="hd-card__ic"><svg><use href="#hdi-chart"/></svg></span>
+                    <div><b>{{dash.h.b}}</b><small>{{dash.h.small}}</small></div>
+                  </header>
+                  <div class="hd-legend"><span style="--c:#f59e0b" class="is-ring">{{dash.is-ring}}</span><span style="--c:#6366f1">{{dash.hd-legend.span}}</span><span style="--c:#06b6d4">{{dash.hd-legend.span_2}}</span><span style="--c:#10b981">{{dash.hd-legend.span_3}}</span></div>
+                  <div class="hd-plot">
+                    <svg class="hd-chart" data-chart="usage" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
+                    <div class="hd-axis"><span>{{dash.hd-axis.span}}</span><span>{{dash.hd-axis.span_2}}</span><span>{{dash.hd-axis.span_3}}</span><span>{{dash.hd-axis.span_4}}</span><span>{{dash.hd-axis.span_5}}</span><span>{{dash.hd-axis.span_6}}</span></div>
+                  </div>
+                  <footer class="hd-card__f">
+                    <span><svg><use href="#hdi-db"/></svg><small>{{dash.f.small}}</small><b>{{dash.f.b}}</b></span>
+                    <span><svg><use href="#hdi-cal"/></svg><small>{{dash.f.small_2}}</small><b>{{dash.f.b_2}}</b></span>
+                    <span><svg><use href="#hdi-pulse"/></svg><small>{{dash.f.small_3}}</small><b>{{dash.f.b_3}}</b></span>
+                    <span><svg><use href="#hdi-bolt"/></svg><small>{{dash.f.small_4}}</small><b>{{dash.f.b_4}}</b></span>
+                  </footer>
+                </section>
+                <section class="hd-card hd-users" style="--c:#8b5cf6">
+                  <header class="hd-card__h">
+                    <span class="hd-card__ic"><svg><use href="#hdi-users"/></svg></span>
+                    <div><b>{{dash.h.b_2}}</b><small>{{dash.h.small_2}}</small></div>
+                  </header>
+                  <div class="hd-plot">
+                    <svg class="hd-chart" data-chart="users" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
+                    <div class="hd-axis"><span>{{dash.hd-axis.span}}</span><span>{{dash.hd-axis.span_7}}</span><span>{{dash.hd-axis.span_8}}</span><span>{{dash.hd-axis.span_6}}</span></div>
+                  </div>
+                  <footer class="hd-card__f">
+                    <span><small>{{dash.f.small_5}}</small><b>{{dash.f.b_5}}</b></span>
+                    <span><small>{{dash.f.small_6}}</small><b data-n="todayonline">{{dash.f.b_6}}</b></span>
+                    <span><small>{{dash.f.small_7}}</small><b>{{dash.f.b_7}}</b></span>
+                  </footer>
+                </section>
+              </div>
+
+              <section class="hd-card hd-node" style="--c:#6366f1">
+                <header class="hd-card__h">
+                  <span class="hd-card__ic"><svg><use href="#hdi-server"/></svg></span>
+                  <div><b>{{dash.h.b_3}}</b><small>{{dash.h.small_3}}</small></div>
+                  <div class="hd-legend hd-legend--node"><span style="--c:#6366f1">{{dash.hd-legend.span}}</span><span style="--c:#f59e0b">{{dash.hd-legend.span_2}}</span><span style="--c:#10b981">{{dash.hd-legend.span_3}}</span></div>
+                </header>
+                <div class="hd-health">
+                  <div class="hd-box hd-box--cpu">
+                    <p><b>CPU</b><span class="hd-pct" data-n="cpu">{{dash.hd-pct}}</span></p>
+                    <svg class="hd-chart" data-chart="cpu" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
+                  </div>
+                  <div class="hd-box hd-box--ram">
+                    <p><b>RAM</b><span class="hd-pct" data-n="ram">{{dash.hd-pct_2}}</span></p>
+                    <svg class="hd-chart" data-chart="ram" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
+                  </div>
+                  <div class="hd-box hd-box--net">
+                    <p><b>{{dash.hd-box.b}}</b>
+                      <span class="hd-pill hd-pill--dn ltr"><svg><use href="#hdi-down"/></svg><span data-n="dn">0.0 Kb/s</span></span>
+                      <span class="hd-pill hd-pill--up ltr"><svg><use href="#hdi-up"/></svg><span data-n="up">0.0 Kb/s</span></span>
+                    </p>
+                    <svg class="hd-chart" data-chart="net" viewBox="0 0 300 100" preserveAspectRatio="none"></svg>
+                  </div>
+                </div>
+                <div class="hd-table">
+                  <div class="hd-tr hd-tr--h"><span>{{dash.hd-tr.span}}</span><span>{{dash.hd-tr.span_2}}</span><span>{{dash.hd-tr.span_3}}</span><span>{{dash.hd-tr.span_4}}</span><span>{{dash.hd-tr.span_5}}</span><span>{{dash.hd-tr.span_6}}</span><span>{{dash.hd-tr.span_7}}</span><span>{{dash.hd-tr.span_8}}</span></div>
+                  <div class="hd-tr"><span><i style="--c:#6366f1"></i><b>{{dash.hd-legend.span}}</b></span><span>{{dash.hd-tr.span_9}}</span><span class="ltr">14.5.0b2</span><span>{{dash.hd-tr.span_10}}</span><span>{{dash.hd-tr.span_11}}</span><span>{{dash.hd-tr.span_12}}</span><span data-n="conn">{{dash.axis.span_3}}</span><span data-n="ips">{{dash.axis.span_3}}</span></div>
+                  <div class="hd-tr"><span><i style="--c:#f59e0b"></i><b>{{dash.hd-legend.span_2}}</b></span><span>{{dash.hd-tr.span_13}}</span><span class="ltr">14.5.0b2</span><span>{{dash.hd-tr.span_14}}</span><span>{{dash.hd-tr.span_15}}</span><span>{{dash.hd-tr.span_16}}</span><span data-n="conn1">{{dash.axis.span_3}}</span><span data-n="ips1">{{dash.axis.span_3}}</span></div>
+                  <div class="hd-tr"><span><i style="--c:#10b981"></i><b>{{dash.hd-legend.span_3}}</b></span><span>{{dash.hd-tr.span_17}}</span><span class="ltr">14.5.0b2</span><span>{{dash.hd-tr.span_18}}</span><span>{{dash.hd-tr.span_19}}</span><span>{{dash.hd-tr.span_20}}</span><span data-n="conn2">{{dash.axis.span_3}}</span><span data-n="ips2">{{dash.axis.span_3}}</span></div>
+                </div>
+              </section>
+            </div>
+          </div>
+        </div>

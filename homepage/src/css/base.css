@@ -1,0 +1,298 @@
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scrollbar-gutter:stable}
+body{margin:0;font-family:var(--font);font-size:var(--t-body);line-height:1.75;color:var(--ink);background:var(--paper);
+  -webkit-font-smoothing:antialiased;overflow-x:clip}
+img,svg,video,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:2px solid var(--blue-hi);outline-offset:3px;border-radius:6px}
+.defs{position:absolute}
+.ltr{direction:ltr;unicode-bidi:isolate}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip-link{position:fixed;inset-block-start:8px;inset-inline-start:8px;z-index:200;padding:.5rem 1rem;border-radius:999px;
+  background:var(--ink);color:#fff;transform:translateY(-200%)}
+.skip-link:focus{transform:none}
+
+/* Lenis */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+html.is-locked,html.is-locked body{overflow:hidden}
+
+/* ---------- sections ---------- */
+/* A scroll chapter is a tall section with a sticky 100svh stage inside.
+   No ScrollTrigger pin is used anywhere, so lazy init never shifts layout. */
+.sec{position:relative;height:calc(var(--len,100) * var(--lenk) * 1svh);background:var(--bg,var(--paper));color:var(--fg,var(--ink))}
+.sec--flow{height:auto}
+.sec[data-theme="mist"]{--bg:var(--mist)}
+.sec[data-theme="dark"]{--bg:var(--night);--fg:var(--snow);--ink-2:var(--snow-2);--ink-3:#6f7896;--line:var(--line-d)}
+.stage{position:sticky;top:0;height:100svh;overflow:clip;contain:layout paint}
+.wrap{width:min(100% - 2*var(--pad),var(--maxw));margin-inline:auto}
+
+/* ---------- type ---------- */
+.kicker{font-size:var(--t-small);font-weight:700;letter-spacing:.02em;color:var(--blue)}
+.sec[data-theme="dark"] .kicker{color:var(--blue-hi)}
+.display{font-size:var(--t-display);font-weight:800;line-height:1.14;letter-spacing:-.02em}
+.h1{font-size:var(--t-h1);font-weight:800;line-height:1.2;letter-spacing:-.015em}
+.h2{font-size:var(--t-h2);font-weight:750;line-height:1.3}
+.lede{font-size:var(--t-lede);color:var(--ink-2);line-height:1.8;max-width:34em}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mono{font-family:var(--mono);direction:ltr;unicode-bidi:isolate}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:.5rem;min-height:48px;padding:.6rem 1.5rem;border-radius:999px;font-weight:700;
+  background:var(--blue);color:#fff;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(69,95,233,.35)}
+.btn--ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn--ghost:hover{box-shadow:inset 0 0 0 1.5px var(--blue)}
+
+/* ---------- top bar ---------- */
+.top{position:fixed;inset:0 0 auto 0;z-index:60;height:var(--top-h);display:flex;align-items:center;gap:1.5rem;
+  padding-inline:max(var(--pad),env(safe-area-inset-left));color:var(--ink);
+  transition:color .4s,background .4s,transform .5s var(--ease),opacity .5s}
+.top::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.94);
+  border-bottom:1px solid rgba(12,16,34,.06);opacity:var(--top-bg,0);transition:opacity .4s,background .4s}
+.top[data-tone="dark"]{color:var(--snow)}
+.top[data-tone="dark"]::before{background:rgba(5,6,11,.92);border-bottom-color:rgba(255,255,255,.07)}
+.top.is-solid{--top-bg:1}
+.top.is-hidden{transform:translateY(-100%);opacity:0}
+.top__brand{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.125rem}
+.top__mark{width:26px;height:26px;fill:var(--blue)}
+.top[data-tone="dark"] .top__mark{fill:#fff}
+.top__nav{display:flex;gap:1.75rem;margin-inline-start:auto;font-weight:600;font-size:.95rem}
+.top__nav a{opacity:.72;transition:opacity .2s;padding-block:.5rem}
+.top__nav a:hover{opacity:1}
+.top__cta{padding:.4rem 1.1rem;border-radius:999px;background:var(--blue);color:#fff;font-weight:700;font-size:.9rem}
+/* the site menu (same entries as the docs site's tabs) */
+.top__nav{gap:clamp(.9rem,1.55vw,1.6rem);font-size:.9rem;margin-inline-start:clamp(1rem,2.5vw,2.5rem);white-space:nowrap}
+.top__nav a{position:relative}
+.top__nav a[aria-current]{opacity:1}
+.top__nav a::after{content:"";position:absolute;inset-inline:0;bottom:.15rem;height:2px;border-radius:2px;background:var(--blue-hi);
+  transform:scaleX(0);transition:transform .3s var(--ease)}
+.top__nav a:hover::after,.top__nav a[aria-current]::after{transform:scaleX(1)}
+.top__tools{display:flex;align-items:center;gap:.5rem;margin-inline-start:auto}
+.top__nav+.top__tools{margin-inline-start:0}
+.top__nav{margin-inline-end:auto}
+.top__ic{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;opacity:.75;transition:opacity .2s,background .2s}
+.top__ic svg{width:20px;height:20px}
+.top__ic:hover{opacity:1;background:color-mix(in srgb,currentColor 10%,transparent)}
+.top__lang{display:grid;place-items:center;height:30px;padding-inline:.6rem;border-radius:999px;font:700 .75rem/1 system-ui,sans-serif;letter-spacing:.04em;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 28%,transparent);opacity:.85;transition:opacity .2s,box-shadow .2s}
+.top__lang:hover{opacity:1;box-shadow:inset 0 0 0 1.5px currentColor}
+.top__cta{margin-inline-start:.35rem}
+.top__burger{display:none;position:relative;width:42px;height:42px;border-radius:50%;margin-inline-end:-.4rem}
+.top__burger i{position:absolute;left:11px;right:11px;height:2px;border-radius:2px;background:currentColor;transition:transform .35s var(--ease),top .35s var(--ease)}
+.top__burger i:nth-child(1){top:16px}.top__burger i:nth-child(2){top:24px}
+.menu-open .top__burger i:nth-child(1){top:20px;transform:rotate(45deg)}
+.menu-open .top__burger i:nth-child(2){top:20px;transform:rotate(-45deg)}
+@media (max-width:1180px){
+  .top__nav,.top__ic,.top__lang{display:none}
+  .top__burger{display:block}
+  .top .top__tools{margin-inline-start:auto}     /* the group goes to the far edge: menu button last, at the side of the screen */
+}
+/* the menu sheet (phones, tablets): slides down from under the bar */
+.menu{position:fixed;inset:0;z-index:58;display:flex;flex-direction:column;padding:calc(var(--top-h) + 1.2rem) var(--pad) max(1.4rem,env(safe-area-inset-bottom));
+  background:radial-gradient(70% 40% at 85% 0%,rgba(18,200,255,.16),transparent 70%),radial-gradient(70% 45% at 10% 100%,rgba(122,47,247,.14),transparent 70%),#f6f8ff;
+  color:var(--ink);overflow-y:auto;visibility:hidden;opacity:0;transform:translateY(-14px);
+  transition:opacity .3s,transform .4s var(--ease),visibility 0s .4s}
+.menu-open .menu{visibility:visible;opacity:1;transform:none;transition:opacity .3s,transform .4s var(--ease)}
+.menu__list{display:flex;flex-direction:column}
+.menu__list a{display:flex;align-items:center;justify-content:space-between;padding:.95rem .2rem;font-size:1.25rem;font-weight:750;
+  border-bottom:1px solid rgba(12,16,34,.08);opacity:0;transform:translateY(12px);transition:opacity .35s,transform .45s var(--ease)}
+.menu__list a::after{content:"";width:.5rem;height:.5rem;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(45deg);opacity:.35}
+.menu__list a[aria-current]{color:var(--blue)}
+.menu-open .menu__list a{opacity:1;transform:none;transition-delay:calc(60ms + var(--i) * 35ms)}
+.menu__foot{margin-top:auto;padding-top:1.4rem;display:flex;flex-wrap:wrap;gap:.6rem}
+.menu__foot a{display:inline-flex;align-items:center;gap:.5rem;min-height:44px;padding:.4rem 1rem;border-radius:999px;font-weight:700;font-size:.9rem;
+  background:#fff;box-shadow:inset 0 0 0 1px rgba(12,16,34,.1)}
+.menu__foot svg{width:20px;height:20px}
+.menu__foot b{font:800 .75rem/1 system-ui,sans-serif}
+/* while the sheet is open the bar is light and solid, whatever chapter is behind it */
+.menu-open .top{color:var(--ink);--top-bg:1}
+.menu-open .top::before{background:rgba(246,248,255,.98);border-bottom-color:rgba(12,16,34,.06)}
+.menu-open .top .top__mark{fill:var(--blue)}
+@media (min-width:1181px){.menu{display:none}}
+html:not(.intro-seen) .top,html:not(.intro-seen) .rail{opacity:0;pointer-events:none}
+/* nothing of the page is painted before the intro hands over */
+/* (pure CSS, no class set by a script: a proxy may delay scripts, and the page must not show meanwhile) */
+html:not(.intro-seen) main>:not(.intro){visibility:hidden}
+html:not(.intro-seen) body{background:#fff}
+
+/* ---------- chapter rail ---------- */
+.rail{position:fixed;z-index:55;inset-inline-end:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:2px;
+  transition:opacity .5s}
+.rail a{position:relative;display:grid;place-items:center;width:24px;height:24px}
+.rail a::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.28;transition:transform .3s var(--ease),opacity .3s}
+.rail a[aria-current="true"]::before{opacity:1;transform:scale(1.7);background:var(--blue-hi)}
+.rail a span{position:absolute;inset-inline-end:28px;white-space:nowrap;font-size:.75rem;font-weight:700;padding:.2rem .6rem;border-radius:999px;
+  background:var(--ink);color:#fff;opacity:0;transform:translateX(-6px);pointer-events:none;transition:opacity .2s,transform .2s}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+.rail{color:var(--ink)}
+.rail[data-tone="dark"]{color:var(--snow)}
+@media (max-width:900px){.rail{display:none}}
+
+/* ---------- reduced motion ---------- */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+
+/* ---------- light mode (slow devices, see js/main.js) ---------- */
+.lite .hero__halo{display:none}
+.lite .hd-chart,.lite .hd-spark{will-change:auto}
+.lite .core__thread{filter:none}
+.lite .hero__dash>:first-child{animation:none}
+/* light mode: big soft shadows are the most expensive thing to composite on an old GPU */
+.lite .hd-win,.lite .features__in{box-shadow:0 0 0 1px rgba(30,41,90,.14),0 18px 30px -18px rgba(7,11,31,.35)}
+
+/* ---------- soft joins between chapters ----------
+   Where two neighbouring chapters have different backgrounds, the colour of the one above melts into the one
+   below over a quarter of the screen instead of ending in a hard line. The strip belongs to the lower chapter
+   and scrolls with its top edge (it is not part of the sticky stage). */
+#manager::before,#network::before,#cross::before,#config::before,#features::before,#eco::before{content:"";position:absolute;
+  inset:-1px 0 auto 0;height:7svh;z-index:6;pointer-events:none;      /* short: only the line itself is softened */
+  background:linear-gradient(var(--join) 0%,color-mix(in srgb,var(--join) 60%,transparent) 40%,transparent 100%)}
+#manager{--join:var(--mist)}
+#config{--join:var(--night)}      /* now follows the privacy chapter (dark) */
+#features{--join:var(--paper)}
+#network{--join:var(--paper)}
+#cross{--join:var(--mist)}       /* now follows the app chapter (light) */
+#eco{--join:var(--mist)}
+/* dark to dark: the map's night sky sinks into the black of the code wall just above their meeting line */
+#privacy::before{content:"";position:absolute;inset:-7svh 0 auto 0;height:calc(7svh + 1px);z-index:6;pointer-events:none;
+  background:linear-gradient(transparent 0%,color-mix(in srgb,var(--pv-top) 30%,transparent) 30%,color-mix(in srgb,var(--pv-top) 75%,transparent) 65%,var(--pv-top) 100%)}
+#privacy{--pv-top:var(--night)}
+
+/* ---------- the Linux download list (a dialog opened by every Linux download button) ---------- */
+.ldl{width:min(100% - 2rem,540px);max-height:calc(100svh - 2rem);margin:auto;padding:0;border:0;border-radius:24px;background:#fff;color:var(--ink);overflow:auto;
+  box-shadow:0 40px 100px -20px rgba(12,16,60,.55),0 0 0 1px rgba(69,95,233,.14)}
+.ldl::backdrop{background:rgba(7,11,31,.55)}
+.ldl[open]{animation:ldl-in .32s var(--ease)}
+@keyframes ldl-in{from{opacity:0;transform:translateY(18px) scale(.97)}}
+.ldl__head{display:flex;align-items:center;gap:.8rem;padding:1.3rem 1.4rem 1rem;background:linear-gradient(120deg,rgba(18,200,255,.14),rgba(122,47,247,.12))}
+.ldl__title{margin:0;font-size:1.2rem;font-weight:800;line-height:1.5}
+.ldl__x{position:relative;width:40px;height:40px;margin-inline-start:auto;border-radius:50%;background:rgba(12,16,34,.06);flex:none}
+.ldl__x i{position:absolute;left:12px;right:12px;top:19px;height:2px;border-radius:2px;background:currentColor;transform:rotate(45deg)}
+.ldl__x i+i{transform:rotate(-45deg)}
+.ldl__list{list-style:none;margin:0;padding:.4rem 1.4rem}
+.ldl__row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 0;border-bottom:1px solid rgba(12,16,34,.08)}
+.ldl__row:last-child{border-bottom:0}
+.ldl__what{display:grid;gap:.1rem;min-width:0}
+.ldl__what b{font-size:1.15rem;font-weight:800;text-align:right}
+.ldl__what span{font-size:.86rem;color:var(--ink-2);line-height:1.6}
+.ldl__arch{display:flex;gap:.45rem;flex:none;direction:ltr}
+.ldl__a{display:inline-flex;align-items:center;gap:.35rem;min-height:44px;padding:.3rem .9rem;border-radius:12px;font:700 .85rem/1 system-ui,sans-serif;
+  box-shadow:inset 0 0 0 1.5px rgba(12,16,34,.16);transition:box-shadow .2s,background .2s,transform .2s var(--ease)}
+.ldl__a:hover{box-shadow:inset 0 0 0 1.5px var(--blue);transform:translateY(-1px)}
+.ldl__a--main{background:var(--blue);color:#fff;box-shadow:0 10px 22px -10px rgba(69,95,233,.8)}
+.ldl__a--main:hover{box-shadow:0 14px 26px -10px rgba(69,95,233,.9)}
+.ldl__a svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.ldl__hint{margin:0;padding:.9rem 1.4rem 1.3rem;font-size:.84rem;color:var(--ink-2);background:var(--mist)}
+@media (max-width:560px){
+  .ldl{width:100%;max-width:none;margin:auto 0 0;border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom)}
+  .ldl[open]{animation-name:ldl-up}
+  .ldl__row{flex-direction:column;align-items:stretch;gap:.6rem}
+  .ldl__arch{direction:ltr}.ldl__a{flex:1;justify-content:center}
+}
+@keyframes ldl-up{from{transform:translateY(100%)}}
+
+/* the one-line installer on top of the Linux list */
+.ldl__auto{padding:1.1rem 1.4rem .3rem}
+.ldl__label{display:flex;align-items:center;gap:.6rem}
+.ldl__label b{font-size:1.05rem;font-weight:800}
+.ldl__label em{font-style:normal;font-size:.72rem;font-weight:800;color:#0a7a55;background:rgba(46,230,166,.2);padding:.15rem .6rem;border-radius:999px}
+.ldl__desc{margin-top:.3rem;font-size:.86rem;line-height:1.7;color:var(--ink-2)}
+.ldl__cmd{display:flex;align-items:stretch;gap:.5rem;margin-top:.7rem;padding:.45rem .45rem .45rem .9rem;border-radius:14px;background:linear-gradient(160deg,#0a0d22,#05060f);
+  box-shadow:0 0 0 1px rgba(124,140,255,.35),0 14px 30px -14px rgba(69,95,233,.6)}
+.ldl__cmd code{flex:1;min-width:0;align-self:center;font:500 .8rem/1.7 var(--mono);color:#e6ecff;white-space:pre-wrap;word-break:break-all;text-align:left}
+.ldl__copy{flex:none;display:inline-flex;align-items:center;gap:.35rem;min-height:40px;padding-inline:.8rem;border-radius:10px;font:700 .8rem var(--font);
+  color:#fff;background:var(--blue);transition:background .2s}
+.ldl__copy:hover{background:#3a52d6}
+.ldl__copy.is-done{background:#0f9d6c}
+.ldl__copy svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+.ldl__or{display:flex;align-items:center;gap:.8rem;margin:1rem 1.4rem 0;font-size:.8rem;font-weight:700;color:var(--ink-3)}
+.ldl__or::before,.ldl__or::after{content:"";flex:1;height:1px;background:rgba(12,16,34,.1)}
+.ldl__what span span{display:inline}
+.ldl__a span{white-space:nowrap}
+
+/* ---------- text size (آ− / آ+) ---------- */
+.top__fs{display:inline-flex;border-radius:999px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 28%,transparent);overflow:hidden}
+.top__fs button,.menu__fs button{display:inline-flex;align-items:baseline;justify-content:center;gap:1px;height:30px;padding-inline:.55rem;font-weight:800;font-size:13px;line-height:30px;opacity:.85;transition:opacity .2s,background .2s}
+.top__fs button+button{box-shadow:inset 1.5px 0 0 color-mix(in srgb,currentColor 22%,transparent);font-size:16px}
+.top__fs button:hover,.menu__fs button:hover{opacity:1;background:color-mix(in srgb,currentColor 10%,transparent)}
+.top__fs button:disabled,.menu__fs button:disabled{opacity:.3;cursor:default;background:none}
+.top__fs i,.menu__fs i{font-style:normal;font-size:.8em}
+.menu__fs{display:inline-flex;align-items:center;gap:.4rem;width:100%;margin-bottom:.4rem;font-weight:700;font-size:.9rem}
+.menu__fs em{font-style:normal;margin-inline-end:auto}
+.menu__fs button{height:44px;min-width:52px;line-height:44px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px rgba(12,16,34,.1);font-size:15px}
+.menu__fs button+button{font-size:19px}
+@media (max-width:1180px){.top__fs{display:none}}
+
+/* the bar's entries no longer fit in one row (large text on a narrow window): the same compact bar as on phones */
+.bar-compact .top__nav,.bar-compact .top__ic,.bar-compact .top__lang,.bar-compact .top__fs{display:none}
+.bar-compact .top__burger{display:block}
+.bar-compact .top .top__tools{margin-inline-start:auto}
+.bar-compact .menu{display:flex}
+.top__brand,.top__mark,.top__tools>*{flex:none}
+[tabindex="-1"]:focus{outline:none}
+
+/* the menu sheet starts with the two reading aids: text size and language */
+.menu__tools{display:flex;align-items:center;gap:.6rem;padding:.2rem 0 1rem;margin-bottom:.2rem;border-bottom:1px solid rgba(12,16,34,.08)}
+.menu__tools .menu__fs{width:auto;flex:1;margin:0;gap:.45rem}
+.menu__lang{flex:none;display:inline-flex;align-items:center;gap:.45rem;height:44px;padding-inline:1rem;border-radius:999px;font-weight:700;font-size:.9rem;
+  background:#fff;box-shadow:inset 0 0 0 1px rgba(12,16,34,.1)}
+.menu__lang b{font:800 .75rem/1 system-ui,sans-serif}
+
+/* ---------- compact bar (phones, tablets): language always outside; from 360 px also the text size, from 390 px
+   also Ask AI. What is not outside is in the first row of the menu sheet. ---------- */
+.top__lang{gap:.25rem}
+.top__lang svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.top__fs1{display:none;align-items:baseline;justify-content:center;width:36px;height:36px;border-radius:50%;font-weight:800;font-size:16px;line-height:36px;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 28%,transparent)}
+.top__fs1 i{font-style:normal;font-size:.62em;margin-inline-start:1px}
+@media (max-width:1180px){
+  .top .top__lang{display:inline-flex;align-items:center;height:36px;padding-inline:.5rem}
+  .top__tools{gap:4px}
+  .top__cta{margin-inline-start:2px}
+}
+@media (max-width:1180px) and (min-width:360px){.top .top__fs1{display:inline-flex}}
+@media (max-width:1180px) and (min-width:390px){.top .top__ai{display:grid}}
+.bar-compact .top .top__lang{display:inline-flex;align-items:center;height:36px;padding-inline:.5rem}
+/* (a bar made compact by the script, on a wide window with large text, follows the same width steps) */
+@media (min-width:360px){.bar-compact .top .top__fs1{display:inline-flex}}
+@media (min-width:390px){.bar-compact .top .top__ai{display:grid}}
+/* the first row of the menu sheet: text size and Ask AI, no caption */
+.menu__tools{justify-content:space-between}
+.menu__tools .menu__fs{flex:none}
+.menu__ai{display:inline-flex;align-items:center;gap:.45rem;height:44px;padding-inline:1rem;border-radius:999px;font-weight:700;font-size:.9rem;
+  background:#fff;box-shadow:inset 0 0 0 1px rgba(12,16,34,.1)}
+.menu__ai svg{width:20px;height:20px}
+@media (max-width:1180px){.top{gap:.6rem}.top .top__lang{padding-inline:.4rem;font-size:.7rem}.top__ic{width:34px;height:34px}.top__fs1{width:34px;height:34px;line-height:34px}}
+.top__lang{display:inline-flex;align-items:center}
+.menu__ai{white-space:nowrap}
+@media (max-width:380px){.menu__ai{padding-inline:.7rem;font-size:.82rem}.menu__tools .menu__fs button{min-width:46px}}
+
+/* ---------- phones and tablets: no text-size control (desktop only, the user's decision). Ask AI sits beside
+   «دریافت» when the bar has room for it (from 360 px), otherwise it is the first row of the menu sheet. ---------- */
+@media (max-width:1180px) and (min-width:360px){.top .top__ai{display:grid}.menu__tools{display:none}}
+@media (max-width:359.98px){.top .top__ai{display:none}}
+/* a wide window whose bar the script made compact (large text): the size buttons stay reachable */
+@media (min-width:1181px){.bar-compact .top .top__fs{display:inline-flex}.bar-compact .menu__tools{display:none}}
+
+/* ---------- GitHub stars of the whole organisation (number filled by main.js; without it only the mark shows) ---------- */
+.top__stars{flex:none;display:inline-flex;align-items:center;gap:.4rem;height:30px;padding-inline:.6rem;border-radius:999px;font-weight:800;font-size:.78rem;
+  box-shadow:inset 0 0 0 1.5px color-mix(in srgb,currentColor 28%,transparent);opacity:.9;transition:opacity .2s,box-shadow .2s}
+.top__stars:hover{opacity:1;box-shadow:inset 0 0 0 1.5px currentColor}
+.top__stars>svg,.menu__stars>svg{width:18px;height:18px;flex:none}
+.starn{display:inline-flex;align-items:center;gap:.25rem;white-space:nowrap}
+.starn[hidden]{display:none}
+.starn .star{width:13px;height:13px;fill:#f5b400}
+@media (max-width:1180px){.top__stars{display:none}}
+.bar-compact .top__stars{display:none}
+/* compact bar: the stars are the first thing in the menu sheet; Ask AI joins that row only when it is not in the bar */
+.menu__stars{display:inline-flex;align-items:center;gap:.45rem;height:44px;padding-inline:1rem;border-radius:999px;font-weight:700;font-size:.9rem;
+  background:#fff;box-shadow:inset 0 0 0 1px rgba(12,16,34,.1)}
+@media (max-width:1180px) and (min-width:360px){.menu__tools{display:flex}.menu__tools .menu__ai{display:none}}
+@media (min-width:1181px){.bar-compact .menu__tools{display:flex}.bar-compact .menu__tools .menu__ai{display:none}}
+/* narrower desktop windows: the menu row is set a little tighter so the stars pill still fits beside it */
+@media (min-width:1181px) and (max-width:1400px){.top{gap:.7rem}.top__nav{gap:.75rem;font-size:.84rem;margin-inline-start:.6rem}.top__tools{gap:.35rem}.top__stars{padding-inline:.5rem;gap:.3rem}}

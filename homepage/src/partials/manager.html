@@ -1,0 +1,46 @@
+<section class="sec" id="manager" data-sec="manager" data-title="{{manager.sec.title}}" style="--len:230">
+  <div class="stage manager">
+    <header class="manager__head">
+      <p class="kicker">{{manager.kicker}}</p>
+      <h2 class="h1">{{manager.h1}}</h2>
+      <a class="btn manager__guide" href="{{site}}manager/installation-and-setup/guide/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.500h10.500a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h10.500M9 8.500h6"/></svg>{{manager.btn}}</a>
+    </header>
+    <div class="manager__rig">
+      <div class="manager__glow" aria-hidden="true"></div>
+      <div class="manager__lift">
+      <div class="manager__frame">
+        <div class="manager__panel">
+          <div class="manager__chrome" aria-hidden="true"><i></i><i></i><i></i><b class="ltr">https://panel.example.com/admin</b></div>
+          <img src="img/manager-panel.webp" width="1280" height="800" alt="{{manager.panel.alt}}" loading="lazy" decoding="async">
+          <i class="manager__sweep" aria-hidden="true"></i>
+        </div>
+        <div class="manager__term">
+          <div class="manager__tbar" aria-hidden="true"><i></i><i></i><i></i><b class="ltr">ssh root@your-server</b><button class="manager__copy" type="button" data-copy aria-label="{{manager.copy.label}}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.500" y="8.500" width="11" height="11" rx="2.200"/><path d="M15.500 5.500v-1a1 1 0 0 0-1-1h-9a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h1"/></svg><span data-copy-t>{{manager.copy.span}}</span></button></div>
+          <div class="manager__tbody ltr">
+            <p><span class="manager__prompt">root@server:~#</span> <span class="manager__cmd" data-cmd="bash &lt;(curl https://i.hiddify.com/release)" aria-label="bash <(curl https://i.hiddify.com/release)"></span><i class="manager__caret"></i></p>
+            <div class="manager__out" aria-hidden="true">
+              <p class="manager__ln" data-l><span class="manager__dim">==&gt;</span> Downloading Hiddify-Manager <b class="manager__pct" data-pct>0%</b></p>
+              <div class="manager__prog" data-l><i></i></div>
+              <p class="manager__ln" data-l><em>✓</em> Installing dependencies</p>
+              <p class="manager__ln" data-l><em>✓</em> Configuring protocols and TLS</p>
+              <p class="manager__ln" data-l><em>✓</em> Starting services</p>
+              <p class="manager__ln manager__ln--ok" data-l>Hiddify-Manager is ready. <span class="manager__dim">Open the admin link.</span></p>
+              <p class="manager__ln" data-l><span class="manager__prompt">root@server:~#</span> <i class="manager__caret manager__caret--2"></i></p>
+            </div>
+          </div>
+        </div>
+      </div>
+      </div>
+      <figure class="manager__phone">
+        <img src="img/manager-phone.webp" width="390" height="844" alt="{{manager.phone.alt}}" loading="lazy" decoding="async">
+      </figure>
+      <ul class="manager__bits">
+        <li class="manager__bit" data-b="server"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>{{manager.bit}}</li>
+        <li class="manager__bit" data-b="users">{{manager.bit_2}}</li>
+        <li class="manager__bit" data-b="phone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>{{manager.bit_3}}</li>
+        <li class="manager__bit" data-b="tg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4L3 11l6 2.2L11 20l3.2-4.4L18 18z"/><path d="M9 13.2L21 4"/></svg>{{manager.bit_4}}</li>
+        <li class="manager__bit" data-b="backup"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 108-8 8 8 0 00-6 2.7M4 4v4h4M12 8v4l3 2"/></svg>{{manager.bit_5}}</li>
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,68 @@
+<section class="sec" id="config" data-sec="config" data-title="{{config.sec.title}}" style="--len:240">
+  <div class="stage config__stage">
+    <div class="config__grid wrap">
+      <header class="config__copy">
+        <p class="kicker">{{config.sec.title}}</p>
+        <h2 class="h1 config__h">{{config.h1}}</h2>
+        <p class="lede config__lede" data-lede>{{config.lede}}</p>
+      </header>
+
+      <div class="config__sky" data-sky>
+        <svg class="config__orbits" data-orbits viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+          <ellipse cx="500" cy="310" rx="230" ry="118"/>
+          <ellipse cx="500" cy="310" rx="360" ry="200"/>
+          <ellipse cx="500" cy="310" rx="485" ry="292"/>
+        </svg>
+        <div class="config__core" data-core aria-hidden="true"><svg><use href="#hd-mark"/></svg></div>
+
+        <!-- grouped state: laid out by CSS, measured by JS; the chips fly from their orbits to these places -->
+        <div class="config__groups" data-groups>
+          <section class="config__group">
+            <h3>{{config.group.h3}}</h3>
+            <ul class="ltr"><li>VLESS</li><li>VMess</li><li>Trojan</li><li>Shadowsocks</li><li>SSH</li><li>Naive</li><li>AnyTLS</li><li>Snell</li><li>Mieru</li></ul>
+          </section>
+          <section class="config__group">
+            <h3>{{config.group.h3_2}}</h3>
+            <ul class="ltr"><li>Hysteria2</li><li>TUIC</li><li>WireGuard</li><li>AmneziaWG</li></ul>
+          </section>
+          <section class="config__group">
+            <h3>{{config.group.h3_3}}</h3>
+            <ul class="ltr"><li>Reality</li><li>WebSocket</li><li>gRPC</li><li>xHTTP</li><li>httpupgrade</li><li>ECH</li></ul>
+          </section>
+          <section class="config__group">
+            <h3>{{config.group.h3_4}}</h3>
+            <ul class="ltr"><li>Psiphon</li><li>DNS tunnels</li><li>Telegram proxy</li></ul>
+          </section>
+        </div>
+        <div class="config__chips ltr" data-chips aria-hidden="true"></div>
+      </div>
+
+      <ol class="config__tools" data-tools>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18h5l6-12h5M4 6h5l2 4m2.5 5 1.5 3h5m-2-14 2 2-2 2m0 8 2 2-2 2"/></svg>
+          <b>{{config.tools.b}}</b><small>{{config.tools.small}}</small>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.4 3 8 7.5 9.5 4.5-1.500 7.500-5.100 7.500-9.500V6L12 3Zm-3 9 2.200 2.200L15.500 10"/></svg>
+          <b>{{config.tools.b_2}}</b><small>{{config.tools.small}}</small>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.500 18a4.500 4.500 0 0 1-.6-8.960A6 6 0 0 1 17.600 10.200 4 4 0 0 1 17.500 18h-11Z"/></svg>
+          <b class="ltr">WARP</b><small>{{config.tools.small_2}}</small>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></svg>
+          <b>{{config.tools.b_3}}</b><small class="ltr">sing-box · V2Ray · Clash</small>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h3l2.500-6 4 12 2.500-6h4"/></svg>
+          <b>{{config.tools.b_4}}</b><small>{{config.tools.small_3}}</small>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12 18.500 5.500M12 21a9 9 0 1 1 9-9M12 16.500A4.500 4.500 0 1 1 16.500 12"/></svg>
+          <b>{{config.tools.b_5}}</b><small>{{config.tools.small_3}}</small>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>

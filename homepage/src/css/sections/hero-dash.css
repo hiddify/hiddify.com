@@ -1,0 +1,171 @@
+/* ================= HiddifyManager 14.5.0b2 dashboard =================
+   Rebuilt from admin_v2 (sakai shell, DashCard, StatTile, the chart palette of useChartTheme.ts).
+   Design size: 1240 x 826 (wide, 1.5:1) · 600 x 372 (compact, data-layout="v"). The hero only scales it down. */
+.hero__dash{width:1240px}
+.hd-win{--hd-text:#1e293b;--hd-muted:#64748b;--hd-line:#e2e8f0;--hd-bg:#f3f5fb;--hd-card:#fff;
+  height:826px;display:flex;flex-direction:column;border-radius:18px;overflow:hidden;contain:layout paint;
+  font-family:'Vazirmatn',system-ui,sans-serif;font-size:12px;line-height:1.5;color:var(--hd-text);text-align:start;background:var(--hd-bg);
+  box-shadow:0 0 0 1px rgba(30,41,90,.14),0 60px 110px -44px rgba(30,45,150,.5),0 26px 46px -26px rgba(7,11,31,.3)}
+.hd-win p,.hd-win small,.hd-win b{margin:0}
+.hd-win small{display:block}
+.hd-win svg{display:block}
+.hd-win .ltr{direction:ltr;unicode-bidi:isolate}
+.hd-defs{position:absolute}
+.hd-win use{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---- top bar */
+.hd-top{flex:none;height:46px;display:flex;align-items:center;gap:12px;padding:0 18px;color:#fff;
+  background:linear-gradient(270deg,#2f6df1,#4257e0 55%,#5a4ee8)}
+.hd-top svg{width:20px;height:20px}
+.hd-top__logo{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.96);color:#455FE9}
+.hd-top__logo svg{width:17px;height:17px}
+.hd-top__logo use{fill:currentColor;stroke:none}
+.hd-top__name{line-height:1.25}
+.hd-top__name b{display:block;font-size:14px;font-weight:700}
+.hd-top__name small{font-size:9.5px;opacity:.8;text-align:end}
+.hd-top__sp{flex:1}
+.hd-top__ic{position:relative;opacity:.95}
+.hd-top__ic--bell::after{content:"";position:absolute;top:0;inset-inline-end:0;width:7px;height:7px;border-radius:50%;background:#f43f5e;box-shadow:0 0 0 1.5px #3b5fe8}
+
+/* ---- body: sidebar + page */
+.hd-body{flex:1;min-height:0;display:flex;gap:14px;padding:14px}
+.hd-side{flex:none;width:176px;display:flex;flex-direction:column;gap:1px;padding:10px 9px;border-radius:13px;background:var(--hd-card);
+  box-shadow:0 1px 2px rgba(15,23,42,.05);font-size:12px;font-weight:500;overflow:hidden}
+.hd-side small{margin:6px 8px 4px;font-size:10.5px;font-weight:700;color:var(--hd-text)}
+.hd-side span{display:flex;align-items:center;gap:9px;padding:5.5px 8px;border-radius:9px;white-space:nowrap;border:1px solid transparent}
+.hd-side i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:7px;color:var(--c);background:color-mix(in srgb,var(--c) 15%,#fff)}
+.hd-side i svg{width:13px;height:13px}
+.hd-side .is-on{color:#2f5fe6;font-weight:700;background:#eef3ff;border-color:#c9d8fb}
+.hd-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:11px}
+
+.hd-head{flex:none;display:flex;align-items:center;gap:10px}
+.hd-head__ic{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;color:#3b82f6;background:#e3edff;box-shadow:inset 0 0 0 1px #c5d8fb}
+.hd-head__ic svg{width:16px;height:16px}
+.hd-head b{font-size:19px;font-weight:800;line-height:1.2}
+.hd-head small{font-size:10.5px;color:var(--hd-muted)}
+.hd-live{margin-inline-start:auto;display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--hd-muted);white-space:nowrap}
+.hd-head .hd-live b{font-size:inherit;font-weight:600;font-variant-numeric:tabular-nums}
+.hd-live i{position:relative;width:8px;height:8px;border-radius:50%;background:#b6bfd0}
+.hd-live i::after{content:"";position:absolute;inset:0;border-radius:50%;background:#22c55e;opacity:var(--hd-on,0)}
+.hd-tool{flex:none;display:flex;align-items:center;gap:8px;font-size:10.5px}
+.hd-sel{display:flex;align-items:center;justify-content:space-between;width:132px;padding:4px 12px;border-radius:999px;background:var(--hd-card);box-shadow:inset 0 0 0 1px var(--hd-line);font-weight:600}
+.hd-sel svg,.hd-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.hd-seg{display:flex;padding:2.5px;border-radius:999px;background:#e9edf5}
+.hd-seg span{padding:2.5px 11px;border-radius:999px;color:var(--hd-muted);font-weight:600}
+.hd-seg .is-on{color:var(--hd-text);background:var(--hd-card);box-shadow:0 1px 2px rgba(15,23,42,.14)}
+.hd-btn{display:flex;align-items:center;gap:5px;padding:5px 7px;border-radius:999px;background:var(--hd-card);box-shadow:inset 0 0 0 1px var(--hd-line);font-weight:600;color:#475569}
+.hd-btn--w{padding-inline:11px}
+
+/* ---- KPI tiles (StatTile.vue) */
+.hd-tiles{flex:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.hd-tile{position:relative;display:flex;flex-direction:column;padding:10px 13px 8px;border:1px solid var(--hd-line);border-radius:14px;contain:layout paint;
+  background:radial-gradient(120% 120% at 0% 0%,color-mix(in srgb,var(--c) 14%,transparent) 0%,transparent 55%),var(--hd-card);
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 26px -20px rgba(15,23,42,.35)}
+.hd-flash{position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;
+  box-shadow:inset 0 0 0 2px var(--c),inset 0 0 30px color-mix(in srgb,var(--c) 34%,transparent)}
+.hd-tile__top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.hd-tile__label{font-size:10.5px;font-weight:500;color:var(--hd-muted);white-space:nowrap}
+.hd-tile__scope{display:flex;align-items:center;gap:4px;font-size:9.5px;font-weight:600;color:var(--hd-muted);white-space:nowrap}
+.hd-tile__scope svg{width:10px;height:10px;color:var(--c)}
+.hd-tile__scope--live{color:#178a4a}
+.hd-tile__scope--live i{width:6px;height:6px;border-radius:50%;background:#22c55e}
+.hd-tile__ic{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:10px;color:#fff;
+  background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#000));box-shadow:0 8px 18px -10px color-mix(in srgb,var(--c) 70%,transparent)}
+.hd-tile__ic svg{width:17px;height:17px}
+.hd-tile__value{margin-top:-6px!important;font-size:21px;font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hd-spark{width:100%;height:30px;margin-top:3px;overflow:visible}
+.hd-tile__cap{min-height:17px;margin-top:2px!important;font-size:9.5px;color:var(--hd-muted);white-space:nowrap}
+.hd-chip{display:inline-flex;align-items:center;gap:4px;padding:1px 8px;border-radius:999px;font-weight:600;color:#475569;background:#eef1f6}
+.hd-chip b{font-weight:800}
+.hd-chip--up{color:#0f8a4f;background:#dcfce7}
+.hd-chip--down{color:#c81e3a;background:#ffe4e8}
+
+/* ---- cards (DashCard.vue) */
+.hd-row{flex:1 1 0;min-height:0;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:11px}
+.hd-card{position:relative;display:flex;flex-direction:column;min-height:0;border:1px solid var(--hd-line);border-radius:14px;background:var(--hd-card);overflow:hidden;contain:layout paint;
+  box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px -18px rgba(15,23,42,.3)}
+.hd-card::before{content:"";flex:none;height:3px;background:linear-gradient(270deg,var(--c),color-mix(in srgb,var(--c) 25%,transparent))}
+.hd-card__h{flex:none;display:flex;align-items:center;gap:9px;padding:8px 13px 4px}
+.hd-card__ic{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff)}
+.hd-card__ic svg{width:15px;height:15px}
+.hd-card__h b{font-size:13px;font-weight:700;line-height:1.3}
+.hd-card__h small{font-size:9.5px;color:var(--hd-muted);white-space:nowrap}
+.hd-legend{flex:none;display:flex;gap:12px;padding:0 13px;font-size:9.5px;color:#475569;direction:ltr;justify-content:flex-end}
+.hd-legend span{display:flex;align-items:center;gap:5px;direction:rtl}
+.hd-legend span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c)}
+.hd-legend .is-ring::before{background:none;box-shadow:inset 0 0 0 2px var(--c)}
+.hd-legend--node{margin-inline-start:auto;padding:0}
+.hd-plot{flex:1 1 0;min-height:0;display:flex;flex-direction:column;padding:4px 13px 0;direction:ltr}
+.hd-chart{flex:1 1 0;min-height:0;width:100%;overflow:visible}
+.hd-axis{flex:none;display:flex;justify-content:space-between;padding-top:2px;font-size:8.5px;color:#94a3b8}
+.hd-axis span{direction:rtl}
+.hd-card__f{flex:none;display:flex;gap:6px;margin-top:5px;padding:5px 13px 6px;border-top:1px solid var(--hd-line);background:#fafbfe}
+.hd-card__f>span{flex:1;min-width:0;display:grid;grid-template-columns:auto 1fr;column-gap:6px;align-items:center;white-space:nowrap}
+.hd-card__f svg{grid-row:1/3;width:13px;height:13px;color:var(--c)}
+.hd-card__f small{font-size:8.5px;color:var(--hd-muted)}
+.hd-card__f b{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.hd-card__f>span:not(:has(svg)){grid-template-columns:1fr}
+.hd-usage .hd-card__f>span:nth-child(2) svg{color:#06b6d4}
+.hd-usage .hd-card__f>span:nth-child(3) svg{color:#10b981}
+.hd-usage .hd-card__f>span:nth-child(4) svg{color:#f59e0b}
+
+/* chart paint */
+.hd-win .g-grid{stroke:#e8ecf3;stroke-width:1;fill:none;vector-effect:non-scaling-stroke}
+.hd-win .ln{fill:none;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hd-win .ln--dash{stroke-dasharray:4 3;stroke-width:1.5}
+.hd-win .ln--thin{stroke-width:1.5}
+
+/* ---- node health (NodeHealthCard.vue) */
+.hd-node{flex:none;height:270px}
+.hd-health{flex:1 1 0;min-height:0;display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:9px;padding:2px 13px 0;direction:ltr}
+.hd-box{display:flex;flex-direction:column;min-height:0;padding:6px 9px 7px;border:1px solid var(--hd-line);border-radius:11px;direction:rtl;contain:layout paint}
+.hd-box p{flex:none;display:flex;align-items:center;gap:6px;margin-bottom:3px;font-size:9.5px;color:var(--hd-muted);direction:ltr}
+.hd-box p b{font-size:9.5px;font-weight:700;letter-spacing:.04em}
+.hd-pct{margin-left:auto;padding:0 7px;border-radius:999px;font-weight:700;font-variant-numeric:tabular-nums;color:#4338ca;background:#e6e8fd}
+.hd-box--ram .hd-pct{color:#be185d;background:#fde4f0}
+.hd-pill{display:inline-flex;align-items:center;gap:3px;padding:0 7px;border-radius:999px;font-size:9.5px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hd-pill svg{width:9px;height:9px}
+.hd-pill use{stroke-width:2.6}
+.hd-pill--dn{margin-left:auto;color:#0e7490;background:#cff5fb}
+.hd-pill--up{color:#c2410c;background:#ffe6d3}
+.hd-table{flex:none;padding:5px 13px 7px;font-size:10px}
+.hd-tr{display:grid;grid-template-columns:1.5fr 1.25fr 1fr .8fr 1fr 1fr .9fr .9fr;align-items:center;padding:3.5px 0;border-top:1px solid var(--hd-line);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hd-tr--h{border-top:0;font-weight:700;font-size:9.5px;color:#334155}
+.hd-tr>span:first-child{display:flex;align-items:center;gap:6px}
+.hd-tr i{width:6px;height:6px;border-radius:50%;background:var(--c)}
+.hd-tr b{font-weight:700}
+.hd-tr .ltr{text-align:right}
+
+/* ================= compact layout (phones, portrait tablets): 600 x 372 =================
+   Flat and bold on purpose: on a phone the window is shown at 0.35 - 0.55 of this size. */
+/* ================= Apple Studio Display round the dashboard =================
+   27" 16:9 panel, thin even black border, aluminium body, the tilt stand seen from the front.
+   Design size: 1508 x 1046 (screen 1468 x 826). The hero only scales it down. */
+.hero__dash{width:1508px}
+.sd{position:relative}
+.sd__body{padding:20px;border-radius:26px;background:#060608;
+  box-shadow:0 0 0 2px #c9ccd3,0 0 0 3px #8f939b,0 70px 120px -50px rgba(30,45,150,.5),0 30px 50px -30px rgba(7,11,31,.4)}
+.sd__screen{position:relative;border-radius:6px;overflow:hidden;background:#f3f5fb}
+.sd__screen .hd-win{border-radius:0;box-shadow:none}
+.sd__glare{position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(118deg,rgba(255,255,255,.16) 0%,rgba(255,255,255,.04) 26%,transparent 46%)}
+.sd__stand{position:relative;width:30%;height:176px;margin:-2px auto 0;
+  background:linear-gradient(90deg,#9da1a9 0%,#e3e5ea 14%,#cfd2d8 50%,#e3e5ea 86%,#9da1a9 100%);
+  clip-path:polygon(4% 0,96% 0,100% 100%,0 100%)}
+.sd__stand::before{content:"";position:absolute;inset:0;background:linear-gradient(#5f636c 0,transparent 26%,transparent 80%,rgba(255,255,255,.5) 92%)}
+.sd__stand i{position:absolute;inset:auto -12% 0 -12%;height:13px;border-radius:3px 3px 6px 6px;
+  background:linear-gradient(#f2f3f6,#b9bcc4)}
+.sd::after{content:"";position:absolute;left:22%;right:22%;bottom:-18px;height:36px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(20,30,90,.34),transparent)}
+
+/* ---- phones and portrait tablets: the same display, a simpler page on it (760 x 428 screen) so it stays
+   readable when small: top bar, the four tiles and the two trends ---- */
+.hd-real{display:none}
+[data-layout="v"] .hero__dash{width:800px}
+[data-layout="v"] .hd-win{height:428px;font-size:13px}
+[data-layout="v"] .hd-side,[data-layout="v"] .hd-node,[data-layout="v"] .hd-table,[data-layout="v"] .hd-tool,
+[data-layout="v"] .hd-card__f,[data-layout="v"] .hd-tile__cap{display:none}
+[data-layout="v"] .hd-body{padding:10px}
+[data-layout="v"] .sd__stand{height:120px}
+/* every live chart is its own compositor layer: redrawing a chart never repaints the whole window */
+.hd-chart,.hd-spark{will-change:transform;contain:layout paint}

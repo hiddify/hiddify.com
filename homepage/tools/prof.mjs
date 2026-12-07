@@ -1,0 +1,28 @@
+// CPU profile of a scroll through one section: node prof.mjs <d|m> <section> -> top self-time functions
+import { createRequire } from 'node:module';
+import { PAGE } from './page.mjs';
+const require = createRequire('/home/dev/.claude/hiddify/pw/');
+const { chromium } = require('playwright');
+const VP = { d: [1440, 900, 1, false], m: [390, 844, 2, true] };
+const [vpk = 'd', sec = 'hero', a = '0', bb = '1'] = process.argv.slice(2);
+const [w, h, dsf, touch] = VP[vpk];
+const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const c = await b.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dsf, hasTouch: touch, isMobile: touch });
+const p = await c.newPage();
+await p.goto(PAGE + '?nointro', { waitUntil: 'load' });
+await p.waitForTimeout(2500);
+const cdp = await c.newCDPSession(p);
+const range = await p.evaluate(([s, a, b]) => { const el = document.getElementById(s); const span = el.offsetHeight - innerHeight; return [el.offsetTop + a * span, el.offsetTop + b * span]; }, [sec, Number(a), Number(bb)]);
+await p.evaluate((y) => scrollTo(0, y), range[0]);
+await p.waitForTimeout(800);
+await cdp.send('Profiler.enable'); await cdp.send('Profiler.setSamplingInterval', { interval: 500 }); await cdp.send('Profiler.start');
+const t0 = Date.now();
+await p.evaluate(async ([y0, y1]) => { const n = 240; for (let i = 0; i <= n; i++) { scrollTo(0, y0 + (y1 - y0) * i / n); await new Promise((r) => requestAnimationFrame(r)); } }, range);
+const wall = Date.now() - t0;
+const { profile } = await cdp.send('Profiler.stop');
+const self = new Map(); const dt = profile.timeDeltas; const byId = new Map(profile.nodes.map((n) => [n.id, n]));
+profile.samples.forEach((id, i) => { const n = byId.get(id); const k = `${n.callFrame.functionName || '(anon)'} ${n.callFrame.url.split('/').slice(-2).join('/')}:${n.callFrame.lineNumber}`; self.set(k, (self.get(k) || 0) + dt[i] / 1000); });
+const top = [...self.entries()].sort((x, y) => y[1] - x[1]).slice(0, 22);
+console.log('wall ms', wall, 'frames 241');
+for (const [k, v] of top) console.log(v.toFixed(0).padStart(7), 'ms ', k);
+await b.close();

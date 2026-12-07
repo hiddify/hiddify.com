@@ -1,0 +1,174 @@
+.desktop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:center;gap:clamp(1.5rem,4vw,5rem);
+  padding:calc(var(--top-h) + 2svh) var(--pad) 3svh;direction:ltr}
+.desktop>*{direction:rtl}
+.desktop__floor{position:absolute;left:0;right:0;bottom:0;height:46%;pointer-events:none;
+  background:linear-gradient(180deg,transparent,rgba(69,95,233,.16)),
+    repeating-linear-gradient(90deg,rgba(69,95,233,.26) 0 1.5px,transparent 1.5px 90px),
+    repeating-linear-gradient(0deg,rgba(122,47,247,.16) 0 1.5px,transparent 1.5px 60px);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 70%);mask-image:linear-gradient(180deg,transparent,#000 70%);
+  transform:perspective(700px) rotateX(62deg);transform-origin:50% 100%}
+.desktop__floor::before{content:"";position:absolute;left:6%;right:6%;top:0;height:3px;background:var(--grad);opacity:.9}
+.desktop__scene{position:relative;grid-column:1;grid-row:1;perspective:1600px;perspective-origin:50% 30%}
+.desktop__win{position:relative;border-radius:14px;overflow:hidden;background:#fff;transform-origin:50% 100%;will-change:transform;
+  box-shadow:0 0 0 1px rgba(69,95,233,.28),0 44px 90px rgba(40,56,180,.34),0 8px 20px rgba(7,11,31,.14)}
+.desktop__glow{position:absolute;inset:-18% -14%;pointer-events:none;will-change:transform,opacity;
+  background:radial-gradient(40% 46% at 30% 40%,rgba(18,200,255,.32),transparent 70%),radial-gradient(44% 50% at 70% 62%,rgba(122,47,247,.28),transparent 70%)}
+.desktop__win img{width:100%;height:auto}
+.desktop__bar{display:flex;align-items:center;gap:7px;height:34px;padding-inline:14px;background:#eef0f6;border-bottom:1px solid rgba(12,16,34,.07);direction:ltr}
+.desktop__bar i{width:11px;height:11px;border-radius:50%;background:#d3d7e3}
+.desktop__bar b{margin-inline:auto;font-size:.78rem;font-weight:700;color:var(--ink-2)}
+.desktop__tray{display:grid;place-items:center;width:22px;height:22px;border-radius:6px;background:#fff;box-shadow:0 0 0 1px rgba(69,95,233,.25)}
+.desktop__tray svg{width:13px;height:13px;fill:var(--ok)}
+.desktop__sheen{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,rgba(255,255,255,.5),transparent 22%)}
+.desktop__chip{position:absolute;display:flex;align-items:center;gap:.5rem;padding:.5rem .95rem;border-radius:999px;background:#fff;box-shadow:var(--shadow-1);
+  font-size:.86rem;font-weight:700;white-space:nowrap;will-change:transform,opacity}
+.desktop__chip{border:1.5px solid rgba(69,95,233,.2)}
+.desktop__chip svg{width:18px;height:18px;fill:none;stroke:var(--blue);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.desktop__chip[data-c="tray"]{right:-3%;top:-22px}
+.desktop__chip[data-c="login"]{left:-3%;bottom:9%}
+
+.desktop__copy{grid-column:2;grid-row:1;position:relative;z-index:2}
+.desktop__copy .h1{margin-top:.2em;font-size:clamp(1.9rem,3.5vw,3.5rem);white-space:nowrap}
+.desktop__os{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.desktop__os li{display:flex;align-items:center;gap:.4rem;padding:.25rem .8rem;border-radius:999px;background:#fff;box-shadow:var(--shadow-1);font-size:.82rem;font-weight:700;color:var(--ink-2)}
+.desktop__modes{margin-top:clamp(1.2rem,4svh,2.6rem);max-width:440px}
+.desktop__switch{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:5px;border-radius:999px;background:rgba(69,95,233,.14);
+  box-shadow:inset 0 0 0 1.5px rgba(69,95,233,.22)}
+.desktop__switch span{position:relative;z-index:1;text-align:center;padding:.6rem .2rem;font-weight:800;font-size:clamp(.82rem,1.05vw,1rem);white-space:nowrap}
+.desktop__thumb{position:absolute;top:5px;bottom:5px;right:5px;width:calc((100% - 10px)/3);border-radius:999px;background:#fff;
+  box-shadow:0 0 0 2px var(--blue),0 8px 20px rgba(69,95,233,.4);will-change:transform}
+.desktop__caps{position:relative;height:2.2em;margin-top:.9rem}
+.desktop__cap{position:absolute;inset:0;text-align:center;font-size:var(--t-lede);font-weight:600;color:var(--ink-2);white-space:nowrap}
+.desktop__flow{width:100%;height:auto;margin-top:.6rem;overflow:visible}
+.desktop__app{fill:#fff;stroke:rgba(69,95,233,.45);stroke-width:1.5}
+.desktop__flowbox{position:relative;margin-top:.6rem}
+.desktop__flowbox .desktop__flow{margin-top:0;display:block}
+/* packets: small HTML dots moved along the lines by compositor-only transform animations (see desktop.js) */
+.desktop__pks{position:absolute;inset:0;z-index:1;pointer-events:none}
+.desktop__pk{position:absolute;left:0;top:0;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:#fff;opacity:0;will-change:transform;
+  box-shadow:0 0 0 2px var(--blue),0 0 12px 3px rgba(18,200,255,.8)}
+.desktop__apps path,.desktop__apps circle{fill:none;stroke:var(--ink-2);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.desktop__net circle{fill:#fff;stroke:rgba(69,95,233,.3);stroke-width:1.5}
+.desktop__net path{fill:none;stroke:var(--blue);stroke-width:1.5}
+.desktop__port{font-family:var(--mono);font-size:11px;fill:var(--ink-3);direction:ltr}
+
+@media (min-width:901px){.desktop{padding-left:max(var(--pad),64px)}}
+@media (max-width:1100px){.desktop{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:1.5rem}}
+/* tablet portrait and phones: stacked story */
+@media (max-width:860px){.desktop{display:flex;flex-direction:column;justify-content:center;align-items:stretch;gap:0}
+  .desktop__copy{display:flex;flex-direction:column;order:0}
+  .desktop__scene{order:1;margin-top:1.4rem}
+  .desktop__modes{order:2;margin-inline:auto;width:min(100%,440px)}
+  .desktop__copy>.kicker,.desktop__copy>.h1{text-align:center}
+  .desktop__os{justify-content:center}
+  .desktop__scene{width:min(100%,560px);margin-inline:auto;margin-top:2.6rem}
+  .desktop__chip[data-c="tray"]{right:2%;top:-36px}
+  .desktop__chip[data-c="login"]{left:2%;bottom:-16px}
+}
+@media (max-width:640px){
+  .desktop__copy .h1{font-size:clamp(1.6rem,7.4vw,2.1rem)}
+  .desktop__os{margin-top:.5rem}
+  .desktop__chip{font-size:.74rem;padding:.35rem .7rem}
+  .desktop__cap{font-size:.95rem}
+  .desktop__flow{max-height:17svh}
+  .desktop__bar{height:26px}
+}
+/* short screens: keep everything between the top bar and the bottom edge */
+@media (min-width:861px) and (max-height:700px){.desktop__chip[data-c="tray"]{top:-8px}}
+@media (max-width:640px) and (max-height:700px){
+  .desktop{justify-content:flex-start;padding-top:calc(var(--top-h) + 1.2svh)}
+  .desktop__copy .h1{font-size:1.4rem}
+  .desktop__modes{margin-top:.6rem}
+  .desktop__switch span{padding:.42rem .2rem}
+  .desktop__caps{margin-top:.5rem}
+  .desktop__flowbox .desktop__flow{max-height:12svh}
+  .desktop__scene{width:min(100%,50svh);margin-top:2.3rem}
+  .desktop__chip[data-c="login"]{bottom:-10px}
+}
+
+/* ================= one app chapter: the phone stands in front of the computer window ================= */
+.desktop__feats{list-style:none;margin:clamp(1.1rem,3.6svh,2.4rem) 0 0;padding:0;display:grid;gap:clamp(.5rem,1.5svh,.9rem);max-width:440px}
+.desktop__feat{position:relative;display:grid;gap:.05rem;padding:.7rem 1.1rem .7rem 1rem;padding-inline-start:2.5rem;border-radius:var(--r-m);background:#fff;
+  box-shadow:0 1px 2px rgba(7,11,31,.08),0 14px 34px rgba(40,56,160,.14);border:1.5px solid rgba(69,95,233,.18);will-change:transform,opacity;--tc:var(--blue)}
+.desktop__feat[data-t="2"]{--tc:#12a5e6}.desktop__feat[data-t="3"]{--tc:var(--violet)}.desktop__feat[data-t="4"]{--tc:#c81fd8}
+.desktop__feat::before{content:"";position:absolute;inset-inline-start:1rem;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--tc);
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--tc) 22%,transparent)}
+.desktop__feat b{font-size:clamp(1rem,1.3vw,1.25rem);font-weight:800;line-height:1.5;color:var(--ink)}
+.desktop__feat>span{font-size:.9rem;color:var(--ink-2)}
+/* the phone: its size comes from its own box (container units), so every radius follows it */
+.desktop__phone{position:absolute;z-index:3;right:-5%;bottom:-11%;height:96%;aspect-ratio:786/1704;container-type:size;perspective:1400px;will-change:transform,opacity}
+.desktop__phone .mobile__device{--ph:100cqh;position:absolute;inset:0;padding:calc(var(--ph)*.013);border-radius:calc(var(--ph)*.078);
+  background:linear-gradient(140deg,#3b3f4e,#0b0c12 38%,#14151d 62%,#454959);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 0 0 calc(var(--ph)*.005) #0a0b10,0 30px 60px -18px rgba(18,26,96,.55);will-change:transform}
+.desktop__phone .mobile__screen{position:relative;height:100%;border-radius:calc(var(--ph)*.066);overflow:hidden;background:#f7f7fb;isolation:isolate}
+.desktop__phone .mobile__s{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+.desktop__phone .mobile__island{position:absolute;left:50%;top:calc(var(--ph)*.026);width:24%;height:calc(var(--ph)*.03);margin-left:-12%;border-radius:999px;background:#05060a}
+.desktop__phone .mobile__glare{position:absolute;inset:0;z-index:3;pointer-events:none;
+  background:linear-gradient(112deg,rgba(255,255,255,.26),rgba(255,255,255,0) 26%,rgba(255,255,255,0) 72%,rgba(255,255,255,.10))}
+.desktop__phone .mobile__tap{position:absolute;z-index:2;left:50%;top:48.5%;width:46%;aspect-ratio:1;margin:-23% 0 0 -23%;border-radius:50%;
+  border:2px solid var(--blue);background:rgba(69,95,233,.12);opacity:0}
+.desktop__pshadow{position:absolute;left:-14%;right:-14%;bottom:-5%;height:12%;background:radial-gradient(closest-side,rgba(18,26,96,.42),rgba(18,26,96,.14) 55%,transparent)}
+.desktop__scene{margin-bottom:6svh}
+.desktop__chip[data-c="login"]{bottom:16%}
+@media (max-width:860px){
+  .desktop__feats{position:relative;display:block;height:4.6rem;width:min(100%,360px);margin:1.2rem auto 0}
+  .desktop__feat{position:absolute;inset:0;text-align:center;justify-items:center;align-content:center;padding:.5rem 1rem}
+  .desktop__feat::before{display:none}
+  .desktop__scene{width:min(84%,480px);margin-bottom:0;margin-inline:11% auto;margin-top:3.6rem}   /* room on the right for the phone */
+  .desktop__phone{right:-11%;bottom:-13%;height:112%}
+  .desktop__chip[data-c="login"]{bottom:-16px}
+}
+@media (max-width:640px){.desktop__os{gap:.35rem}.desktop__os li{padding:.2rem .6rem;font-size:.74rem}.desktop__feat b{font-size:1.02rem}.desktop__feat>span{font-size:.82rem}}
+@media (max-width:640px) and (max-height:700px){.desktop__feats{margin-top:2rem;height:4rem}}
+/* short and wide (a phone held sideways): the phone stays inside the frame */
+@media (min-width:861px) and (max-height:700px){.desktop__phone{bottom:-3%;height:86%}.desktop__scene{margin-bottom:2svh}.desktop__feats{gap:.4rem;margin-top:.8rem}.desktop__feat{padding-block:.4rem}}
+
+/* the system chips are download links; the visitor's own system stands out */
+.desktop__os li{padding:0;transition:transform .2s var(--ease),box-shadow .2s}
+.desktop__os li a{display:flex;align-items:center;gap:.4rem;padding:.3rem .85rem;border-radius:999px;min-height:34px}
+.desktop__os li:hover{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--blue),var(--shadow-1)}
+.desktop__os li.is-cur{background:var(--blue);color:#fff;box-shadow:0 10px 24px -10px rgba(69,95,233,.75)}
+.desktop__os li.is-cur img{filter:brightness(0) invert(1)}
+.desktop__os li.is-cur a::after{content:"";width:16px;height:16px;margin-inline-start:.1rem;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10.500l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10.500l5 5 5-5M5 20h14'/%3E%3C/svg%3E") center/contain no-repeat}
+@media (max-width:640px){.desktop__os li{padding:0}.desktop__os li a{padding:.25rem .6rem;min-height:32px}}
+
+/* five points now: a little tighter, and two columns when the window is short */
+.desktop__feat[data-t="5"]{--tc:#10b981}
+@media (min-width:861px){
+  .desktop__feats{gap:clamp(.4rem,1.2svh,.75rem);margin-top:clamp(.9rem,3svh,2rem)}
+  .desktop__feat{padding-block:clamp(.45rem,1.3svh,.7rem)}
+}
+@media (min-width:861px) and (max-height:820px){
+  .desktop__feats{grid-template-columns:1fr 1fr;max-width:none;gap:.5rem}
+  .desktop__feat[data-t="5"]{grid-column:1 / -1}
+  .desktop__feat b{font-size:clamp(.92rem,1.15vw,1.1rem)}
+  .desktop__feat>span{font-size:.82rem}
+}
+
+/* a very short wide window: everything of the copy column a size smaller, so the fifth point is never cut */
+@media (min-width:861px) and (max-height:680px){
+  .desktop{padding-top:calc(var(--top-h) + 1svh);padding-bottom:1.5svh}
+  .desktop__copy .h1{font-size:clamp(1.5rem,2.9vw,2.3rem)}
+  .desktop__os{margin-top:.5rem;gap:.35rem}
+  .desktop__os li a{min-height:28px;padding:.12rem .6rem;font-size:.74rem}
+  .desktop__os li img{width:16px;height:16px}
+  .desktop__feats{margin-top:.6rem;gap:.35rem}
+  .desktop__feat{padding:.32rem .8rem;padding-inline-start:2.1rem;gap:0}
+  .desktop__feat::before{inset-inline-start:.8rem;width:8px;height:8px;margin-top:-4px}
+  .desktop__feat b{font-size:.88rem;line-height:1.45}
+  .desktop__feat>span{font-size:.72rem;line-height:1.4}
+  .desktop__scene{margin-bottom:3svh}
+}
+
+/* the GitHub releases chip (after the systems) */
+.desktop__os li.desktop__gh svg{width:18px;height:18px;flex:none}
+/* short phones: the download chips stay (the top bar's «دریافت» lands here), a size smaller */
+@media (max-width:640px) and (max-height:700px){
+  .desktop__os{margin-top:.4rem;gap:.3rem}
+  .desktop__os li a{min-height:30px;padding:.15rem .55rem;font-size:.72rem;gap:.3rem}
+  .desktop__os li img,.desktop__os li.desktop__gh svg{width:15px;height:15px}
+}
+/* short wide windows: the GitHub mark follows the other chips' smaller icons */
+@media (min-width:861px) and (max-height:680px){.desktop__os li.desktop__gh svg{width:16px;height:16px}}
