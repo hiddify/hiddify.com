@@ -32,7 +32,11 @@
       </div>
       </div>
       <figure class="manager__phone">
-        <img src="img/manager-phone.webp" width="390" height="844" alt="{{manager.phone.alt}}" loading="lazy" decoding="async">
+        <div class="manager__screen">
+          <!--@include _sbar-ios-->
+          <i class="manager__island" aria-hidden="true"></i>
+          <img src="img/manager-phone.webp" width="390" height="844" alt="{{manager.phone.alt}}" loading="lazy" decoding="async">
+        </div>
       </figure>
       <ul class="manager__bits">
         <li class="manager__bit" data-b="server"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>{{manager.bit}}</li>

@@ -47,7 +47,7 @@ export default async function init(ctx, el) {
       loaded = true;
       for (const [type, ext] of [['video/webm', 'webm'], ['video/mp4', 'mp4']]) {
         const s = document.createElement('source');
-        s.type = type; s.src = `v/0ab662a9af/media/eco-ribbon.${ext}`;
+        s.type = type; s.src = `v/026bdb7103/media/eco-ribbon.${ext}`;
         video.appendChild(s);
       }
       video.load();

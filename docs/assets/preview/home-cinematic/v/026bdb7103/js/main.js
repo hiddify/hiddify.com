@@ -321,9 +321,9 @@ document.addEventListener('click', (e) => {
 // The target's chapter is started first, the place is measured, and after the scroll has come to rest it is
 // measured again: chapters that start on the way, or a late change of height, must not leave the page short of it.
 let going = 0;
-// at: for a chapter, how far into its scroll story to stop (0..1), e.g. the top bar's «دریافت» lands where the app
-// chapter has shown its devices and its first point (0.275), not on its empty first frame
-async function goTo(t, at = 0) {
+// A chapter with data-at (0..1) is entered that far into its scroll story: the app chapter (0.28) opens where its
+// devices and its first point are shown, not on its empty first frame (the top bar's «دریافت», the rail, #desktop).
+async function goTo(t) {
   const my = ++going;
   if (root.classList.contains('menu-open')) setMenu(false);
   const sec = t.closest('main > [data-sec]');
@@ -331,10 +331,14 @@ async function goTo(t, at = 0) {
   if (my !== going) return;
   // (a block inside a chapter stops a little below the top bar; a chapter itself goes right to the top)
   const want = () => {
-    const isSec = t.classList.contains('sec');
-    const gap = isSec ? 0 : top.offsetHeight + 16;
-    const into = isSec && at > 0 ? Math.round(at * Math.max(0, t.offsetHeight - innerHeight)) : 0;
-    return Math.max(0, Math.round(t.getBoundingClientRect().top + scrollY) - gap) + Number(t.dataset.anchor || 0) * innerHeight + into;
+    const at = Math.min(1, Math.max(0, Number(t.dataset.at) || 0));
+    if (at) {
+      // the chapter's own scroll story (start 'top top'): its measured range, the one its animation follows
+      const st = ScrollTrigger.getAll().find((s) => s.trigger === t && s.vars.start === 'top top');
+      if (st) return Math.round(st.start + at * (st.end - st.start));
+    }
+    const gap = t.classList.contains('sec') ? 0 : top.offsetHeight + 16;
+    return Math.max(0, Math.round(t.getBoundingClientRect().top + scrollY) - gap) + Number(t.dataset.anchor || 0) * innerHeight;
   };
   const y = want();
   if (lenis) ctx.scrollTo(y);
@@ -360,7 +364,7 @@ async function goTo(t, at = 0) {
     clearInterval(iv);
     removeEventListener('touchstart', stop); removeEventListener('wheel', stop);
     const y2 = want();
-    if (Math.abs(y2 - scrollY) > 6) { if (lenis) lenis.scrollTo(y2, { immediate: true, force: true }); else scrollTo(0, y2); }
+    if (Math.abs(y2 - scrollY) > (t.dataset.at ? 1 : 6)) { if (lenis) lenis.scrollTo(y2, { immediate: true, force: true }); else scrollTo(0, y2); }
     if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1');
     t.focus({ preventScroll: true });
   }, 100);
@@ -371,7 +375,7 @@ document.addEventListener('click', (e) => {
   const t = document.getElementById(a.getAttribute('href').slice(1));
   if (!t) return;
   e.preventDefault();
-  goTo(t, Number(a.dataset.at) || 0);
+  goTo(t);
 });
 // a link that arrives with a place (…#download) goes there once the intro has handed the page over
 ctx.introDone.then(() => {
