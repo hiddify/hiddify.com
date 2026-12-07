@@ -1,3 +1,3 @@
-# Channel videos that never go on the app or manager guide pages (tools/youtube_sections.py skips them).
+# Channel videos that never go on the guide pages or the Instagram page (tools/youtube_sections.py and tools/instagram_page.py skip them).
 # One id per line, with what the video is.
 - AOEb9nQDA1Y   # channel trailer «اینترنت آزاد، با یه لمس» (user 2026-12-08: not a manager guide video)

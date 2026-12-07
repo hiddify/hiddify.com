@@ -98,6 +98,11 @@ def square(vid, title, kind):
     d.text((SIZE // 2, 32), 'YouTube · Hiddify', font=ImageFont.truetype(FONT, 22), fill=(255, 255, 255, 200), anchor='mm')
     return im
 
+def skipped():
+    import yaml
+    p = os.path.join(ROOT, 'data', 'guides', 'videos_skip.yml')
+    return set(yaml.safe_load(open(p, encoding='utf-8')) or []) if os.path.exists(p) else set()
+
 TILE = '''      <a href="{url}" target="_blank" class="post" title="{title}">
         <figure markdown="span">
           <img src="/instagram/img/yt/{vid}.webp" alt="{title}" loading="lazy" decoding="async">
@@ -107,6 +112,8 @@ TILE = '''      <a href="{url}" target="_blank" class="post" title="{title}">
 
 def main():
     vids = channel()
+    skip = skipped()
+    vids = [x for x in vids if x[0] not in skip]          # e.g. the channel trailer (data/guides/videos_skip.yml)
     if not vids: sys.exit('could not list the channel (is yt-dlp installed?)')
     os.makedirs(IMG_DIR, exist_ok=True)
     for page in PAGES:

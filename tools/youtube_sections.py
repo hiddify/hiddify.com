@@ -14,6 +14,11 @@ import yaml
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CH = 'https://www.youtube.com/@hiddify/videos'
 APP_RE = re.compile(r'(اپ هیدیفای|هیدیفای‌اپ|HiddifyApp|Hiddify ?5|Hiddify Next|HiddifyNG|HiddifyN\b|Hiddify ?N |HiddifyCli|کِ?لش|هیدیفای اندروید|Clash|Hiddify android|تلویزیون|فیلترشکن رایگان هیدیفای|اینترنت آزاد رایگان با Hiddify|کانفیگ رایگان وارپ)', re.I)
+# Words that only app videos have: the app's settings, and the phone systems it runs on (the manager is a
+# server panel, so a title that lists phones or the app's screens is about the app). 2026-12-08: routing,
+# extra security / unblocker and "for iOS, Android..." videos had gone to the manager page.
+APP_HINT = re.compile(r'(مسیریابی|روتینگ|Routing|امنیت بیشتر|رفع فیلتر پروکسی|Extra security|Proxy unblocker|'
+                      r'آیفون|iPhone|\biOS\b|Android TV|اندروید تی‌?وی|اندروید، آیفون|Android, iPhone)', re.I)
 APP_EXCLUDE = re.compile(r'(منیجر|Manager|پنل هیدیفای در نسخه دسکتاپ برنامه نکوری)', re.I)
 
 def channel(listfile=None):
@@ -34,7 +39,7 @@ def channel(listfile=None):
         if len(p) == 4 and p[0]: vids.append({'id': p[0], 'date': p[1], 'title': p[3].strip()})
     return vids
 
-def is_app(v): return bool(APP_RE.search(v['title'])) and not APP_EXCLUDE.search(v['title'])
+def is_app(v): return bool(APP_RE.search(v['title']) or APP_HINT.search(v['title'])) and not APP_EXCLUDE.search(v['title'])
 
 DATA = os.path.join(ROOT, 'data', 'guides')
 
