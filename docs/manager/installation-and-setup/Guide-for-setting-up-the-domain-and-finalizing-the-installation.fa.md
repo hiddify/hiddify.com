@@ -1,6 +1,6 @@
 ---
 title: ثبت دامنه در هیدیفای‌منیجر و نهایی‌سازی نصب (تنظیمات ابتدایی بعد از نصب)
-weight: -85
+weight: 999   # earlier versions only (v13 and before): last in the side list
 ---
 
 <div dir="rtl" markdown="1">

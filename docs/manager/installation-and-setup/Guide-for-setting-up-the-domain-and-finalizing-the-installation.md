@@ -1,6 +1,6 @@
 ---
 title: Guide for setting up the domain and finalizing the installation (Initial setting after installation)
-weight: -85
+weight: 999   # earlier versions only (v13 and before): last in the side list
 ---
 
 <div dir="ltr" markdown="1">
