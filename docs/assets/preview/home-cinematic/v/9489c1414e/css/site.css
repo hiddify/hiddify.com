@@ -1254,6 +1254,11 @@ html:not(.intro-seen) body{overflow:hidden}
 #cross.is-failed .cross__get,#cross.is-failed .cross__more{pointer-events:auto}
 #cross.is-failed .cross__dots{visibility:hidden}
 
+/* the router card: its two buttons (download, guide) are the same size, one under the other on phones */
+.cross__gets--even .cross__get{min-width:13.5rem;justify-content:center}
+.cross__gets--even .cross__get--alt b{font-size:1.02rem}
+@media (max-width:820px){.cross__gets--even .cross__get,.cross__gets--even .cross__get--alt{min-width:13.5rem;min-height:42px}.cross__gets--even .cross__get--alt b{font-size:1.02rem}}
+
 /* ===== claims ===== */
 /* Slogans: a big statement, then three rows of pills that glide in opposite directions with the scroll. */
 .claims{--bg:var(--mist);padding-block:clamp(4rem,14svh,9rem);overflow:clip}
