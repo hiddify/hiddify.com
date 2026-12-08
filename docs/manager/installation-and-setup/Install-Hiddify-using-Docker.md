@@ -96,11 +96,11 @@ The first time, the HiddifyManager container configures itself for a few minutes
 **Save your admin link**; it works like a password. Press `Ctrl+C` to stop showing the logs; HiddifyManager keeps running.
 
 !!! note "Self-signed links"
-    Until you set up a domain, there are only IP links (Insecure or Self-signed), and the browser warns about the self-signed one. After you [set up a domain](/manager/installation-and-setup/Guide-for-setting-up-the-domain-and-finalizing-the-installation/), a secure link with a valid certificate is created.
+    Until you set up a domain, there are only IP links (Insecure or Self-signed), and the browser warns about the self-signed one. After you add a domain (in the Domains step of [Quick setup](/manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly/#quick-setup) or later on the Domains page), a secure link with a valid certificate is created.
 
 ## Finish the installation
 
-Open the admin link in your browser. The **Quick Setup** wizard starts; then set up your domain. Follow [Setting up the domain and finalizing the installation](/manager/installation-and-setup/Guide-for-setting-up-the-domain-and-finalizing-the-installation/).
+Open the admin link in your browser. The **Quick Setup** wizard starts and asks, step by step, for the language, the admin password, a domain (optional), the protocols and the nodes. Each step is explained in [Quick setup of the panel](/manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly/#quick-setup).
 
 ## Inside the Docker setup
 

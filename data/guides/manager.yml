@@ -8,12 +8,8 @@ page: manager
 start:
   - path: manager/installation-and-setup/guide
     icon: rocket-launch-outline
-    fa: {title: نصب هیدیفای‌منیجر, text: با یک دستور روی سرور اوبونتو}
-    en: {title: Install Hiddify Manager, text: One command on an Ubuntu server}
-  - path: manager/installation-and-setup/Guide-for-setting-up-the-domain-and-finalizing-the-installation
-    icon: web-check
-    fa: {title: تنظیمات بعد از نصب, text: ثبت دامنه و آماده کردن پنل}
-    en: {title: After installing, text: Add your domain and finish the setup}
+    fa: {title: نصب هیدیفای‌منیجر, text: یک دستور روی سرور، بعد ویزارد راه‌اندازی سریع}
+    en: {title: Install Hiddify Manager, text: One command on the server, then the quick setup wizard}
   - path: manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly
     icon: tune-variant
     fa: {title: آشنایی با پنل, text: همهٔ بخش‌ها و تنظیمات پنل}
@@ -42,9 +38,6 @@ categories:
           - path: manager/installation-and-setup/guide
             fa: راهنمای نصب اصلی
             en: Main installation guide
-          - path: manager/installation-and-setup/Guide-for-setting-up-the-domain-and-finalizing-the-installation
-            fa: ثبت دامنه و تنظیمات بعد از نصب
-            en: Add a domain and finish the installation
       - fa: روش‌های دیگر نصب
         en: Other ways to install
         articles:

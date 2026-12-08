@@ -97,7 +97,7 @@ After the install, these two make SSH access safer:
 
 - [Connect to your server with SSH](/manager/installation-and-setup/How-to-connect-to-server-via-SSH/)
 - [Main installation guide](/manager/installation-and-setup/guide/)
-- [Add a domain and finish the installation](/manager/installation-and-setup/Guide-for-setting-up-the-domain-and-finalizing-the-installation/)
+- [Quick setup of the panel](/manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly/#quick-setup)
 - [Install a specific version](/manager/installation-and-setup/How-to-install-different-versions-of-Hiddify-Manager/)
 
 </div>

@@ -7,6 +7,17 @@ weight: -85
 
 # Guide for setting up the domain and finalizing the installation
 
+!!! warning "This guide is for an earlier version"
+    This page is for Hiddify Manager **version 13 and earlier**. In those versions the panel was not ready without a domain: you first got a domain and entered it in the setup form.
+
+    From **version 14** on, you don't need this page:
+
+    - The server works from the start with its own ready address (`IP.sslip.io`); the panel and the user links work without a domain.
+    - The first time you open the panel, the **Quick setup** wizard opens and asks, step by step, for the language, the admin password, a domain (optional), the protocols and the nodes.
+    - You can add your own domain whenever you like, in the wizard or later on the **Domains** page.
+
+    The guide for the new version: [Quick setup of the panel](/manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly/#quick-setup). If you still run version 13 or earlier, consider [updating to the new version](/manager/installation-and-setup/How-to-install-different-versions-of-Hiddify-Manager/).
+
 After you [install Hiddify Manager](/manager/installation-and-setup/guide/), you need to finish the setup. This page walks you through it in three steps:
 
 1. Get a domain (or subdomain) that points to your server.
@@ -16,7 +27,7 @@ After you [install Hiddify Manager](/manager/installation-and-setup/guide/), you
 A **domain** is a name like `example.com` that points to your server's IP address, so you and your users don't have to use the bare IP. A **subdomain** is a name under a domain, like `vpn.example.com`.
 
 !!! note "Screenshots"
-    The panel screenshots on this page are from HiddifyManager v14.2.
+    The screenshots in "Get your connection links" are from v14.2. In earlier versions the panel and the user page look a little different, but the way is the same.
 
 ## Step 1: Get a domain and subdomain
 
@@ -85,17 +96,19 @@ hiddify reset-password
 
 ## Step 3: Finalize the installation
 
-1. The first time you open the admin panel, the **Quick setup** wizard opens. Its steps are **Welcome → Password → Domains → Protocols → Nodes → Finish**.
+In version 13 and earlier, the first time you open the admin panel the **Quick Setup** page opens. It has a few forms, one after the other:
 
-    <img width=700 alt="Quick setup wizard" src="/assets/manager/Guide-for-setting-up-the-domain-and-finalizing-the-installation/en-quick-setup.webp" style="display:block;margin:0 auto">
+1. **Language and country:** choose the admin panel's language and your users' country, and press **Submit**.
+2. **Admin password:** set a password for the panel.
+3. **Domain:** enter the domain you made in step 1. This field is required, and the panel checks that the domain points to this server's IP; if it does not, it shows an error. The same form also has:
+    - **CDN domain** (optional): a domain behind a CDN; its IP must differ from the server's IP.
+    - **Block Iranian sites** for the users.
+    - **Decoy domain**: the site shown when someone opens the server's address; you can keep the default.
+4. **Protocols:** turn protocols on or off (you can keep the defaults) and submit.
 
-2. In **Welcome**, choose the admin panel language and your users' country, then click **Next**. In **Password**, set an admin password.
-3. In **Domains**, enter the domain you copied in step 1.
-4. Go through **Protocols** and **Nodes** (you can keep the defaults), then click **Finish** and wait until the panel applies the configuration. Copy the new admin links it shows.
+After you submit, the panel applies the settings and shows the new admin link (with your domain). Copy it and keep it somewhere safe.
 
-You can add more domains later in **Domains → Add domain**.
-
-If something goes wrong, read [How to configure the HiddifyManager panel properly](/manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly/).
+Later you can add more domains on the **Domains** page.
 
 ## Get your connection links
 

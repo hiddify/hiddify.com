@@ -97,7 +97,7 @@ weight: -82
 
 - [اتصال به سرور با SSH](/fa/manager/installation-and-setup/How-to-connect-to-server-via-SSH/)
 - [راهنمای نصب اصلی](/fa/manager/installation-and-setup/guide/)
-- [ثبت دامنه و تنظیمات بعد از نصب](/fa/manager/installation-and-setup/Guide-for-setting-up-the-domain-and-finalizing-the-installation/)
+- [راه‌اندازی سریع پنل](/fa/manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly/#quick-setup)
 - [نصب نسخه‌های مختلف](/fa/manager/installation-and-setup/How-to-install-different-versions-of-Hiddify-Manager/)
 
 </div>

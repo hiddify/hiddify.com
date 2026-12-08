@@ -96,11 +96,11 @@ weight: -40
 **لینک ادمین را ذخیره کنید**؛ مثل رمز عبور است. برای بستن نمایش لاگ‌ها `Ctrl+C` را بزنید؛ هیدیفای‌منیجر همچنان اجرا می‌ماند.
 
 !!! note "لینک‌های self-signed"
-    تا وقتی دامنه تنظیم نکرده‌اید، فقط لینک‌های آی‌پی (Insecure یا Self-signed) وجود دارند و مرورگر برای لینک self-signed هشدار می‌دهد. بعد از [تنظیم دامنه](/fa/manager/installation-and-setup/Guide-for-setting-up-the-domain-and-finalizing-the-installation/)، لینک امن با گواهی معتبر ساخته می‌شود.
+    تا وقتی دامنه تنظیم نکرده‌اید، فقط لینک‌های آی‌پی (Insecure یا Self-signed) وجود دارند و مرورگر برای لینک self-signed هشدار می‌دهد. بعد از افزودن دامنه (در مرحلهٔ «دامنه‌ها»ی [راه‌اندازی سریع](/fa/manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly/#quick-setup) یا بعداً در صفحهٔ «دامنه‌ها»)، لینک امن با گواهی معتبر ساخته می‌شود.
 
 ## تکمیل نصب
 
-لینک ادمین را در مرورگر باز کنید. ویزارد **راه‌اندازی سریع** شروع می‌شود؛ بعد دامنه را تنظیم کنید. راهنمای [تنظیم دامنه و نهایی کردن نصب](/fa/manager/installation-and-setup/Guide-for-setting-up-the-domain-and-finalizing-the-installation/) را ببینید.
+لینک ادمین را در مرورگر باز کنید. ویزارد **راه‌اندازی سریع** شروع می‌شود و قدم‌به‌قدم زبان، رمز ادمین، دامنه (اختیاری)، پروتکل‌ها و نودها را می‌پرسد. توضیح هر مرحله: [راه‌اندازی سریع پنل](/fa/manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly/#quick-setup).
 
 ## داخل محیط داکر
 
