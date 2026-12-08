@@ -91,6 +91,20 @@ The most common reasons:
 !!! tip "Online but Not reachable"
     A node can be **Online** and **Not reachable** at the same time. The node can still send its reports to the main panel, but the main panel cannot call the node. Users then work, but changes you make on the main panel do not reach that node until you fix the connection.
 
+## Why can't a node join more than one panel? { #one-main-panel }
+
+Each node has only **one** main panel. A node keeps nothing of its own for the users; it takes everything from the main panel:
+
+- **Users, admins and outbounds** on a node are a copy of the main panel's. The main panel sends every change to the node right away, and the node makes its list match. With two panels on one node, each would send its own list and mix up the other's users and outbounds.
+- **User traffic** is reported to one panel only, and the data limits and expiry dates are counted there. With two panels it would not be clear where a user's usage counts, and the limits would not work.
+- A node keeps **one address** for its main panel. If you connect it to another panel, it starts over: it takes the new panel's users, admins and outbounds.
+
+If you want one server for several groups of users, you can:
+
+- **One main panel, several admins:** keep all users in one panel and make a [separate admin](/manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly/#admins) for each group or reseller. Each admin sees only their own users, and every node works for all of them.
+- **A separate server for each panel:** if you really need two separate panels, give each its own nodes.
+- **Move a node:** remove a node you no longer need from its panel and add it to the other one. The new panel's users replace the old ones.
+
 ## Good to know
 
 - Keep all servers on the **same version**. Update the main panel and the nodes together.
