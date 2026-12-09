@@ -1,13 +1,96 @@
 ---
-title: How the Hiddify app picks a server (Default proxy and Balancer strategy)
-description: "When a profile has several servers: Lowest ping, Balance or First proxy, and the three ways to spread connections (Round robin, Consistent hash, Sticky session), with simple examples."
+title: How the Hiddify app picks a server (Auto select, Default proxy and Balancer)
+description: "When a profile has several servers: in version 6 the goals of Auto select (Fastest, Most stable, Spread, First working, Gaming, Streaming), and in version 5 the default proxy and the balancer strategies, with simple examples."
 ---
 
 <div dir="ltr" markdown="1">
 
 # How the Hiddify app picks a server
 
-Many profiles have more than one server. As long as you don't pick one yourself on the proxies page, the app decides which server your traffic uses. Two settings in **Settings → Routing** control this:
+Many profiles have more than one server. Until you pick a server yourself on the proxies page, the app decides which server your traffic goes through. How it decides differs between version 6 and version 5 of the app; choose your version with the buttons below (**Settings → About** shows which version you have).
+
+<div class="hx-vtabs" data-vtabs role="tablist"><button type="button" data-ver="6">Version 6</button><button type="button" data-ver="5">Version 5</button></div>
+
+<div class="hx-ver" data-ver="6" markdown="1">
+
+## Auto select by goal { #auto-select }
+
+In version 6, instead of a "default proxy" and a "balancer strategy", you only choose your **goal**, and the app picks the server for it: **Settings → Auto select**. You can also change it from the small button next to the server's name on the server card of the home page.
+
+<div class="hi-grid c2">
+<div class="hi-opt pick"><span class="hi-ic "><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M11 15H6l7-14v8h5l-7 14v-8Z"/></svg></span><div class="tx"><b>Fastest · default</b><span>The server with the lowest ping; it moves only to one that is <b>clearly</b> faster.</span></div></div>
+<div class="hi-opt"><span class="hi-ic green"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3 3 3 0 0 0 2 2.83V9H8v2h3v8.92c-.74-.13-1.5-.34-2.21-.65-.74-.32-1.39-.71-1.97-1.18-.58-.47-1.04-.98-1.38-1.54L7 15l-4-3v3c0 .97.27 1.88.82 2.72A8.23 8.23 0 0 0 6 19.95c.87.64 1.84 1.14 2.88 1.5 1.05.36 2.09.55 3.12.55 1.03 0 2.07-.2 3.12-.56 1.04-.36 2.01-.86 2.88-1.49.92-.64 1.63-1.38 2.18-2.23.55-.84.82-1.75.82-2.72v-3l-4 3 1.56 1.55c-.34.56-.8 1.07-1.38 1.54-.58.47-1.23.86-1.97 1.18-.71.31-1.47.52-2.21.65V11h3V9h-3V7.83A3 3 0 0 0 15 5a3 3 0 0 0-3-3m0 2a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1Z"/></svg></span><div class="tx"><b>Most stable</b><span>Starts on a fast server and stays on <b>that one</b> until it stops working.</span></div></div>
+<div class="hi-opt"><span class="hi-ic amber"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14 4 2.29 2.29-2.88 2.88 1.42 1.42 2.88-2.88L20 10V4M10 4H4v6l2.29-2.29 4.71 4.7V20h2v-8.41l-5.29-5.3"/></svg></span><div class="tx"><b>Spread</b><span>Spreads apps and sites over <b>three</b> good servers; each site keeps its own.</span></div></div>
+<div class="hi-opt"><span class="hi-ic "><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 7v2h2v8h2V7h-4m2-5a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2Z"/></svg></span><div class="tx"><b>First working</b><span>The <b>first</b> server of the profile that works, in the profile's order.</span></div></div>
+<div class="hi-opt"><span class="hi-ic pink"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M7 6h10a6 6 0 0 1 6 6 6 6 0 0 1-6 6c-1.78 0-3.37-.77-4.47-2h-1.06c-1.1 1.23-2.69 2-4.47 2a6 6 0 0 1-6-6 6 6 0 0 1 6-6M6 9v2H4v2h2v2h2v-2h2v-2H8V9H6m9.5 3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m3-3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Z"/></svg></span><div class="tx"><b>Gaming</b><span>Low and <b>steady</b> ping: jitter is measured too, every minute.</span></div></div>
+<div class="hi-opt"><span class="hi-ic green"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M21 3H3c-1.11 0-2 .89-2 2v12a2 2 0 0 0 2 2h5v2h8v-2h5a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2m0 14H3V5h18m-5 6-7 4V7"/></svg></span><div class="tx"><b>Streaming</b><span>Fast and steady, and it <b>rarely</b> changes server.</span></div></div>
+</div>
+
+<img alt="The Auto select page in Hiddify app version 6" src="/assets/app/Default-proxy-and-Balancer-in-Hiddify-app/en-auto-select.webp" width="460" style="display:block;margin:0 auto;border-radius:14px">
+
+!!! tip "What is jitter?"
+    A server's ping is not always the same: 80 ms once, 140 ms the next time. This swinging is **jitter**. For games and video calls, a steady server is better than a slightly faster one that swings a lot. With the **Gaming** and **Streaming** goals the app measures jitter too; each test sends a few more requests.
+
+### What each goal does { #goals }
+
+In the examples the profile has three servers. The number next to each server is its ping.
+
+#### Fastest { #fastest }
+
+The "lowest ping" of version 5, and now the default: all traffic goes through the fastest server, and it moves only when another server is clearly faster (by more than 30 ms **and** more than 20%). After a move it stays at least 30 seconds on the new server, and if the server stops working it moves to the next one at once.
+
+#### Most stable { #most-stable }
+
+<div class="hi-ex"><div class="hd">Example</div>
+<div class="hi-row"><span class="n">1</span><span class="why">Start:</span><span class="hi-sv">A <small>85 ms</small></span><span class="why">the fastest at the start</span></div>
+<div class="hi-row"><span class="n">2</span><span class="why">B gets faster:</span><span class="hi-sv b">B <small>40 ms</small></span><span class="to"></span><span class="hi-sv">A</span><span class="why">stays: A still works</span></div>
+<div class="hi-row"><span class="n">3</span><span class="why">A stops working:</span><span class="hi-sv down">A</span><span class="to"></span><span class="hi-sv b">B</span><span class="why">only now it moves</span></div>
+</div>
+
+For people who don't want their server to change, for example on sites that log you out when your address changes.
+
+#### Spread { #spread }
+
+<div class="hi-ex"><div class="hd">Example</div>
+<div class="hi-row"><span class="n">1</span><span class="hi-tag">a.com</span><span class="to"></span><span class="hi-sv">A</span><span class="why">each site in one of three fixed places</span></div>
+<div class="hi-row"><span class="n" style="visibility:hidden">1</span><span class="hi-tag">b.com</span><span class="to"></span><span class="hi-sv b">B</span></div>
+<div class="hi-row"><span class="n" style="visibility:hidden">1</span><span class="hi-tag">c.com</span><span class="to"></span><span class="hi-sv c">C</span></div>
+<div class="hi-row"><span class="n">2</span><span class="hi-tag">a.com</span><span class="to"></span><span class="hi-sv">A</span><span class="why">again and again, the same server</span></div>
+<div class="hi-row"><span class="n">3</span><span class="why">B stops working:</span><span class="hi-tag">b.com</span><span class="to"></span><span class="hi-sv">D</span><span class="why">the profile's fourth server (D) takes B's place; a.com and c.com don't move</span></div>
+</div>
+
+- The app keeps three good servers of the profile, and each **app and site** always goes to the same one, so sites log you out less often.
+- Another server takes one of the three places only when that one stops working, or when the outside server is faster by at least 30 ms and half of its ping.
+- With fewer than three servers in the profile, it works with those.
+
+#### First working { #first-working }
+
+The first server of the profile that works is chosen (if the profile marks one server as the default, that one first), and it does not change while it works. If it stops working, the next one in the list. For a provider who has put the servers in order of preference.
+
+#### Gaming { #gaming }
+
+The app picks the server with the lowest "ping + twice its jitter". Servers are tested **every minute** (instead of every 10 minutes), so a change in the network is seen soon.
+
+<div class="hi-ex"><div class="hd">Example</div>
+<div class="hi-row"><span class="n">1</span><span class="hi-sv">A <small>50 ms, jitter 40</small></span><span class="hi-sv b">B <small>70 ms, jitter 5</small></span><span class="to"></span><span class="hi-sv b">B</span><span class="why">80 against 130: B is steadier</span></div>
+</div>
+
+#### Streaming { #streaming }
+
+The app scores servers by "ping + jitter" and moves only when another server is at least **30%** better, so a video is interrupted less while you watch.
+
+### How often the servers are tested { #test-interval }
+
+On the same page, set **Test servers every** from 1 to 60 minutes. The default is 10 minutes, and 1 minute for **Gaming**. More tests mean a quicker reaction when a server slows down, but a little more battery and data.
+
+!!! note "Good to know"
+    - A server you pick **by hand** on the proxies page is kept until you choose a goal in **Auto select** again.
+    - If your subscription sets a balancer strategy itself (Round robin, Consistent hash or Sticky session), the **Spread** goal uses it; each is explained under **Version 5** on this page.
+    - Your old setting moves over by itself: "balance" becomes **Spread**, "first" becomes **First working**, and the rest **Fastest**.
+
+</div>
+
+<div class="hx-ver" data-ver="5" markdown="1">
 
 <div class="hi-grid c2">
 <div class="hi-opt"><span class="hi-ic "><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 19h1a1 1 0 0 1 1 1h7v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-7v2M4 3h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1m5 4h1V5H9v2m0 8h1v-2H9v2M5 5v2h2V5H5m0 8v2h2v-2H5Z"/></svg></span><div class="tx"><b>Default proxy</b><span>Use <b>one</b> server (the fastest, or the first), or <b>spread</b> the traffic over all of them.</span></div></div>
@@ -131,6 +214,8 @@ The first time you open a site, it gets a **random** server, and it keeps that s
 | Good for | Heavy downloads | Logins | Logins, more mixing |
 
 In every strategy, connections that are already open stay on the server they started on (unless it goes down); only new connections follow the strategy. If sites keep signing you out or asking for a captcha, switch from **Round robin** to **Consistent hash** or **Sticky session**.
+
+</div>
 
 ## Related articles
 

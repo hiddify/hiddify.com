@@ -299,3 +299,12 @@ body[data-md-color-scheme]{background:var(--md-default-bg-color) !important;back
   .md-nav--primary .md-nav__title:not(.hx-drawer-head){background:var(--md-default-bg-color) !important;color:var(--md-default-fg-color--light) !important;
     border-bottom:1px solid var(--hx-line);box-shadow:none !important}
 }
+
+/* ---------- app version switch (theme.js "app version"): two pills above the parts that differ ---------- */
+.md-typeset .hx-vtabs{display:flex;flex-wrap:wrap;gap:.4rem;margin:1.2em 0 .4em;padding:.3rem;border-radius:999px;width:max-content;max-width:100%;
+  background:var(--hx-surface);border:1px solid var(--hx-line);box-shadow:var(--hx-card-sh)}
+.md-typeset .hx-vtabs button{height:2.1em;padding:0 1.2em;border-radius:999px;border:0;background:none;cursor:pointer;font:inherit;font-size:.78rem;font-weight:800;
+  color:var(--md-default-fg-color--light);transition:background .2s,color .2s}
+.md-typeset .hx-vtabs button:hover{color:var(--md-primary-fg-color)}
+.md-typeset .hx-vtabs button[aria-pressed=true]{background:var(--hx-blue);color:#fff}
+.md-typeset .hx-ver[hidden]{display:none}

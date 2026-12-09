@@ -16,6 +16,50 @@
   addEventListener('resize', fitBar);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBar);
 
+
+  // ---- app version switch (articles that differ between app versions): [data-vtabs] buttons show one
+  // .hx-ver[data-ver] block at a time. The choice is kept ("hd-app-ver", default the newest) and holds on every
+  // page; a link to a heading inside the other version switches to it. Without the script both versions show.
+  var vers = [].slice.call(document.querySelectorAll('.hx-ver[data-ver]'));
+  if (vers.length) {
+    var newest = vers.map(function (v) { return v.dataset.ver; }).sort().pop();
+    var want = newest;
+    try { want = localStorage.getItem('hd-app-ver') || newest; } catch (e) { /* private mode */ }
+    var showVer = function (v, keep) {
+      if (!vers.some(function (b) { return b.dataset.ver === v; })) v = newest;
+      vers.forEach(function (b) { b.hidden = b.dataset.ver !== v; });
+      document.querySelectorAll('[data-vtabs] [data-ver]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ver === v ? 'true' : 'false'); });
+      if (keep) try { localStorage.setItem('hd-app-ver', v); } catch (e) { /* private mode */ }
+    };
+    document.querySelectorAll('[data-vtabs]').forEach(function (bar) {
+      bar.addEventListener('click', function (e) { var b = e.target.closest('[data-ver]'); if (b) showVer(b.dataset.ver, true); });
+    });
+    var fromHash = function () {
+      var el = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+      var box = el && el.closest('.hx-ver[data-ver]');
+      if (box && box.hidden) { showVer(box.dataset.ver, false); setTimeout(function () { el.scrollIntoView(); }, 30); }
+    };
+    showVer(want, false);
+    fromHash();
+    addEventListener('hashchange', fromHash);
+  }
+
+  // ---- a link to a heading inside a content tab (e.g. a "Version 5" section) opens that tab first
+  function openTabOf(id) {
+    var el = id && document.getElementById(decodeURIComponent(id));
+    if (!el) return;
+    var block = el.closest('.tabbed-block');
+    while (block) {
+      var set = block.closest('.tabbed-set'), blocks = [].slice.call(block.parentNode.children);
+      var input = set && set.querySelectorAll(':scope > input')[blocks.indexOf(block)];
+      if (input && !input.checked) input.click();
+      block = set && set.parentNode.closest('.tabbed-block');
+    }
+    setTimeout(function () { el.scrollIntoView(); }, 50);
+  }
+  if (location.hash) openTabOf(location.hash.slice(1));
+  addEventListener('hashchange', function () { openTabOf(location.hash.slice(1)); });
+
   // ---- text size
   var STEPS = [90, 100, 110, 120, 130];
   var at = 1;
