@@ -309,3 +309,33 @@ body[data-md-color-scheme]{background:var(--md-default-bg-color) !important;back
 .md-typeset .hx-vtabs button[aria-pressed=true]{background:var(--hx-blue);color:#fff}
 .md-typeset .hx-ver[hidden]{display:none}
 .md-typeset .hx-vold{margin:.2em 0 1.2em;font-size:.72rem;color:var(--md-default-fg-color--light)}
+
+/* ---------- the core guide's front page and its feature list, in the look of the app / manager guide pages.
+   Styles only: the text of these technical pages stays as written. ---------- */
+html[data-page="core/"] .md-sidebar--secondary,html[data-page="core/features/"] .md-sidebar--secondary{display:none}
+html[data-page="core/"] .md-content,html[data-page="core/features/"] .md-content{max-width:52rem}
+html[data-page="core/"] .md-typeset h1{font-size:2.3em;font-weight:900;letter-spacing:-.01em;margin-bottom:.4em}
+html[data-page="core/"] .md-typeset h1+p>strong:first-child{display:block;margin-bottom:.4em;font-size:1.45em;font-weight:850;line-height:1.5;
+  background:var(--hx-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-page="core/"] .md-typeset h2{font-size:1.35em;font-weight:850;margin-top:2em}
+/* the "where it helps" cards: the site's card family, the icon in a blue tile, no rule in the middle */
+.md-typeset .grid.cards>ul>li>hr{display:none}
+.md-typeset .grid.cards>ul>li{padding:1.1em 1.2em !important}
+.md-typeset .grid.cards>ul>li>p:first-child{display:flex;align-items:center;gap:.7em;margin:0 0 .5em;font-size:1.02em}
+.md-typeset .grid.cards>ul>li>p:first-child .twemoji.lg{display:grid;place-items:center;flex:none;width:2.4em;height:2.4em;border-radius:14px;
+  background:linear-gradient(135deg,var(--hx-blue),var(--hx-violet));color:#fff;box-shadow:0 8px 18px -10px rgba(69,95,233,.8)}
+.md-typeset .grid.cards>ul>li>p:first-child .twemoji.lg svg{width:1.25em;height:1.25em;max-height:none;fill:#fff}
+.md-typeset .grid.cards>ul>li>p:not(:first-child){color:var(--md-default-fg-color--light);font-size:.92em}
+/* the feature list: each link with its line becomes a card, two by two */
+html[data-page="core/features/"] .md-typeset h2+ul{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:0 0 1.5em;padding:0}
+html[data-page="core/features/"] .md-typeset h2+ul>li{margin:0 !important;padding:.95em 1.1em;border-radius:var(--hx-card-r);background:var(--hx-surface);
+  border:1px solid var(--hx-line);box-shadow:var(--hx-card-sh);font-size:.84em;line-height:1.75;color:var(--md-default-fg-color--light);
+  transition:transform .22s var(--hx-ease),box-shadow .22s,border-color .22s}
+html[data-page="core/features/"] .md-typeset h2+ul>li:hover{transform:translateY(-2px);border-color:transparent;box-shadow:var(--hx-card-sh-h)}
+html[data-page="core/features/"] .md-typeset h2+ul>li>a:first-child{font-size:1.1em;font-weight:800;color:var(--md-primary-fg-color);text-decoration:none}
+html[data-page="core/features/"] .md-typeset h2+ul>li>a:first-child:hover{color:var(--md-primary-fg-color)}
+@media (max-width:700px){html[data-page="core/features/"] .md-typeset h2+ul{grid-template-columns:minmax(0,1fr)}}
+/* diagrams (mermaid): the site's colours instead of the default purple boxes */
+:root{--md-mermaid-font-family:var(--md-text-font-family)}
+[data-md-color-scheme]{--md-mermaid-node-bg-color:var(--hx-surface);--md-mermaid-node-fg-color:var(--hx-blue);--md-mermaid-edge-color:var(--md-default-fg-color--light);
+  --md-mermaid-label-bg-color:var(--md-default-bg-color);--md-mermaid-label-fg-color:var(--md-default-fg-color)}

@@ -52,6 +52,8 @@
 
 {% block extrahead %}
   {{ super() }}
+  {#- the page's address without the language, for page-level styles (theme.css: html[data-page="core/"]) -#}
+  <script>document.documentElement.dataset.page={{ ((page.url[3:] if page and page.url.startswith('fa/') else (page.url if page else ''))) | tojson }}</script>
   <script>try{var s=Number(localStorage.getItem('hd-fs'));if([90,110,120,130].indexOf(s)>=0)document.documentElement.style.setProperty('--hx-fs',String(s/100))}catch(e){}</script>
   {% if page and page.meta and page.meta.redirect %}
   <!-- Old page kept for its URL: send visitors to the page that replaced it (front matter "redirect:") -->
