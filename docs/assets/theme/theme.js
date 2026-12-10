@@ -104,3 +104,31 @@
       show(v);
     }).catch(function () {});
 })();
+
+/* drawer (phones): a swipe towards the drawer's own edge (right-to-left in Persian, left-to-right in
+   English) goes back one menu level, like its back arrow; on the top level it closes the drawer */
+(function () {
+  var x0, y0, t0, side;
+  document.addEventListener('touchstart', function (e) {
+    side = e.target.closest && e.target.closest('.md-sidebar--primary');
+    if (!side || e.touches.length !== 1) return;
+    x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now();
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (!side) return;
+    var d = document.getElementById('__drawer');
+    if (!d || !d.checked) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    side = null;
+    var rtl = document.documentElement.dir === 'rtl' || document.body.dir === 'rtl';
+    if ((rtl ? -dx : dx) < 60 || Math.abs(dx) < 1.5 * Math.abs(dy) || Date.now() - t0 > 800) return;
+    var open = null, depth = -1;
+    document.querySelectorAll('.md-sidebar--primary input.md-nav__toggle:checked').forEach(function (i) {
+      var n = 0, p = i;
+      while ((p = p.parentElement)) if (p.classList.contains('md-nav')) n++;
+      if (n > depth) { depth = n; open = i; }
+    });
+    if (open) { open.checked = false; open.dispatchEvent(new Event('change', { bubbles: true })); }
+    else { d.checked = false; d.dispatchEvent(new Event('change', { bubbles: true })); }
+  }, { passive: true });
+})();
