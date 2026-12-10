@@ -1,0 +1,51 @@
+/* docs/instagram: the "link in bio" page, opened from Instagram on a phone. Site design (theme.css colours),
+   phone first: header with four big links, then the video tiles (added by tools/instagram_page.py). */
+.md-main:has(.instagram) .md-sidebar{display:none}
+.md-main:has(.instagram) .md-content__button{display:none}
+.md-main:has(.instagram) .md-content{max-width:46rem;margin-inline:auto}
+.instagram{width:100%;margin:0 auto;padding:.4rem 0 1rem;text-align:center}
+
+/* header */
+.ig-hero{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:1.2rem 0 .6rem}
+.ig-hero__logo{width:5.2rem;height:5.2rem;border-radius:50%;box-shadow:0 0 0 4px var(--hx-surface),0 0 0 6px color-mix(in srgb,var(--hx-blue) 35%,transparent),0 18px 40px -18px rgba(69,95,233,.8)}
+.md-typeset .ig-hero__name{margin:.7rem 0 0;font-size:1.35rem;font-weight:850;line-height:1.3}
+.md-typeset .ig-hero__tag{margin:0;font-size:.78rem;color:var(--md-default-fg-color--light)}
+.ig-links{display:grid;gap:.6rem;width:100%;max-width:30rem;margin:1.1rem auto 0}
+.md-typeset a.ig-link{display:flex;align-items:center;gap:.8rem;padding:.75rem .9rem;border-radius:18px;text-align:start;text-decoration:none;
+  color:var(--md-default-fg-color);background:var(--hx-surface);border:1px solid var(--hx-line);box-shadow:var(--hx-card-sh);
+  transition:transform .2s var(--hx-ease),box-shadow .2s,border-color .2s}
+.md-typeset a.ig-link:hover{transform:translateY(-2px);border-color:transparent;box-shadow:var(--hx-card-sh-h)}
+.md-typeset a.ig-link b{display:block;font-size:.82rem;font-weight:800;line-height:1.5}
+.md-typeset a.ig-link small{display:block;font-size:.68rem;color:var(--md-default-fg-color--light);line-height:1.5}
+.md-typeset a.ig-link--main{color:#fff;border:0;background:linear-gradient(120deg,#2b3fc9,var(--hx-blue) 45%,var(--hx-violet));box-shadow:0 18px 36px -20px rgba(69,95,233,.9)}
+.md-typeset a.ig-link--main small{color:rgba(255,255,255,.82)}
+.ig-link__ic{display:grid;place-items:center;flex:none;width:2.6rem;height:2.6rem;border-radius:14px;color:#fff;background:var(--hx-blue)}
+.ig-link--main .ig-link__ic{background:rgba(255,255,255,.18)}
+.ig-link__ic svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ig-link__ic--mgr{background:var(--hx-violet)}
+.ig-link__ic--tg{background:#26A5E4}
+.ig-link__ic--yt{background:#FF0000}
+.ig-link__ic--tg svg,.ig-link__ic--yt svg{width:1.45rem;height:1.45rem}
+
+/* videos */
+.md-typeset .ig-h{margin:2rem 0 .7rem;font-size:1.1rem;font-weight:850}
+.ig-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:0 0 1rem}
+.ig-chips[hidden]{display:none}
+.ig-chips button{height:2rem;padding:0 .95rem;border-radius:999px;font:inherit;font-size:.7rem;font-weight:700;cursor:pointer;
+  color:var(--md-default-fg-color);background:var(--hx-surface);border:1px solid var(--hx-line)}
+.ig-chips button[aria-pressed=true]{background:var(--hx-blue);border-color:var(--hx-blue);color:#fff}
+.instagram .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.instagram .post{position:relative;display:block;border-radius:16px;overflow:hidden;background:var(--hx-night);
+  box-shadow:var(--hx-card-sh);transition:transform .2s var(--hx-ease),box-shadow .2s}
+.instagram .post[hidden]{display:none}
+.instagram .post:hover{transform:translateY(-2px);box-shadow:var(--hx-card-sh-h)}
+.md-typeset .instagram .post figure{margin:0;padding:0;display:block}
+.instagram .post img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:0;margin:0 !important}
+/* "Earlier version" (tools/guide_page.py): a small quiet tag, the picture slightly faded */
+.instagram .post.is-earlier img{filter:saturate(.55);opacity:.85}
+.instagram .post.is-earlier::after{content:attr(data-old);position:absolute;top:.45rem;inset-inline-start:.45rem;z-index:2;padding:.15rem .5rem;border-radius:999px;
+  font-size:.58rem;font-weight:700;line-height:1.5;color:#fff;background:rgba(15,20,40,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none}
+@media (max-width:600px){
+  .instagram .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+  .instagram .post{border-radius:14px}
+}
