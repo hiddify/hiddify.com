@@ -68,7 +68,7 @@ weight: 10
 
 ## برای توسعه‌دهندگان اپ
 
-- [ملاحظات اپ](../app_considerations.md) (انگلیسی): آنچه hiddify-app و hiddify-core به‌خاطر کارهای v5 باید تغییر دهند یا بدانند.
+- [ملاحظات اپ](../app_considerations.md): آنچه hiddify-app و hiddify-core به‌خاطر کارهای v5 باید تغییر دهند یا بدانند.
 
 ## قدردانی
 
