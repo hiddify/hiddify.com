@@ -314,9 +314,12 @@ body[data-md-color-scheme]{background:var(--md-default-bg-color) !important;back
    Styles only: the text of these technical pages stays as written. ---------- */
 html[data-page="core/"] .md-sidebar--secondary,html[data-page="core/features/"] .md-sidebar--secondary{display:none}
 html[data-page="core/"] .md-content,html[data-page="core/features/"] .md-content{max-width:52rem}
-html[data-page="core/"] .md-typeset h1{font-size:2.3em;font-weight:900;letter-spacing:-.01em;margin-bottom:.4em}
-html[data-page="core/"] .md-typeset h1+p>strong:first-child{display:block;margin-bottom:.4em;font-size:1.45em;font-weight:850;line-height:1.5;
-  background:var(--hx-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* the top like the app and manager guides: the page name small and coloured above, the slogan big, then a lighter lede */
+html[data-page="core/"] .md-typeset h1{margin:0 0 .2rem;font-size:.8rem;font-weight:800;letter-spacing:.02em;line-height:1.6;
+  background:linear-gradient(90deg,#455fe9,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-page="core/"] .md-typeset h1+p{margin-top:0}
+html[data-page="core/"] .md-typeset h1+p>strong:first-child{display:block;margin:0 0 .6rem;font-size:2.3rem;font-weight:900;line-height:1.25;letter-spacing:-.01em;color:var(--md-default-fg-color)}
+html[data-page="core/"] .md-typeset h1+p+p{margin:0 0 1rem;font-size:.95rem;line-height:1.95;color:var(--md-default-fg-color--light);max-width:60ch}
 html[data-page="core/"] .md-typeset h2{font-size:1.35em;font-weight:850;margin-top:2em}
 /* the "where it helps" cards: the site's card family, the icon in a blue tile, no rule in the middle */
 .md-typeset .grid.cards>ul>li>hr{display:none}
