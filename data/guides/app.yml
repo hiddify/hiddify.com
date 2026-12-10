@@ -50,6 +50,9 @@ categories:
             fa: UDP Turn Relay
             en: UDP Turn Relay
             upto: 2
+          - path: app/Kill-switch-in-Hiddify-app
+            fa: کیل‌سوییچ
+            en: Kill switch
           - path: app/Chain-Extra-security-and-Proxy-unblocker
             fa: زنجیره، امنیت بیشتر و رفع فیلتر
             en: Chain, Extra security and unblocker
