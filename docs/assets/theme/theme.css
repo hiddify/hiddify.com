@@ -339,3 +339,5 @@ html[data-page="core/features/"] .md-typeset h2+ul>li>a:first-child:hover{color:
 :root{--md-mermaid-font-family:var(--md-text-font-family)}
 [data-md-color-scheme]{--md-mermaid-node-bg-color:var(--hx-surface);--md-mermaid-node-fg-color:var(--hx-blue);--md-mermaid-edge-color:var(--md-default-fg-color--light);
   --md-mermaid-label-bg-color:var(--md-default-bg-color);--md-mermaid-label-fg-color:var(--md-default-fg-color)}
+/* buttons in a row that wraps onto two lines (phones) keep a gap between the lines */
+.md-typeset .md-button{margin-block:.3em}
