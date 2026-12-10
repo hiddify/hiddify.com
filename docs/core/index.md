@@ -5,7 +5,7 @@ weight: -18
 comments: false
 ---
 
-# Hiddify Core
+# Hiddify Core guide
 
 **The engine of the Hiddify app, on its own, on the command line.**
 
