@@ -39,7 +39,7 @@ The **TLS mode** decides which certificate the domain uses:
 | **Valid TLS** | A real certificate that the panel gets and renews for you automatically. Use this in almost all cases. CDN, Cloudflare Worker and Subscription only domains always use it. |
 | **Fake** | Decoy TLS with another site's name (for example `soft98.ir`) to pass an SNI whitelist. Not recommended, because it can get your server filtered. Only for Direct or Relay. [More about fake domains](/manager/domain-worker-cdn-and-tunneling/How-to-create-and-use-fake-domain/) |
 | **Reality** | Borrows another real site's TLS with the Reality protocol. You do not need to own the domain. Only for Direct or Relay. |
-| **DNS** | For DNS tunnels only. |
+| **DNS** | For DNS tunnels only (DNSTT, Slipstream, MasterDNS). Only for Direct. [How to set one up](#dns-tunnel) |
 
 The panel checks the DNS record when you save. For example, a Direct domain must point to your server's IP, and a CDN domain must **not** point to it directly. If the check fails, fix the DNS record, wait a few minutes, and save again.
 
@@ -206,11 +206,69 @@ A relay domain is registered like a direct domain, but its record points to the 
 
 With the **Fake** or **Reality** TLS mode, you use the name of another site that you do not own, so you do not register anything at a DNS provider. You only add the name in the panel. See [How to create and use fake domain](/manager/domain-worker-cdn-and-tunneling/How-to-create-and-use-fake-domain/).
 
+## DNS tunnel domain { #dns-tunnel }
+
+A **DNS tunnel** hides traffic inside DNS queries. The user's app asks public DNS servers (resolvers) about names under one subdomain of yours, and the resolvers pass those questions to your server, which answers with the data. It is slow, but it can still work when almost everything else is blocked. The panel can run three kinds: **DNSTT**, **Slipstream** and **MasterDNS**. [More about DNS tunnels in the Hiddify app](/app/DNS-tunnels-in-Hiddify-app/)
+
+For this to work, the resolvers must know that **your server** is the DNS server of that subdomain. You tell them with two records at your DNS provider: an **A** record for a name server, and an **NS** record for the tunnel subdomain.
+
+!!! warning "Needs a newer panel"
+    In panel versions up to 14.5, the **DNS** card under **Which TLS?** appears only for domains that already had it, and the DNS tunnels are not listed in a domain's **Custom Proxies**. If you don't see them, update the panel first. Subscription links don't include DNS tunnels yet either.
+
+### 1. Add the two records
+
+These steps use Cloudflare and the example domain `example.com`; any DNS provider works the same way. Keep the names short: each query carries less data when the name is long.
+
+1. Open your domain, go to **DNS** › **Records** and click **Add record**.
+2. Add the name server record:
+    - **Type**: `A`
+    - **Name**: `ns` (this makes `ns.example.com`)
+    - **IPv4 address**: your server's IP
+    - **Proxy status**: off (**DNS only**, grey cloud)
+3. Click **Add record** again and add the tunnel record:
+    - **Type**: `NS`
+    - **Name**: `t` (this makes `t.example.com`, the tunnel domain)
+    - **Nameserver**: `ns.example.com`
+4. Save both.
+
+Now every question about a name under `t.example.com` goes to your server. Use `t.example.com` only for the tunnel: don't give it an A record or use it for anything else.
+
+Your server must receive **UDP port 53**. The panel opens it in the server's own firewall; if your hosting has its own firewall (a "security group"), allow UDP 53 there too.
+
+### 2. Turn on DNS tunnels in the panel
+
+1. Open **Protocols**, turn on **DNSTT Enable** and save. This one switch covers all three DNS tunnels. It needs a **reinstall**, which the panel runs when you apply the change.
+2. Open **Proxies** and turn on the tunnel you want: **DNSTT**, **Slipstream** or **MasterDNS**.
+
+### 3. Add the tunnel domain
+
+1. Open **Domains** › **Add domain** and type the tunnel domain, `t.example.com`.
+2. Under **How is it set up?** choose **Direct**, and under **Which TLS?** choose **DNS**. The panel says the domain has no DNS record yet: that is expected, because it has only an NS record. Finish the steps.
+
+    ![Add Domain: Direct mode and DNS as the TLS mode](/assets/manager/Domain-types-and-how-to-register-them/en-panel-dns.webp){ width="560" }
+
+3. Open the domain again (the pencil icon). Under **Custom Proxies**, **DNS Tunnel** lists the tunnels you turned on. Pick **one**: a tunnel runs only on the domains that picked it, and each domain carries one tunnel. For a second tunnel, add a second subdomain with its own NS record (for example `s.example.com`).
+
+    ![Edit Domain: DNSTT picked under DNS Tunnel](/assets/manager/Domain-types-and-how-to-register-them/en-panel-dns-tunnel.webp){ width="560" }
+
+4. Save and apply the changes.
+
+### 4. Check that it works
+
+From your own computer, ask a public resolver about a name under the tunnel domain:
+
+```bash
+nslookup -type=TXT test.t.example.com 8.8.8.8
+```
+
+If the answer comes back (even an empty TXT record), the resolvers reach your server and the tunnel answers. "Timed out" or "can't find" means the NS record has not spread yet (wait up to an hour), the A record points to the wrong IP, or UDP 53 is blocked.
+
 ## Related articles
 
 - [Fake domain](/manager/domain-worker-cdn-and-tunneling/How-to-create-and-use-fake-domain/)
 - [Wildcard subdomains](/manager/domain-worker-cdn-and-tunneling/Tutorial-for-using-wildcard-subdomains-on-Hiddify/)
 - [Automatic subdomains on Cloudflare](/manager/domain-worker-cdn-and-tunneling/Get-Cloudflare-API/)
 - [Domain fronting](/manager/domain-worker-cdn-and-tunneling/Guide-for-domain-fronting/)
+- [DNS tunnels in the Hiddify app](/app/DNS-tunnels-in-Hiddify-app/)
 
 </div>
