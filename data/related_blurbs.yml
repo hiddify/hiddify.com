@@ -108,3 +108,4 @@ manager/installation-and-setup/Quick-installation-on-Hetzner-Servers: {fa: "نص
 manager/installation-and-setup/Quick-installation-on-Vultr-Servers: {fa: "نصب خودکار روی والتر با cloud-init", en: "Automatic install on Vultr with cloud-init"}
 manager/installation-and-setup/guide: {fa: "نصب هیدیفای‌منیجر با یک دستور", en: "Install Hiddify Manager with one command"}
 app/Kill-switch-in-Hiddify-app: {fa: "اگر VPN قطع شود، هیچ ترافیکی مستقیم بیرون نمی‌رود", en: "If the VPN drops, no traffic goes out directly"}
+app/Leak-test-in-Hiddify-app: {fa: "سایت‌ها چه می‌بینند، و ChatGPT و Gemini با این سرور کار می‌کنند؟", en: "What sites see, and do ChatGPT and Gemini work with this server?"}

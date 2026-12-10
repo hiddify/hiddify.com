@@ -53,6 +53,9 @@ categories:
           - path: app/Kill-switch-in-Hiddify-app
             fa: کیل‌سوییچ
             en: Kill switch
+          - path: app/Leak-test-in-Hiddify-app
+            fa: آزمون نشتی و بررسی سرویس‌ها
+            en: Leak test and service check
           - path: app/Chain-Extra-security-and-Proxy-unblocker
             fa: زنجیره، امنیت بیشتر و رفع فیلتر
             en: Chain, Extra security and unblocker
