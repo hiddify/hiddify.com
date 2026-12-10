@@ -308,3 +308,4 @@ body[data-md-color-scheme]{background:var(--md-default-bg-color) !important;back
 .md-typeset .hx-vtabs button:hover{color:var(--md-primary-fg-color)}
 .md-typeset .hx-vtabs button[aria-pressed=true]{background:var(--hx-blue);color:#fff}
 .md-typeset .hx-ver[hidden]{display:none}
+.md-typeset .hx-vold{margin:.2em 0 1.2em;font-size:.72rem;color:var(--md-default-fg-color--light)}

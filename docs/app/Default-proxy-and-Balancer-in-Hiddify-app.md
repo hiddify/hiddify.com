@@ -10,6 +10,7 @@ description: "When a profile has several servers: in version 6 the goals of Auto
 Many profiles have more than one server. Until you pick a server yourself on the proxies page, the app decides which server your traffic goes through. How it decides differs between version 6 and version 5 of the app; choose your version with the buttons below (**Settings → About** shows which version you have).
 
 <div class="hx-vtabs" data-vtabs role="tablist"><button type="button" data-ver="6">Version 6</button><button type="button" data-ver="5">Version 5</button></div>
+<p class="hx-vold">Have version 4 or older? <a href="/app/How-to-install-Hiddify-app/">Update the app</a>: it is free, and your profiles and settings stay.</p>
 
 <div class="hx-ver" data-ver="6" markdown="1">
 
