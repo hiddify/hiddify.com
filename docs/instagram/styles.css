@@ -1,51 +1,73 @@
-/* docs/instagram: the "link in bio" page, opened from Instagram on a phone. Site design (theme.css colours),
-   phone first: header with four big links, then the video tiles (added by tools/instagram_page.py). */
+/* docs/instagram: the "link in bio" page, opened from Instagram on a phone. It looks like an Instagram profile:
+   header (picture, numbers, bio, two buttons, highlight circles), then a 3-column grid of 3:4 tiles like the
+   Instagram grid. Tiles with a Reel use the reel's own cover (img/reel), the rest their square picture on a blurred
+   copy of itself (ig.js). Light and dark follow the site's colour scheme. */
 .md-main:has(.instagram) .md-sidebar{display:none}
 .md-main:has(.instagram) .md-content__button{display:none}
-.md-main:has(.instagram) .md-content{max-width:46rem;margin-inline:auto}
-.instagram{width:100%;margin:0 auto;padding:.4rem 0 1rem;text-align:center}
+.md-main:has(.instagram) .md-content{max-width:40rem;margin-inline:auto}
+.md-main:has(.instagram) .md-content__inner{margin-inline:0;padding-top:0}
+.instagram{--ig-fg:#000;--ig-muted:#737373;--ig-line:#dbdbdb;--ig-btn:#efefef;--ig-link:#00376b;--ig-bg:#fff;
+  width:100%;margin:0 auto;padding:0 0 1.5rem;color:var(--ig-fg);background:var(--ig-bg);font-size:.72rem}
+[data-md-color-scheme=slate] .instagram{--ig-fg:#f5f5f5;--ig-muted:#a8a8a8;--ig-line:#363636;--ig-btn:#363636;--ig-link:#e0f1ff;--ig-bg:#000}
+.md-typeset .instagram p,.md-typeset .instagram ul{margin:0}
+.md-typeset .instagram a{color:inherit;text-decoration:none}
 
 /* header */
-.ig-hero{display:flex;flex-direction:column;align-items:center;gap:.25rem;padding:1.2rem 0 .6rem}
-.ig-hero__logo{width:5.2rem;height:5.2rem;border-radius:50%;box-shadow:0 0 0 4px var(--hx-surface),0 0 0 6px color-mix(in srgb,var(--hx-blue) 35%,transparent),0 18px 40px -18px rgba(69,95,233,.8)}
-.md-typeset .ig-hero__name{margin:.7rem 0 0;font-size:1.35rem;font-weight:850;line-height:1.3}
-.md-typeset .ig-hero__tag{margin:0;font-size:.78rem;color:var(--md-default-fg-color--light)}
-.ig-links{display:grid;gap:.6rem;width:100%;max-width:30rem;margin:1.1rem auto 0}
-.md-typeset a.ig-link{display:flex;align-items:center;gap:.8rem;padding:.75rem .9rem;border-radius:18px;text-align:start;text-decoration:none;
-  color:var(--md-default-fg-color);background:var(--hx-surface);border:1px solid var(--hx-line);box-shadow:var(--hx-card-sh);
-  transition:transform .2s var(--hx-ease),box-shadow .2s,border-color .2s}
-.md-typeset a.ig-link:hover{transform:translateY(-2px);border-color:transparent;box-shadow:var(--hx-card-sh-h)}
-.md-typeset a.ig-link b{display:block;font-size:.82rem;font-weight:800;line-height:1.5}
-.md-typeset a.ig-link small{display:block;font-size:.68rem;color:var(--md-default-fg-color--light);line-height:1.5}
-.md-typeset a.ig-link--main{color:#fff;border:0;background:linear-gradient(120deg,#2b3fc9,var(--hx-blue) 45%,var(--hx-violet));box-shadow:0 18px 36px -20px rgba(69,95,233,.9)}
-.md-typeset a.ig-link--main small{color:rgba(255,255,255,.82)}
-.ig-link__ic{display:grid;place-items:center;flex:none;width:2.6rem;height:2.6rem;border-radius:14px;color:#fff;background:var(--hx-blue)}
-.ig-link--main .ig-link__ic{background:rgba(255,255,255,.18)}
-.ig-link__ic svg{width:1.35rem;height:1.35rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.ig-link__ic--mgr{background:var(--hx-violet)}
-.ig-link__ic--tg{background:#26A5E4}
-.ig-link__ic--yt{background:#FF0000}
-.ig-link__ic--tg svg,.ig-link__ic--yt svg{width:1.45rem;height:1.45rem}
+.md-typeset h1.igp-bar{margin:0;color:inherit;letter-spacing:0;height:2.4rem;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;direction:ltr}
+.igp-top{display:flex;align-items:center;gap:1.2rem;padding:.4rem .8rem}
+.igp-av{flex:none;width:4.6rem;height:4.6rem;border-radius:50%;padding:3px;background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.igp-av img{display:block;width:100%;height:100%;border-radius:50%;border:3px solid var(--ig-bg);margin:0 !important}
+.md-typeset ul.igp-st{flex:1;display:flex;justify-content:space-around;list-style:none;padding:0;text-align:center}
+.md-typeset .igp-st li{margin:0;font-size:.66rem;line-height:1.4}
+.igp-st b{display:block;font-size:.82rem;font-weight:800}
+.igp-bio{padding:.45rem .8rem 0;line-height:1.6;text-align:start}
+.igp-bio b{display:block;font-weight:800}
+.igp-bio__cat{display:block;color:var(--ig-muted)}
+.igp-bt{display:flex;gap:.3rem;padding:.65rem .8rem}
+.md-typeset .igp-bt a{flex:1;display:block;padding:.4rem .3rem;border-radius:8px;text-align:center;font-weight:700;background:var(--ig-btn)}
+.md-typeset .igp-bt a.igp-bt__main{background:#0095f6;color:#fff}
+.igp-bt small{display:none}
+.igp-hl{display:flex;gap:.85rem;padding:.3rem .8rem .8rem;overflow-x:auto;scrollbar-width:none}
+.md-typeset .igp-hl__i{flex:none;width:3.6rem;text-align:center;font-size:.62rem;line-height:1.5}
+.igp-hl__ring{display:block;width:3.6rem;height:3.6rem;border-radius:50%;padding:3px;border:1px solid var(--ig-line);margin-bottom:.2rem}
+.igp-hl__ic{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;color:#fff;background:#455FE9}
+.igp-hl__i--mgr .igp-hl__ic{background:#7B5CF0}.igp-hl__i--tg .igp-hl__ic{background:#26A5E4}.igp-hl__i--yt .igp-hl__ic{background:#FF0000}
+.igp-hl__ic svg{width:1.3rem;height:1.3rem;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.igp-hl__i--tg svg,.igp-hl__i--yt svg{width:1.4rem;height:1.4rem}
+.igp-hl__t{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
-/* videos */
-.md-typeset .ig-h{margin:2rem 0 .7rem;font-size:1.1rem;font-weight:850}
-.ig-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem;margin:0 0 1rem}
+/* tabs (the filters made by ig.js) */
+.ig-chips{display:flex;border-top:1px solid var(--ig-line)}
 .ig-chips[hidden]{display:none}
-.ig-chips button{height:2rem;padding:0 .95rem;border-radius:999px;font:inherit;font-size:.7rem;font-weight:700;cursor:pointer;
-  color:var(--md-default-fg-color);background:var(--hx-surface);border:1px solid var(--hx-line)}
-.ig-chips button[aria-pressed=true]{background:var(--hx-blue);border-color:var(--hx-blue);color:#fff}
-.instagram .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
-.instagram .post{position:relative;display:block;border-radius:16px;overflow:hidden;background:var(--hx-night);
-  box-shadow:var(--hx-card-sh);transition:transform .2s var(--hx-ease),box-shadow .2s}
+.ig-chips button{flex:1;height:2.6rem;margin-top:-1px;padding:0 .2rem;font:inherit;font-size:.66rem;font-weight:700;cursor:pointer;
+  color:var(--ig-muted);background:none;border:0;border-top:1px solid transparent}
+.ig-chips button[aria-pressed=true]{color:var(--ig-fg);border-top-color:var(--ig-fg)}
+
+/* grid: 3 columns of 3:4 tiles, 2px apart, like the Instagram grid */
+.instagram .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}
+.instagram .post{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;background:#111}
 .instagram .post[hidden]{display:none}
-.instagram .post:hover{transform:translateY(-2px);box-shadow:var(--hx-card-sh-h)}
-.md-typeset .instagram .post figure{margin:0;padding:0;display:block}
-.instagram .post img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:0;margin:0 !important}
+.md-typeset .instagram .post figure{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;display:block}
+.instagram .post img{position:absolute;left:0;width:100%;margin:0 !important;border-radius:0;object-fit:cover}
+.instagram .post figure > img{top:50%;transform:translateY(-50%);aspect-ratio:1;height:auto}
+.instagram .post img.ig-blur{top:0;height:100%;filter:blur(14px) brightness(.6);transform:scale(1.25)}
+.instagram .post.is-reel figure > img{top:0;transform:none;height:100%;aspect-ratio:auto}
+.instagram .post.is-reel::before{content:"";position:absolute;top:.4rem;left:.4rem;z-index:2;width:1rem;height:1rem;
+  background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm6 6v7l6-3.5z'/%3E%3C/svg%3E");
+  filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
 /* "Earlier version" (tools/guide_page.py): a small quiet tag, the picture slightly faded */
 .instagram .post.is-earlier img{filter:saturate(.55);opacity:.85}
-.instagram .post.is-earlier::after{content:attr(data-old);position:absolute;top:.45rem;inset-inline-start:.45rem;z-index:2;padding:.15rem .5rem;border-radius:999px;
-  font-size:.58rem;font-weight:700;line-height:1.5;color:#fff;background:rgba(15,20,40,.72);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);pointer-events:none}
-@media (max-width:600px){
-  .instagram .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
-  .instagram .post{border-radius:14px}
-}
+.instagram .post.is-earlier::after{content:attr(data-old);position:absolute;bottom:.35rem;inset-inline-start:.35rem;z-index:2;padding:.1rem .45rem;border-radius:999px;
+  font-size:.55rem;font-weight:700;line-height:1.5;color:#fff;background:rgba(15,20,40,.72);pointer-events:none}
+/* page around the profile: plain like the app, no site gradient or gap above it */
+.md-main:has(.instagram){background:#fff}
+[data-md-color-scheme=slate] .md-main:has(.instagram){background:#000}
+.md-main:has(.instagram) .md-main__inner{margin-top:0}
+/* search box (ig.js): Instagram's grey rounded search field, stays on top while scrolling */
+.igp-search{position:sticky;top:0;z-index:5;padding:.2rem .8rem .55rem;background:var(--ig-bg)}
+.igp-search label{display:flex;align-items:center;gap:.4rem;height:2.1rem;padding:0 .7rem;border-radius:10px;background:var(--ig-btn)}
+.igp-search svg{flex:none;width:.95rem;height:.95rem;fill:none;stroke:var(--ig-muted);stroke-width:2;stroke-linecap:round}
+.igp-search input{flex:1;min-width:0;border:0;outline:0;background:none;color:var(--ig-fg);font:inherit;font-size:.7rem}
+.igp-search input::placeholder{color:var(--ig-muted)}
+.md-typeset .igp-none{padding:1.5rem .8rem;text-align:center;color:var(--ig-muted)}
+.igp-none[hidden]{display:none}

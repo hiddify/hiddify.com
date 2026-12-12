@@ -1,10 +1,13 @@
-"""Keep docs/instagram (the site's Instagram-style page) in sync with the YouTube channel.
+"""Keep docs/instagram and docs/tiktok (the link-in-bio pages) in sync with the YouTube channel.
 
 Every long channel video (Shorts are left out on purpose) that is not on the page yet gets a square post image in docs/instagram/img/yt/
-and a tile in the grid of index.md and index.fa.md, newest first. Tiles already on the page (hand-made posts,
+and a tile in the grid of index.md and index.fa.md (both pages), newest first.
+A video that has a Reel/TikTok clip shows the clip's 3:4 cover instead (docs/instagram/img/reel/<id>.webp, copied
+from the clip's cover-xx-grid-3x4.jpg when the clip is scheduled), so visitors find the same picture they just saw. Tiles already on the page (hand-made posts,
 blog posts) stay as they are, in their place.
 
 usage:  make instagram          (needs: pip install yt-dlp pillow; a Persian-capable font such as Vazirmatn)
+        tools/instagram_page.py --covers   (only switch existing tiles to their reel covers; no network)
 """
 import html, io, os, re, subprocess, sys, urllib.request
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -12,7 +15,8 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 CHANNEL = 'https://www.youtube.com/@hiddify'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE_DIR = os.path.join(ROOT, 'docs', 'instagram'); IMG_DIR = os.path.join(PAGE_DIR, 'img', 'yt')
-PAGES = [os.path.join(PAGE_DIR, 'index.md'), os.path.join(PAGE_DIR, 'index.fa.md')]
+REEL_DIR = os.path.join(PAGE_DIR, 'img', 'reel')
+PAGES = [os.path.join(ROOT, 'docs', d, f) for d in ('instagram', 'tiktok') for f in ('index.md', 'index.fa.md')]
 FONT = os.environ.get('INSTAGRAM_FONT', '/usr/share/fonts/truetype/vazirmatn/Vazirmatn-Bold.ttf')
 YTDLP = os.environ.get('YTDLP', 'yt-dlp')
 SIZE = 640
@@ -110,6 +114,22 @@ TILE = '''      <a href="{url}" target="_blank" class="post" title="{title}">
       </a>
 '''
 
+def covers(s):
+    """Tiles of videos that have a reel cover use it (and get the is-reel class)."""
+    def fix(m):
+        t = m.group(0); v = (re.findall(r'(?:youtu\.be/|v=|shorts/)([A-Za-z0-9_-]{11})', t) or [None])[0]
+        if not v or not os.path.exists(os.path.join(REEL_DIR, v + '.webp')): return t
+        t = t.replace(f'/instagram/img/yt/{v}.webp', f'/instagram/img/reel/{v}.webp')
+        if 'is-reel' not in t: t = t.replace('class="post', 'class="post is-reel', 1)
+        return t
+    return re.sub(r'<a [^>]*class="post[\s\S]*?</a>', fix, s)
+
+def only_covers():
+    for page in PAGES:
+        if not os.path.exists(page): continue
+        s = open(page, encoding='utf-8').read(); n = covers(s)
+        if n != s: open(page, 'w', encoding='utf-8').write(n); print(os.path.basename(os.path.dirname(page)), os.path.basename(page), 'covers updated')
+
 def main():
     vids = channel()
     skip = skipped()
@@ -120,7 +140,10 @@ def main():
         s = open(page, encoding='utf-8').read()
         have = set(re.findall(r'(?:youtu\.be/|v=|shorts/)([A-Za-z0-9_-]{11})', s))
         new = [(v, t, k) for v, t, k in vids if v not in have]
-        if not new: print(os.path.basename(page), 'up to date'); continue
+        if not new:
+            n = covers(s)
+            if n != s: open(page, 'w', encoding='utf-8').write(n)
+            print(os.path.basename(page), 'up to date'); continue
         # tiles of the page, in order: (video id or None, html)
         start = s.index('<div class="grid">') + len('<div class="grid">\n')
         end = s.index('\n    </div>\n  </div>', start)
@@ -144,11 +167,12 @@ def main():
         placed = ''.join(out)
         for x in tiles:
             if x.strip() and x.rstrip() not in placed: out.append(x.rstrip() + '\n')
-        s = s[:start] + ''.join(out).rstrip('\n') + s[end:]
+        s = covers(s[:start] + ''.join(out).rstrip('\n') + s[end:])
         open(page, 'w', encoding='utf-8').write(s)
         print(os.path.basename(page), f'+{len(new)} videos')
 
 if __name__ == '__main__':
     if len(sys.argv) > 2 and sys.argv[1] == '--sample':          # --sample <id> <kind> <title>  → /tmp/sample.png
         square(sys.argv[2], sys.argv[4], sys.argv[3]).save('/tmp/mgrshot/sq/sample-' + sys.argv[2] + '.png')
+    elif sys.argv[1:] == ['--covers']: only_covers()
     else: main()

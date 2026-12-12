@@ -7,7 +7,7 @@
 #    Runs when articles or the data files are pushed to main.
 # 2. New videos: once a day at 18:00 Tehran (and on demand from the Actions tab) it reads youtube.com/@hiddify's
 #    RSS feed and adds new long videos (Shorts are skipped) to the guide pages (first category of
-#    their page; move them if needed) and to docs/instagram/index*.md (a square tile per video).
+#    their page; move them if needed) and to docs/instagram + docs/tiktok index*.md (a tile per video; reel cover when there is one).
 # The changes are committed straight to main, and the "ci" workflow is started to deploy the site (a
 # push made with the workflow's own token does not start other workflows by itself, and does not start
 # this one again). A new manager video goes to the top of the first category of the manager guide; move
