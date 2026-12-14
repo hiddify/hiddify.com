@@ -31,12 +31,17 @@ headless: true
     <div class="ig-chips" hidden></div>
     <p class="igp-none" hidden>No video found. Try another word.</p>
     <div class="grid">
+      <a href="https://www.youtube.com/watch?v=QGTfAsosVeo" target="_blank" class="post is-reel" title="What&#x27;s new in Hiddify 5 🚀 Every new feature of the Hiddify app, on every device">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/QGTfAsosVeo.webp" alt="What&#x27;s new in Hiddify 5 🚀 Every new feature of the Hiddify app, on every device" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=sm0dihcOuT8" target="_blank" class="post is-reel" title="هیدیفای ۵ چه تغییراتی کرده؟ 🚀 همهٔ قابلیت‌های تازهٔ اپ هیدیفای، روی همهٔ دستگاه‌ها">
         <figure markdown="span">
           <img src="/instagram/img/reel/sm0dihcOuT8.webp" alt="هیدیفای ۵ چه تغییراتی کرده؟ 🚀 همهٔ قابلیت‌های تازهٔ اپ هیدیفای، روی همهٔ دستگاه‌ها" loading="lazy" decoding="async">
         </figure>
       </a>
-      <a href="https://www.youtube.com/watch?v=xgbRr1Ks9RY" target="_blank" class="post is-reel" title="Hiddify Routing Settings 🧭 Which sites and apps use the VPN? (Android, iPhone, Windows, Mac, Linux)">
+<a href="https://www.youtube.com/watch?v=xgbRr1Ks9RY" target="_blank" class="post is-reel" title="Hiddify Routing Settings 🧭 Which sites and apps use the VPN? (Android, iPhone, Windows, Mac, Linux)">
         <figure markdown="span">
           <img src="/instagram/img/reel/xgbRr1Ks9RY.webp" alt="Hiddify Routing Settings 🧭 Which sites and apps use the VPN? (Android, iPhone, Windows, Mac, Linux)" loading="lazy" decoding="async">
         </figure>
