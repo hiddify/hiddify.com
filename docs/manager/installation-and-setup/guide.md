@@ -1,4 +1,5 @@
----
+---bash <(curl https://i.hiddify.com/release)
+
 title: Main installation guide
 weight: -90
 hide:
