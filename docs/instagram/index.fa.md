@@ -31,12 +31,17 @@ headless: true
     <div class="ig-chips" hidden></div>
     <p class="igp-none" hidden>ویدیویی پیدا نشد. یه کلمهٔ دیگه امتحان کن.</p>
     <div class="grid">
+      <a href="https://www.youtube.com/watch?v=b4mufh-YGZw" target="_blank" class="post is-reel" title="Your own private VPN with one command 🚀 Install Hiddify Manager on Docker, step by step">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/b4mufh-YGZw.webp" alt="Your own private VPN with one command 🚀 Install Hiddify Manager on Docker, step by step" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=PM1p44tT5S0" target="_blank" class="post is-reel" title="فیلترشکن شخصی خودت با یک دستور 🚀 نصب هیدیفای منیجر با داکر، از سرور خالی تا اولین اتصال">
         <figure markdown="span">
           <img src="/instagram/img/reel/PM1p44tT5S0.webp" alt="فیلترشکن شخصی خودت با یک دستور 🚀 نصب هیدیفای منیجر با داکر، از سرور خالی تا اولین اتصال" loading="lazy" decoding="async">
         </figure>
       </a>
-      <a href="https://www.youtube.com/watch?v=QGTfAsosVeo" target="_blank" class="post is-reel" title="What&#x27;s new in Hiddify 5 🚀 Every new feature of the Hiddify app, on every device">
+<a href="https://www.youtube.com/watch?v=QGTfAsosVeo" target="_blank" class="post is-reel" title="What&#x27;s new in Hiddify 5 🚀 Every new feature of the Hiddify app, on every device">
         <figure markdown="span">
           <img src="/instagram/img/reel/QGTfAsosVeo.webp" alt="What&#x27;s new in Hiddify 5 🚀 Every new feature of the Hiddify app, on every device" loading="lazy" decoding="async">
         </figure>
