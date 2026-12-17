@@ -156,6 +156,10 @@ categories:
           - path: manager/configuration-and-advanced-settings/How-to-activate-WARP-on-the-Hiddify-panel
             fa: فعال‌سازی وارپ
             en: Turn on WARP
+          - path: manager/configuration-and-advanced-settings/How-to-use-WireGuard-on-HiddifyManager
+            fa: فعال‌سازی و تنظیم وایرگارد
+            en: Turn on and set up WireGuard
+            ver: 14
           - path: manager/configuration-and-advanced-settings/IPv6-usage-guide
             fa: استفاده از IPv6
             en: Using IPv6

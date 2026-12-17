@@ -45,6 +45,7 @@ manager/client-software-on-ios/Tutorial-for-V2Box-app: {fa: "افزودن اشت
 manager/configuration-and-advanced-settings/Automatic-config-health-checks-on-HiddifyManager: {fa: "پنل کانفیگ‌های خراب را خودش پیدا می‌کند", en: "The panel finds broken configs by itself"}
 manager/configuration-and-advanced-settings/How-to-Reset-Hiddify-panel-to-default: {fa: "برگرداندن پنل به حالت نصب تازه", en: "Bring the panel back to a fresh install"}
 manager/configuration-and-advanced-settings/How-to-activate-WARP-on-the-Hiddify-panel: {fa: "خروجی وارپ برای سایت‌هایی که آی‌پی سرور را نمی‌پذیرند", en: "WARP outbound for sites that refuse the server IP"}
+manager/configuration-and-advanced-settings/How-to-use-WireGuard-on-HiddifyManager: {fa: "روشن کردن وایرگارد، پورت UDP و کانفیگ کاربران", en: "Turn on WireGuard, its UDP port and users' configs"}
 manager/configuration-and-advanced-settings/How-to-backup-and-restore-panel-on-Hiddify: {fa: "پشتیبان‌گیری و انتقال پنل به سرور دیگر", en: "Back up the panel and move it to another server"}
 manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly: {fa: "گشتی در کل پنل و تنظیمات اولیه", en: "A tour of the whole panel and the first setup"}
 manager/configuration-and-advanced-settings/How-to-connect-and-troubleshoot-via-SSH: {fa: "منوی هیدیفای‌منیجر روی سرور", en: "The Hiddify Manager menu on the server"}
