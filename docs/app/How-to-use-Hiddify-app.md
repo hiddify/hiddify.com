@@ -120,6 +120,8 @@ If it stays on `Connecting...` or shows an error, try another server on the `Pro
 
 ## Check and choose a server (Proxies)
 
+In version 6 each server has a flag and sometimes small badges; see [Server flags and badges](Server-flags-in-Hiddify-app.md) for what they mean.
+
 1. Connect first. Then, on the `Home` page, tap the card of the active proxy (under the connect button). The `Proxies` page opens.
 
     <img width=260 alt="Proxies page" src="/assets/app-use/en-proxies.webp" style="display:block;margin:0 auto">

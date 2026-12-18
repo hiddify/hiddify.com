@@ -56,6 +56,9 @@ categories:
           - path: app/Leak-test-in-Hiddify-app
             fa: آزمون نشتی و بررسی سرویس‌ها
             en: Leak test and service check
+          - path: app/Server-flags-in-Hiddify-app
+            fa: پرچم‌ها و نشانه‌های سرورها
+            en: Server flags and badges
           - path: app/Chain-Extra-security-and-Proxy-unblocker
             fa: زنجیره، امنیت بیشتر و رفع فیلتر
             en: Chain, Extra security and unblocker
