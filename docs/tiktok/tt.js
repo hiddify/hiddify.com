@@ -10,8 +10,8 @@
   if (get && os) get.href = 'https://app.hiddify.com/' + os;
 
   var grid = document.querySelector('.tiktok .grid');
-  var clips = [].slice.call(document.querySelectorAll('.tiktok .tt-reels .post'));   // the TikToks themselves: no caption, both languages
   var tiles = [].slice.call(document.querySelectorAll('.tiktok .grid .post'));
+  var clip = function (t) { return t.classList.contains('is-clip'); };   // the TikToks themselves: shown in both languages
   if (!grid || !tiles.length) return;
   var title = function (t) { return (t.getAttribute('title') || (t.querySelector('img') || {}).alt || ''); };
   var short = function (s) { return s.split(/[☀-➿\uD83C-\uDBFF|(]/)[0].replace(/\s+/g, ' ').trim() || s; };
@@ -21,17 +21,11 @@
     if (im && !t.classList.contains('is-reel')) {
       var b = im.cloneNode(); b.className = 'ig-blur'; b.alt = ''; b.setAttribute('aria-hidden', 'true'); im.parentNode.insertBefore(b, im);
     }
-    if (title(t)) {
-      var c = document.createElement('div'); c.className = 'tt-cap';
-      var x = document.createElement('b'); x.textContent = short(title(t)); c.appendChild(x);
-      var y = document.createElement('span'); y.textContent = '▶ ' + (t.getAttribute('data-full') || full); c.appendChild(y);
-      t.appendChild(c);
-    }
   });
 
   var isFa = function (t) { return /[؀-ۿ]/.test(title(t)); };
   var subj = function (t) { return /منیجر|manager|پنل|panel|سرور|server|نصب هیدیفای روی|vultr|ovh|hetzner|oracle|docker|داکر/i.test(title(t)) ? 'manager' : 'app'; };
-  var mine = function (t) { return !title(t).trim() || isFa(t) === fa; };
+  var mine = function (t) { return clip(t) || !title(t).trim() || isFa(t) === fa; };
   var norm = function (s) { return (s || '').toLowerCase().replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[ً-ٰٟ‌]/g, '').replace(/ۀ/g, 'ه'); };
   var N = fa ? [['all', 'همه'], ['app', 'اپ هیدیفای'], ['manager', 'هیدیفای‌منیجر'], ['other', 'انگلیسی']]
              : [['all', 'All'], ['app', 'Hiddify app'], ['manager', 'Hiddify Manager'], ['other', 'Persian']];

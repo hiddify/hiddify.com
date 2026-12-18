@@ -1,6 +1,6 @@
 """Keep docs/instagram and docs/tiktok (the link-in-bio pages) in sync with the YouTube channel.
 
-Every long channel video (Shorts are left out on purpose) that is not on the page yet gets a square post image in docs/instagram/img/yt/
+On docs/instagram, every long channel video (Shorts are left out on purpose) that is not on the page yet gets a square post image in docs/instagram/img/yt/
 and a tile in the grid of index.md and index.fa.md (both pages), newest first.
 A video that has a Reel/TikTok clip shows the clip's 3:4 cover instead (docs/instagram/img/reel/<id>.webp, copied
 from the clip's cover-xx-grid-3x4.jpg when the clip is scheduled), so visitors find the same picture they just saw. Tiles already on the page (hand-made posts,
@@ -8,7 +8,7 @@ blog posts) stay as they are, in their place.
 Above the video tiles come the reels themselves (data/guides/reels.yml, written when a Reel/TikTok is scheduled): a tile per
 reel or TikTok of that page's platform whose date has passed, newest first, with the reel's own cover
 (docs/instagram/img/reel/p/<id>.webp), so visitors coming from a reel find the picture they just saw. A tile opens the full
-YouTube tutorial once that video is on the page, else the docs article. They sit between <!-- reels --> and <!-- /reels -->.
+YouTube tutorial once that video is public, else the docs article. docs/tiktok shows only the TikToks (no video tiles). They sit between <!-- reels --> and <!-- /reels -->.
 
 usage:  make instagram          (needs: pip install yt-dlp pillow; a Persian-capable font such as Vazirmatn)
         tools/instagram_page.py --covers   (only switch existing tiles to their reel covers; no network)
@@ -150,7 +150,8 @@ def reels(s, page):
     g = re.search(r'<div class="grid"[^>]*>\n', s)
     if not os.path.exists(REELS) or not g: return s
     platform = os.path.basename(os.path.dirname(page)); fa = page.endswith('.fa.md')
-    on_page = set(re.findall(r'(?:youtu\.be/|v=|shorts/)([A-Za-z0-9_-]{11})', s))   # public videos
+    ig = os.path.join(ROOT, 'docs', 'instagram', 'index.md')   # its video tiles = the public videos
+    on_page = set(re.findall(r'(?:youtu\.be/|v=|shorts/)([A-Za-z0-9_-]{11})', REEL_RE.sub('', open(ig, encoding='utf-8').read())))
     now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
     rows = [r for r in (yaml.safe_load(open(REELS, encoding='utf-8')) or [])
             if r.get('platform') == platform and str(r['date']) <= now and os.path.exists(os.path.join(REEL_DIR, 'p', f"{r['id']}.webp"))]
@@ -162,19 +163,14 @@ def reels(s, page):
         else: href, target, full = ('/fa/' if fa else '/') + r.get('doc', 'app/'), '', ' data-full="' + ('آموزش کامل در سایت' if fa else 'Full guide on the site') + '"'
         out.append(REEL_TILE.format(href=href, target=target, full=full, id=r['id'], title=html.escape(str(r['title']), quote=True)))
     if not out: return s
-    if platform == 'tiktok':                         # own 3-column grid right under the header, like the TikTok profile
-        m = re.search(r'[ \t]*<div class="ttp-search">', s)
-        if m:
-            h = 'ویدیوهای تیک‌تاک' if fa else 'TikTok videos'
-            return (s[:m.start()] + f'    <!-- reels -->\n    <p class="ttp-h">{h} <small>· {"جدیدترین اول" if fa else "newest first"}</small></p>\n'
-                    + '    <div class="tt-reels">\n' + ''.join(out) + '    </div>\n    <!-- /reels -->\n' + s[m.start():])
     i = g.end()
     return s[:i] + '      <!-- reels -->\n' + ''.join(out) + '      <!-- /reels -->\n' + s[i:]
 
 def only_covers():
     for page in PAGES:
         if not os.path.exists(page): continue
-        s = open(page, encoding='utf-8').read(); n = reels(covers(REEL_RE.sub('', s)), page)
+        s = open(page, encoding='utf-8').read()
+        n = reels(REEL_RE.sub('', s) if 'tiktok' in page else covers(REEL_RE.sub('', s)), page)
         if n != s: open(page, 'w', encoding='utf-8').write(n); print(os.path.basename(os.path.dirname(page)), os.path.basename(page), 'covers updated')
 
 def main():
@@ -185,6 +181,10 @@ def main():
     os.makedirs(IMG_DIR, exist_ok=True)
     for page in PAGES:
         s0 = open(page, encoding='utf-8').read(); s = REEL_RE.sub('', s0)
+        if os.path.basename(os.path.dirname(page)) == 'tiktok':   # only the TikToks themselves (user 2026-12-18)
+            n = reels(s, page)
+            if n != s0: open(page, 'w', encoding='utf-8').write(n)
+            continue
         have = set(re.findall(r'(?:youtu\.be/|v=|shorts/)([A-Za-z0-9_-]{11})', s))
         new = [(v, t, k) for v, t, k in vids if v not in have]
         if not new:
