@@ -59,7 +59,7 @@ manager/configuration-and-advanced-settings/How-to-use-subdomains-of-a-website-i
 manager/configuration-and-advanced-settings/How-to-use-the-Proxy-Editor-in-HiddifyManager: {fa: "ساخت و ویرایش کانفیگ‌های پنل", en: "Build and edit the panel's configs"}
 manager/configuration-and-advanced-settings/How-to-use-the-panel-tools-in-HiddifyManager: {fa: "تست کانفیگ، اسکنر، رمزگشا و ترمینال", en: "Config tester, scanner, decoder and terminal"}
 manager/configuration-and-advanced-settings/IPv6-usage-guide: {fa: "کانفیگ‌هایی که از IPv6 وصل می‌شوند", en: "Configs that connect over IPv6"}
-manager/configuration-and-advanced-settings/Multi-server-with-nodes-on-HiddifyManager: {fa: "چند سرور، یک پنل و یک لینک برای کاربران", en: "Many servers, one panel, one link for users"}
+manager/configuration-and-advanced-settings/Multi-server-with-nodes-on-HiddifyManager: {fa: "چند سرور در چند کشور (مولتی لوکیشن)، یک پنل و یک لینک", en: "Servers in several countries (multi-location), one panel, one link"}
 manager/configuration-and-advanced-settings/My-account-and-admin-security-in-HiddifyManager: {fa: "حساب ادمین، رمز، کلید عبور و محدودیت‌ها", en: "Admin account, password, passkeys and limits"}
 manager/configuration-and-advanced-settings/SSH-proxy-setting-on-Hiddify-panel: {fa: "پروکسی SSH در هیدیفای‌منیجر", en: "The SSH proxy in Hiddify Manager"}
 manager/configuration-and-advanced-settings/Settings-reference: {fa: "همهٔ تنظیمات پنل با توضیح هر کدام", en: "Every panel setting, each explained"}

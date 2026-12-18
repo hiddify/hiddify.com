@@ -1,5 +1,6 @@
 ---
 title: Multi-server with nodes on Hiddify Manager
+description: "Multi-location on Hiddify Manager: servers in several countries under one main panel with nodes; users are added once and get one subscription link with the configs of every server."
 weight: -50
 ---
 
@@ -13,6 +14,8 @@ weight: -50
 With **nodes** you run several Hiddify servers as one service. One server is the **main panel** (the parent). The other servers are **nodes** connected to it. You add users and admins only once, on the main panel, and they work on every node. The traffic your users use on the nodes is added up on the main panel.
 
 For example, you can have a main server in Germany and nodes in Finland and the Netherlands. A user gets one subscription link, and it has configs for all three servers.
+
+This is also called **multi-location**: servers in several countries or data centres, with one panel and one link per user. The way to do it is this main panel with nodes.
 
 ## What is shared, and what stays on each node
 

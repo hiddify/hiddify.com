@@ -114,8 +114,8 @@ categories:
         en: Multi-server and outbounds
         articles:
           - path: manager/configuration-and-advanced-settings/Multi-server-with-nodes-on-HiddifyManager
-            fa: چندسروره با نودها
-            en: Multi-server with nodes
+            fa: چندسروره و مولتی لوکیشن با نودها
+            en: Multi-server and multi-location with nodes
           - path: manager/configuration-and-advanced-settings/How-to-use-Outbounds-on-HiddifyManager
             fa: خروجی‌ها (WARP، Socks، Tor و …)
             en: "Outbounds (WARP, Socks, Tor…)"
