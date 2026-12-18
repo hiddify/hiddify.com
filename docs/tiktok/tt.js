@@ -10,7 +10,8 @@
   if (get && os) get.href = 'https://app.hiddify.com/' + os;
 
   var grid = document.querySelector('.tiktok .grid');
-  var tiles = [].slice.call(document.querySelectorAll('.tiktok .post'));
+  var clips = [].slice.call(document.querySelectorAll('.tiktok .tt-reels .post'));   // the TikToks themselves: no caption, both languages
+  var tiles = [].slice.call(document.querySelectorAll('.tiktok .grid .post'));
   if (!grid || !tiles.length) return;
   var title = function (t) { return (t.getAttribute('title') || (t.querySelector('img') || {}).alt || ''); };
   var short = function (s) { return s.split(/[☀-➿\uD83C-\uDBFF|(]/)[0].replace(/\s+/g, ' ').trim() || s; };

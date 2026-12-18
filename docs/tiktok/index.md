@@ -23,12 +23,9 @@ headless: true
         <a href="https://youtube.com/@hiddify" target="_blank" rel="noopener"><span class="ttp-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M10 15.5v-7l6 3.5z"/></svg></span>Hiddify on YouTube</a>
       </nav>
     </header>
-    <div class="ttp-search"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="search" placeholder="A word from the clip you saw… e.g. "TV"" aria-label="A word from the clip you saw… e.g. "TV"" data-search></label></div>
-    <div class="ig-chips" hidden></div>
-    <p class="ttp-h">Full videos of the clips <small>· newest first</small></p>
-    <p class="ttp-none" hidden>No video found. Try another word.</p>
-    <div class="grid" data-full="Full video on YouTube">
-      <!-- reels -->
+    <!-- reels -->
+    <p class="ttp-h">TikTok videos <small>· newest first</small></p>
+    <div class="tt-reels">
       <a href="https://www.youtube.com/watch?v=7uBMQ9tx334" target="_blank" class="post is-reel is-clip" title="می‌خوای سایت‌های ایرانی و بانک، بدون فیلترشکن باز بشن؟ 🧭">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/467104678.webp" alt="می‌خوای سایت‌های ایرانی و بانک، بدون فیلترشکن باز بشن؟ 🧭" loading="lazy" decoding="async">
@@ -54,7 +51,13 @@ headless: true
           <img src="/instagram/img/reel/p/466199724.webp" alt="۱۴۲ تا کانفیگ… کدومش خرابه؟ 😵 جعبه‌ابزار مخفی هیدیفای منیجر" loading="lazy" decoding="async">
         </figure>
       </a>
-      <!-- /reels -->
+    </div>
+    <!-- /reels -->
+    <div class="ttp-search"><label><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><input type="search" placeholder="A word from the clip you saw… e.g. "TV"" aria-label="A word from the clip you saw… e.g. "TV"" data-search></label></div>
+    <div class="ig-chips" hidden></div>
+    <p class="ttp-h">Full videos of the clips <small>· newest first</small></p>
+    <p class="ttp-none" hidden>No video found. Try another word.</p>
+    <div class="grid" data-full="Full video on YouTube">
       <a href="https://www.youtube.com/watch?v=sm0dihcOuT8" target="_blank" class="post" title="هیدیفای ۵ چه تغییراتی کرده؟ 🚀 همهٔ قابلیت‌های تازهٔ اپ هیدیفای، روی همهٔ دستگاه‌ها">
         <figure markdown="span">
           <img src="/instagram/img/yt/sm0dihcOuT8.webp" alt="هیدیفای ۵ چه تغییراتی کرده؟ 🚀 همهٔ قابلیت‌های تازهٔ اپ هیدیفای، روی همهٔ دستگاه‌ها" loading="lazy" decoding="async">

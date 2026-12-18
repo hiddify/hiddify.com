@@ -162,6 +162,12 @@ def reels(s, page):
         else: href, target, full = ('/fa/' if fa else '/') + r.get('doc', 'app/'), '', ' data-full="' + ('آموزش کامل در سایت' if fa else 'Full guide on the site') + '"'
         out.append(REEL_TILE.format(href=href, target=target, full=full, id=r['id'], title=html.escape(str(r['title']), quote=True)))
     if not out: return s
+    if platform == 'tiktok':                         # own 3-column grid right under the header, like the TikTok profile
+        m = re.search(r'[ \t]*<div class="ttp-search">', s)
+        if m:
+            h = 'ویدیوهای تیک‌تاک' if fa else 'TikTok videos'
+            return (s[:m.start()] + f'    <!-- reels -->\n    <p class="ttp-h">{h} <small>· {"جدیدترین اول" if fa else "newest first"}</small></p>\n'
+                    + '    <div class="tt-reels">\n' + ''.join(out) + '    </div>\n    <!-- /reels -->\n' + s[m.start():])
     i = g.end()
     return s[:i] + '      <!-- reels -->\n' + ''.join(out) + '      <!-- /reels -->\n' + s[i:]
 
