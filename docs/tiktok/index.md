@@ -28,49 +28,76 @@ headless: true
     <p class="ttp-h">Full videos of the clips <small>· newest first</small></p>
     <p class="ttp-none" hidden>No video found. Try another word.</p>
     <div class="grid" data-full="Full video on YouTube">
-      <a href="https://www.youtube.com/watch?v=sm0dihcOuT8" target="_blank" class="post is-reel" title="هیدیفای ۵ چه تغییراتی کرده؟ 🚀 همهٔ قابلیت‌های تازهٔ اپ هیدیفای، روی همهٔ دستگاه‌ها">
+      <!-- reels -->
+      <a href="https://www.youtube.com/watch?v=7uBMQ9tx334" target="_blank" class="post is-reel is-clip" title="می‌خوای سایت‌های ایرانی و بانک، بدون فیلترشکن باز بشن؟ 🧭">
         <figure markdown="span">
-          <img src="/instagram/img/reel/sm0dihcOuT8.webp" alt="هیدیفای ۵ چه تغییراتی کرده؟ 🚀 همهٔ قابلیت‌های تازهٔ اپ هیدیفای، روی همهٔ دستگاه‌ها" loading="lazy" decoding="async">
+          <img src="/instagram/img/reel/p/467104678.webp" alt="می‌خوای سایت‌های ایرانی و بانک، بدون فیلترشکن باز بشن؟ 🧭" loading="lazy" decoding="async">
         </figure>
       </a>
-      <a href="https://www.youtube.com/watch?v=xgbRr1Ks9RY" target="_blank" class="post is-reel" title="Hiddify Routing Settings 🧭 Which sites and apps use the VPN? (Android, iPhone, Windows, Mac, Linux)">
+      <a href="https://www.youtube.com/watch?v=7L-qrI77fNg" target="_blank" class="post is-reel is-clip" title="Hi&#x27;s own server got blocked! Hiddify has two free helpers">
         <figure markdown="span">
-          <img src="/instagram/img/reel/xgbRr1Ks9RY.webp" alt="Hiddify Routing Settings 🧭 Which sites and apps use the VPN? (Android, iPhone, Windows, Mac, Linux)" loading="lazy" decoding="async">
+          <img src="/instagram/img/reel/p/466199855.webp" alt="Hi&#x27;s own server got blocked! Hiddify has two free helpers" loading="lazy" decoding="async">
         </figure>
       </a>
-<a href="https://www.youtube.com/watch?v=7uBMQ9tx334" target="_blank" class="post is-reel" title="تنظیمات مسیریابی در هیدیفای 🧭 کدوم سایت و برنامه از فیلترشکن بره؟ اندروید، آیفون، ویندوز، مک، لینوکس">
+      <a href="https://www.youtube.com/watch?v=ECYZs4vxHWs" target="_blank" class="post is-reel is-clip" title="سرور خود «های» هم فیلتر شد! دو کمک‌کار رایگان هیدیفای">
         <figure markdown="span">
-          <img src="/instagram/img/reel/7uBMQ9tx334.webp" alt="تنظیمات مسیریابی در هیدیفای 🧭 کدوم سایت و برنامه از فیلترشکن بره؟ اندروید، آیفون، ویندوز، مک، لینوکس" loading="lazy" decoding="async">
+          <img src="/instagram/img/reel/p/466199814.webp" alt="سرور خود «های» هم فیلتر شد! دو کمک‌کار رایگان هیدیفای" loading="lazy" decoding="async">
         </figure>
       </a>
-<a href="https://www.youtube.com/watch?v=7L-qrI77fNg" target="_blank" class="post is-reel" title="Hiddify Extra security &amp; Proxy unblocker 🛡️ Which one should you turn on?">
+      <a href="https://www.youtube.com/watch?v=KF9Hn9HSaeU" target="_blank" class="post is-reel is-clip" title="142 configs… which one is broken? 😵 Hiddify Manager&#x27;s secret toolbox">
         <figure markdown="span">
-          <img src="/instagram/img/reel/7L-qrI77fNg.webp" alt="Hiddify Extra security &amp; Proxy unblocker 🛡️ Which one should you turn on?" loading="lazy" decoding="async">
+          <img src="/instagram/img/reel/p/466199772.webp" alt="142 configs… which one is broken? 😵 Hiddify Manager&#x27;s secret toolbox" loading="lazy" decoding="async">
         </figure>
       </a>
-<a href="https://www.youtube.com/watch?v=ECYZs4vxHWs" target="_blank" class="post is-reel" title="امنیت بیشتر و رفع فیلتر پروکسی در هیدیفای 🛡️ کی کدوم رو روشن کنیم؟اندروید، آیفون، ویندوز، مک، لینوکس">
+      <a href="https://www.youtube.com/watch?v=xNzgSsBVZAs" target="_blank" class="post is-reel is-clip" title="۱۴۲ تا کانفیگ… کدومش خرابه؟ 😵 جعبه‌ابزار مخفی هیدیفای منیجر">
         <figure markdown="span">
-          <img src="/instagram/img/reel/ECYZs4vxHWs.webp" alt="امنیت بیشتر و رفع فیلتر پروکسی در هیدیفای 🛡️ کی کدوم رو روشن کنیم؟اندروید، آیفون، ویندوز، مک، لینوکس" loading="lazy" decoding="async">
+          <img src="/instagram/img/reel/p/466199724.webp" alt="۱۴۲ تا کانفیگ… کدومش خرابه؟ 😵 جعبه‌ابزار مخفی هیدیفای منیجر" loading="lazy" decoding="async">
         </figure>
       </a>
-<a href="https://www.youtube.com/watch?v=KF9Hn9HSaeU" target="_blank" class="post is-reel" title="5 Hidden Features of Hiddify Manager 14.5 🕵️ Config Health, Config Tester, IP &amp; SNI Scanner and more">
+      <!-- /reels -->
+      <a href="https://www.youtube.com/watch?v=sm0dihcOuT8" target="_blank" class="post" title="هیدیفای ۵ چه تغییراتی کرده؟ 🚀 همهٔ قابلیت‌های تازهٔ اپ هیدیفای، روی همهٔ دستگاه‌ها">
         <figure markdown="span">
-          <img src="/instagram/img/reel/KF9Hn9HSaeU.webp" alt="5 Hidden Features of Hiddify Manager 14.5 🕵️ Config Health, Config Tester, IP &amp; SNI Scanner and more" loading="lazy" decoding="async">
+          <img src="/instagram/img/yt/sm0dihcOuT8.webp" alt="هیدیفای ۵ چه تغییراتی کرده؟ 🚀 همهٔ قابلیت‌های تازهٔ اپ هیدیفای، روی همهٔ دستگاه‌ها" loading="lazy" decoding="async">
         </figure>
       </a>
-<a href="https://www.youtube.com/watch?v=xNzgSsBVZAs" target="_blank" class="post is-reel" title="۵ قابلیت مخفی هیدیفای منیجر ۱۴.۵ که نمی‌دونستی 🕵️ سلامت کانفیگ، تست کانفیگ، اسکنر آی‌پی و SNI">
+      <a href="https://www.youtube.com/watch?v=xgbRr1Ks9RY" target="_blank" class="post" title="Hiddify Routing Settings 🧭 Which sites and apps use the VPN? (Android, iPhone, Windows, Mac, Linux)">
         <figure markdown="span">
-          <img src="/instagram/img/reel/xNzgSsBVZAs.webp" alt="۵ قابلیت مخفی هیدیفای منیجر ۱۴.۵ که نمی‌دونستی 🕵️ سلامت کانفیگ، تست کانفیگ، اسکنر آی‌پی و SNI" loading="lazy" decoding="async">
+          <img src="/instagram/img/yt/xgbRr1Ks9RY.webp" alt="Hiddify Routing Settings 🧭 Which sites and apps use the VPN? (Android, iPhone, Windows, Mac, Linux)" loading="lazy" decoding="async">
         </figure>
       </a>
-<a href="https://www.youtube.com/watch?v=ocntmajZ_oI" target="_blank" class="post is-reel" title="Hiddify on Android TV 📺 Send your link with just your phone camera, no typing with the remote">
+<a href="https://www.youtube.com/watch?v=7uBMQ9tx334" target="_blank" class="post" title="تنظیمات مسیریابی در هیدیفای 🧭 کدوم سایت و برنامه از فیلترشکن بره؟ اندروید، آیفون، ویندوز، مک، لینوکس">
         <figure markdown="span">
-          <img src="/instagram/img/reel/ocntmajZ_oI.webp" alt="Hiddify on Android TV 📺 Send your link with just your phone camera, no typing with the remote" loading="lazy" decoding="async">
+          <img src="/instagram/img/yt/7uBMQ9tx334.webp" alt="تنظیمات مسیریابی در هیدیفای 🧭 کدوم سایت و برنامه از فیلترشکن بره؟ اندروید، آیفون، ویندوز، مک، لینوکس" loading="lazy" decoding="async">
         </figure>
       </a>
-<a href="https://www.youtube.com/watch?v=HOF6NJa55SI" target="_blank" class="post is-reel" title="هیدیفای روی تلویزیون اندروید 📺 لینک رو فقط با دوربین گوشی بفرست، بدون تایپ با کنترل">
+<a href="https://www.youtube.com/watch?v=7L-qrI77fNg" target="_blank" class="post" title="Hiddify Extra security &amp; Proxy unblocker 🛡️ Which one should you turn on?">
         <figure markdown="span">
-          <img src="/instagram/img/reel/HOF6NJa55SI.webp" alt="هیدیفای روی تلویزیون اندروید 📺 لینک رو فقط با دوربین گوشی بفرست، بدون تایپ با کنترل" loading="lazy" decoding="async">
+          <img src="/instagram/img/yt/7L-qrI77fNg.webp" alt="Hiddify Extra security &amp; Proxy unblocker 🛡️ Which one should you turn on?" loading="lazy" decoding="async">
+        </figure>
+      </a>
+<a href="https://www.youtube.com/watch?v=ECYZs4vxHWs" target="_blank" class="post" title="امنیت بیشتر و رفع فیلتر پروکسی در هیدیفای 🛡️ کی کدوم رو روشن کنیم؟اندروید، آیفون، ویندوز، مک، لینوکس">
+        <figure markdown="span">
+          <img src="/instagram/img/yt/ECYZs4vxHWs.webp" alt="امنیت بیشتر و رفع فیلتر پروکسی در هیدیفای 🛡️ کی کدوم رو روشن کنیم؟اندروید، آیفون، ویندوز، مک، لینوکس" loading="lazy" decoding="async">
+        </figure>
+      </a>
+<a href="https://www.youtube.com/watch?v=KF9Hn9HSaeU" target="_blank" class="post" title="5 Hidden Features of Hiddify Manager 14.5 🕵️ Config Health, Config Tester, IP &amp; SNI Scanner and more">
+        <figure markdown="span">
+          <img src="/instagram/img/yt/KF9Hn9HSaeU.webp" alt="5 Hidden Features of Hiddify Manager 14.5 🕵️ Config Health, Config Tester, IP &amp; SNI Scanner and more" loading="lazy" decoding="async">
+        </figure>
+      </a>
+<a href="https://www.youtube.com/watch?v=xNzgSsBVZAs" target="_blank" class="post" title="۵ قابلیت مخفی هیدیفای منیجر ۱۴.۵ که نمی‌دونستی 🕵️ سلامت کانفیگ، تست کانفیگ، اسکنر آی‌پی و SNI">
+        <figure markdown="span">
+          <img src="/instagram/img/yt/xNzgSsBVZAs.webp" alt="۵ قابلیت مخفی هیدیفای منیجر ۱۴.۵ که نمی‌دونستی 🕵️ سلامت کانفیگ، تست کانفیگ، اسکنر آی‌پی و SNI" loading="lazy" decoding="async">
+        </figure>
+      </a>
+<a href="https://www.youtube.com/watch?v=ocntmajZ_oI" target="_blank" class="post" title="Hiddify on Android TV 📺 Send your link with just your phone camera, no typing with the remote">
+        <figure markdown="span">
+          <img src="/instagram/img/yt/ocntmajZ_oI.webp" alt="Hiddify on Android TV 📺 Send your link with just your phone camera, no typing with the remote" loading="lazy" decoding="async">
+        </figure>
+      </a>
+<a href="https://www.youtube.com/watch?v=HOF6NJa55SI" target="_blank" class="post" title="هیدیفای روی تلویزیون اندروید 📺 لینک رو فقط با دوربین گوشی بفرست، بدون تایپ با کنترل">
+        <figure markdown="span">
+          <img src="/instagram/img/yt/HOF6NJa55SI.webp" alt="هیدیفای روی تلویزیون اندروید 📺 لینک رو فقط با دوربین گوشی بفرست، بدون تایپ با کنترل" loading="lazy" decoding="async">
         </figure>
       </a>
 <a href="https://www.youtube.com/watch?v=NGP_uC8edJI" target="_blank" class="post" title="Hiddify 5 full tutorial on every device 📱💻 Android, iPhone, Windows, Mac and Linux">

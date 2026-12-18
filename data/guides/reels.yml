@@ -1,0 +1,380 @@
+# Reels and TikTok videos for the link-in-bio pages (docs/instagram, docs/tiktok), newest first on the page.
+# A tile shows up once its date (UTC) has passed; tools/instagram_page.py builds the tiles, youtube-sync.yml runs it every hour.
+# cover: docs/instagram/img/reel/p/<id>.webp (3:4, 540x720). video: the full YouTube tutorial, used once it is on the page;
+# before that (and for reels without a video) the tile opens doc (docs article, /fa/ is added on the Persian page).
+- id: 465235104
+  platform: instagram
+  date: 2026-12-14T15:00Z
+  lang: en
+  title: Hi just got new powers! ✨ Hiddify 5 is here
+  post: https://www.instagram.com/reel/Dg7vOnFBidX/
+  video: QGTfAsosVeo
+  doc: app/How-to-use-Hiddify-app/
+- id: 466199724
+  platform: tiktok
+  date: 2026-12-14T15:30Z
+  lang: fa
+  title: ۱۴۲ تا کانفیگ… کدومش خرابه؟ 😵 جعبه‌ابزار مخفی هیدیفای منیجر
+  post: https://www.tiktok.com/@hiddify.com/video/7719182913132055841
+  video: xNzgSsBVZAs
+  doc: manager/configuration-and-advanced-settings/Settings-reference/
+- id: 466199772
+  platform: tiktok
+  date: 2026-12-15T15:30Z
+  lang: en
+  title: 142 configs… which one is broken? 😵 Hiddify Manager's secret toolbox
+  post: https://www.tiktok.com/@hiddify.com/video/7719553781884652833
+  video: KF9Hn9HSaeU
+  doc: manager/configuration-and-advanced-settings/Settings-reference/
+- id: 466199814
+  platform: tiktok
+  date: 2026-12-16T15:30Z
+  lang: fa
+  title: سرور خود «های» هم فیلتر شد! دو کمک‌کار رایگان هیدیفای
+  post: https://www.tiktok.com/@hiddify.com/video/7719925100967071009
+  video: ECYZs4vxHWs
+  doc: app/Chain-Extra-security-and-Proxy-unblocker/
+- id: 466199855
+  platform: tiktok
+  date: 2026-12-17T15:30Z
+  lang: en
+  title: Hi's own server got blocked! Hiddify has two free helpers
+  post: https://www.tiktok.com/@hiddify.com/video/7720296057187421479
+  video: 7L-qrI77fNg
+  doc: app/Chain-Extra-security-and-Proxy-unblocker/
+- id: 465235927
+  platform: instagram
+  date: 2026-12-17T15:30Z
+  lang: fa
+  title: فیلترشکن شخصی خودت، فقط با یه دستور 🐳
+  post: https://www.instagram.com/reel/DhDgWrjgeV_/
+  video: PM1p44tT5S0
+  doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
+- id: 473081290
+  platform: instagram
+  date: 2026-12-17T16:20Z
+  lang: fa
+  title: تازه می‌خوای هیدیفای رو شروع کنی؟ فقط چهار قدم
+  post: https://www.instagram.com/reel/DhDmA5xAGTW/
+  video: UsOrJ9wMUMo
+  doc: app/How-to-install-Hiddify-app/
+  pin: 3
+- id: 473081794
+  platform: instagram
+  date: 2026-12-17T16:25Z
+  lang: fa
+  title: چرا باید به یه فیلترشکن اعتماد کرد؟ جواب با عدد
+  post: https://www.instagram.com/reel/DhDmqSxh0Tp/
+  doc: app/How-to-install-Hiddify-app/
+  pin: 2
+- id: 473081862
+  platform: instagram
+  date: 2026-12-17T16:30Z
+  lang: fa
+  title: هیدیفای چیه و چرا این‌همه آدم ازش استفاده می‌کنن؟
+  post: https://www.instagram.com/reel/DhDnNDqIRou/
+  video: UsOrJ9wMUMo
+  doc: app/How-to-install-Hiddify-app/
+  pin: 1
+- id: 465235949
+  platform: instagram
+  date: 2026-12-18T14:30Z
+  lang: fa
+  title: «های» قدرت‌های تازه گرفته! ✨ هیدیفای ۵ اومده
+  post: https://www.instagram.com/reel/DhF-Q63hgYT/
+  video: sm0dihcOuT8
+  doc: app/How-to-use-Hiddify-app/
+- id: 467104678
+  platform: tiktok
+  date: 2026-12-18T15:30Z
+  lang: fa
+  title: می‌خوای سایت‌های ایرانی و بانک، بدون فیلترشکن باز بشن؟ 🧭
+  post: https://www.tiktok.com/@hiddify.com/video/7720667088251047207
+  video: 7uBMQ9tx334
+  doc: app/Routing-in-Hiddify-app/
+- id: 471508279
+  platform: instagram
+  date: 2026-12-19T14:30Z
+  lang: fa
+  title: همه‌چی از یه راه؟ حتی اپ بانک؟ «های» پلیس راه شده
+  video: 7uBMQ9tx334
+  doc: app/Routing-in-Hiddify-app/
+- id: 466199906
+  platform: tiktok
+  date: 2026-12-19T15:30Z
+  lang: en
+  title: Everything on one road? Even your bank app? Hi becomes a traffic officer
+  video: xgbRr1Ks9RY
+  doc: app/Routing-in-Hiddify-app/
+- id: 466199942
+  platform: tiktok
+  date: 2026-12-20T15:30Z
+  lang: en
+  title: Hi just got new powers! ✨ Hiddify 5 is here
+  video: QGTfAsosVeo
+  doc: app/How-to-use-Hiddify-app/
+- id: 474532865
+  platform: instagram
+  date: 2026-12-21T08:30Z
+  lang: fa
+  title: یلداتون مبارک 🍉✨ بلندترین شبِ سال، ولی کنارِ هم
+  doc: app/Share-your-connection/
+- id: 466199975
+  platform: tiktok
+  date: 2026-12-21T15:30Z
+  lang: fa
+  title: «های» قدرت‌های تازه گرفته! ✨ هیدیفای ۵ اومده
+  video: sm0dihcOuT8
+  doc: app/How-to-use-Hiddify-app/
+- id: 474346962
+  platform: instagram
+  date: 2026-12-22T15:30Z
+  lang: fa
+  title: سه تا سرور، سه تا پنل؟ 😵 یه پنل برای همه‌ی کشورها
+  video: GgEy60H3p6o
+  doc: manager/configuration-and-advanced-settings/Multi-server-with-nodes-on-HiddifyManager/
+- id: 466200002
+  platform: tiktok
+  date: 2026-12-22T15:30Z
+  lang: fa
+  title: همه‌چی از یه راه؟ حتی اپ بانک؟ «های» پلیس راه شده
+  video: 7uBMQ9tx334
+  doc: app/Routing-in-Hiddify-app/
+- id: 471508971
+  platform: instagram
+  date: 2026-12-23T15:30Z
+  lang: fa
+  title: روتر پیرِ خونه‌ی «های» یه زبون قدیمی بلده 🛜
+  video: lx-INeaQ7gs
+  doc: manager/configuration-and-advanced-settings/Settings-reference/
+- id: 471613037
+  platform: tiktok
+  date: 2026-12-23T15:30Z
+  lang: fa
+  title: سه تا سرور، سه تا پنل؟ 😵 یه پنل برای همه‌ی کشورها
+  video: GgEy60H3p6o
+  doc: manager/configuration-and-advanced-settings/Multi-server-with-nodes-on-HiddifyManager/
+- id: 474532840
+  platform: instagram
+  date: 2026-12-24T15:30Z
+  lang: fa
+  title: دستور نصب رو زدی؟ حالا فقط این ۴ قدم مونده
+  video: PM1p44tT5S0
+  doc: manager/installation-and-setup/Guide-for-setting-up-the-domain-and-finalizing-the-installation/
+- id: 471613127
+  platform: tiktok
+  date: 2026-12-24T15:30Z
+  lang: fa
+  title: روتر پیرِ خونه‌ی «های» یه زبون قدیمی بلده 🛜
+  video: lx-INeaQ7gs
+  doc: manager/configuration-and-advanced-settings/Settings-reference/
+- id: 472209056
+  platform: instagram
+  date: 2026-12-25T14:30Z
+  lang: fa
+  title: شرط بستن که تا چایی سرد بشه، نمی‌تونه فیلترشکن شخصی بسازه ☕
+  video: PM1p44tT5S0
+  doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
+- id: 471745535
+  platform: tiktok
+  date: 2026-12-25T15:30Z
+  lang: fa
+  title: ۱۴۲ تا کانفیگ… کدومش خرابه؟ 😵 جعبه‌ابزار مخفی هیدیفای منیجر
+  video: xNzgSsBVZAs
+  doc: manager/configuration-and-advanced-settings/Settings-reference/
+- id: 471613777
+  platform: tiktok
+  date: 2026-12-26T15:30Z
+  lang: en
+  title: Three servers, three panels? 😵 Every country from one panel
+  video: iQDRBul41V0
+  doc: manager/configuration-and-advanced-settings/Multi-server-with-nodes-on-HiddifyManager/
+- id: 471509012
+  platform: instagram
+  date: 2026-12-27T15:30Z
+  lang: fa
+  title: دیروز رد شد… امروز «ایست!» 🚗 پارکینگ پروتکل‌ها
+  video: uZhsyrMFBf4
+  doc: core/features/
+- id: 471613891
+  platform: tiktok
+  date: 2026-12-27T15:30Z
+  lang: en
+  title: Hi's old home router speaks one old language 🛜
+  video: -kQFox1AN6s
+  doc: manager/configuration-and-advanced-settings/Settings-reference/
+- id: 471613959
+  platform: tiktok
+  date: 2026-12-28T15:30Z
+  lang: fa
+  title: دیروز رد شد… امروز «ایست!» 🚗 پارکینگ پروتکل‌ها
+  video: uZhsyrMFBf4
+  doc: core/features/
+- id: 471745586
+  platform: tiktok
+  date: 2026-12-29T15:30Z
+  lang: en
+  title: 142 configs… which one is broken? 😵 Hiddify Manager's secret toolbox
+  video: KF9Hn9HSaeU
+  doc: manager/configuration-and-advanced-settings/Settings-reference/
+- id: 471614019
+  platform: tiktok
+  date: 2026-12-30T15:30Z
+  lang: en
+  title: Got through yesterday… "STOP!" today 🚗 a garage of protocols
+  video: arSIA56uYEA
+  doc: core/features/
+- id: 472209076
+  platform: instagram
+  date: 2026-12-31T15:30Z
+  lang: fa
+  title: تایپ لینک با کنترل تلویزیون کلافه‌ات کرده؟ 📺
+  video: HOF6NJa55SI
+  doc: app/How-to-use-Hiddify-app/
+- id: 471745638
+  platform: tiktok
+  date: 2026-12-31T15:30Z
+  lang: fa
+  title: شرط بستن که تا چایی سرد بشه، نمی‌تونه فیلترشکن شخصی بسازه ☕
+  video: PM1p44tT5S0
+  doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
+- id: 471745693
+  platform: tiktok
+  date: 2027-01-01T15:30Z
+  lang: en
+  title: He bet his brother couldn't build a VPN before the tea got cold ☕
+  video: b4mufh-YGZw
+  doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
+- id: 472209427
+  platform: instagram
+  date: 2027-01-03T15:30Z
+  lang: fa
+  title: رو گوشی که درسته… پس تلویزیون چرا نه؟ 📺 وایرگارد روی روتر
+  video: 8-1Gz88que4
+  doc: core/features/protocols/wireguard-hiddify/
+- id: 471744750
+  platform: tiktok
+  date: 2027-01-04T15:30Z
+  lang: fa
+  title: رو گوشی که درسته… پس تلویزیون چرا نه؟ 📺 وایرگارد روی روتر
+  video: 8-1Gz88que4
+  doc: core/features/protocols/wireguard-hiddify/
+- id: 472209455
+  platform: instagram
+  date: 2027-01-06T15:30Z
+  lang: fa
+  title: فیلترشکن رایگان؟ 🎁 صاحبش چی می‌بینه؟ 👀
+  video: GWFOS7Chl7I
+  doc: app/Chain-Extra-security-and-Proxy-unblocker/
+- id: 471745483
+  platform: tiktok
+  date: 2027-01-06T15:30Z
+  lang: en
+  title: Works on my phone… so why not on the TV? 📺 WireGuard on the router
+  video: wjPwOJscTi4
+  doc: core/features/protocols/wireguard-hiddify/
+- id: 471744805
+  platform: tiktok
+  date: 2027-01-07T15:30Z
+  lang: fa
+  title: فیلترشکن رایگان؟ 🎁 صاحبش چی می‌بینه؟ 👀
+  video: GWFOS7Chl7I
+  doc: app/Chain-Extra-security-and-Proxy-unblocker/
+- id: 471746239
+  platform: tiktok
+  date: 2027-01-09T15:30Z
+  lang: en
+  title: A free VPN? 🎁 What does its owner see? 👀
+  video: Fs6l1jlJ5x0
+  doc: app/Chain-Extra-security-and-Proxy-unblocker/
+- id: 471530163
+  platform: instagram
+  date: 2027-01-10T15:30Z
+  lang: fa
+  title: وصل نمی‌شه؟ 😤 قبل از پاک کردن اپ، این ۴ ایستگاه رو چک کن
+  video: VoUMiqrZyW4
+  doc: app/Troubleshooting-in-Hiddify-app/
+- id: 471746321
+  platform: tiktok
+  date: 2027-01-10T15:30Z
+  lang: fa
+  title: وصل نمی‌شه؟ 😤 قبل از پاک کردن اپ، این ۴ ایستگاه رو چک کن
+  video: VoUMiqrZyW4
+  doc: app/Troubleshooting-in-Hiddify-app/
+- id: 471746389
+  platform: tiktok
+  date: 2027-01-12T15:30Z
+  lang: en
+  title: Won't connect? 😤 Check these 4 stops before deleting the app
+  video: fTQqeYWbbDU
+  doc: app/Troubleshooting-in-Hiddify-app/
+- id: 471530876
+  platform: instagram
+  date: 2027-01-13T15:30Z
+  lang: fa
+  title: درست یا غلط؟ 🤔 باورهای غلط درباره‌ی فیلترشکن
+  video: rdSSpyc9JKM
+  doc: app/How-to-use-Hiddify-app/
+- id: 471746456
+  platform: tiktok
+  date: 2027-01-13T15:30Z
+  lang: fa
+  title: درست یا غلط؟ 🤔 باورهای غلط درباره‌ی فیلترشکن
+  video: rdSSpyc9JKM
+  doc: app/How-to-use-Hiddify-app/
+- id: 474532920
+  platform: instagram
+  date: 2027-01-14T15:30Z
+  lang: fa
+  title: همه‌ی راه‌ها بسته‌ست؟ یه در کوچیک هنوز بازه 🚪 تونل DNS
+  video: uVVrJVMAIHc
+  doc: manager/
+- id: 471747047
+  platform: tiktok
+  date: 2027-01-15T15:30Z
+  lang: en
+  title: True or false? 🤔 VPN myths
+  video: yLvHR3zGahA
+  doc: app/How-to-use-Hiddify-app/
+- id: 471531511
+  platform: instagram
+  date: 2027-01-17T15:30Z
+  lang: fa
+  title: اول زدی ولی باختی؟ 🎮 لگ با فیلترشکن
+  video: InNX3y9WfLE
+  doc: app/Per-app-routing-in-Hiddify-app/
+- id: 471747114
+  platform: tiktok
+  date: 2027-01-17T15:30Z
+  lang: fa
+  title: اول زدی ولی باختی؟ 🎮 لگ با فیلترشکن
+  video: InNX3y9WfLE
+  doc: app/Per-app-routing-in-Hiddify-app/
+- id: 471747169
+  platform: tiktok
+  date: 2027-01-19T15:30Z
+  lang: en
+  title: Shot first but still lost? 🎮 VPN lag
+  video: FqP5lWi3FOM
+  doc: app/Per-app-routing-in-Hiddify-app/
+- id: 472209759
+  platform: instagram
+  date: 2027-01-20T15:30Z
+  lang: fa
+  title: اگه فردا نت ملی بشه، کیفِ اضطراریت آماده‌ست؟ 🎒
+  video: bVss1Nd9lm4
+  doc: app/Free-profiles-in-Hiddify-app/
+- id: 471747255
+  platform: tiktok
+  date: 2027-01-21T15:30Z
+  lang: fa
+  title: اگه فردا نت ملی بشه، کیفِ اضطراریت آماده‌ست؟ 🎒
+  video: bVss1Nd9lm4
+  doc: app/Free-profiles-in-Hiddify-app/
+- id: 471747311
+  platform: tiktok
+  date: 2027-01-23T15:30Z
+  lang: en
+  title: If the internet goes national-only tomorrow, is your bag ready? 🎒
+  video: r4vOXR7N9vY
+  doc: app/Free-profiles-in-Hiddify-app/

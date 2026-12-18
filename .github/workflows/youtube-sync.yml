@@ -27,6 +27,7 @@ on:
       - 'data/guides/**'
   schedule:
     - cron: '30 14 * * *'  # every day 14:30 UTC (18:00 Tehran): videos usually go live around 16:00 Tehran
+    - cron: '40 * * * *'   # every hour: a reel's tile (data/guides/reels.yml) shows up on the link-in-bio pages soon after it is published
   workflow_dispatch:
 
 permissions:

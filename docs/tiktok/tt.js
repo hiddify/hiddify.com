@@ -23,7 +23,7 @@
     if (title(t)) {
       var c = document.createElement('div'); c.className = 'tt-cap';
       var x = document.createElement('b'); x.textContent = short(title(t)); c.appendChild(x);
-      var y = document.createElement('span'); y.textContent = '▶ ' + full; c.appendChild(y);
+      var y = document.createElement('span'); y.textContent = '▶ ' + (t.getAttribute('data-full') || full); c.appendChild(y);
       t.appendChild(c);
     }
   });

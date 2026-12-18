@@ -5,6 +5,10 @@ and a tile in the grid of index.md and index.fa.md (both pages), newest first.
 A video that has a Reel/TikTok clip shows the clip's 3:4 cover instead (docs/instagram/img/reel/<id>.webp, copied
 from the clip's cover-xx-grid-3x4.jpg when the clip is scheduled), so visitors find the same picture they just saw. Tiles already on the page (hand-made posts,
 blog posts) stay as they are, in their place.
+Above the video tiles come the reels themselves (data/guides/reels.yml, written when a Reel/TikTok is scheduled): a tile per
+reel or TikTok of that page's platform whose date has passed, newest first, with the reel's own cover
+(docs/instagram/img/reel/p/<id>.webp), so visitors coming from a reel find the picture they just saw. A tile opens the full
+YouTube tutorial once that video is on the page, else the docs article. They sit between <!-- reels --> and <!-- /reels -->.
 
 usage:  make instagram          (needs: pip install yt-dlp pillow; a Persian-capable font such as Vazirmatn)
         tools/instagram_page.py --covers   (only switch existing tiles to their reel covers; no network)
@@ -115,19 +119,56 @@ TILE = '''      <a href="{url}" target="_blank" class="post" title="{title}">
 '''
 
 def covers(s):
-    """Tiles of videos that have a reel cover use it (and get the is-reel class)."""
+    """Tiles of videos that have a reel cover use it (and get the is-reel class).
+    Once the reels have their own tiles (data/guides/reels.yml), the video tiles go back to their YouTube square
+    instead, so the same picture is not on the page twice."""
     def fix(m):
         t = m.group(0); v = (re.findall(r'(?:youtu\.be/|v=|shorts/)([A-Za-z0-9_-]{11})', t) or [None])[0]
+        if v and os.path.exists(REELS) and os.path.exists(os.path.join(IMG_DIR, v + '.webp')):
+            if f'/instagram/img/reel/{v}.webp' in t:
+                t = t.replace(f'/instagram/img/reel/{v}.webp', f'/instagram/img/yt/{v}.webp').replace('class="post is-reel', 'class="post', 1)
+            return t
         if not v or not os.path.exists(os.path.join(REEL_DIR, v + '.webp')): return t
         t = t.replace(f'/instagram/img/yt/{v}.webp', f'/instagram/img/reel/{v}.webp')
         if 'is-reel' not in t: t = t.replace('class="post', 'class="post is-reel', 1)
         return t
     return re.sub(r'<a [^>]*class="post[\s\S]*?</a>', fix, s)
 
+REELS = os.path.join(ROOT, 'data', 'guides', 'reels.yml')
+REEL_TILE = '''      <a href="{href}"{target} class="post is-reel is-clip"{full} title="{title}">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/{id}.webp" alt="{title}" loading="lazy" decoding="async">
+        </figure>
+      </a>
+'''
+REEL_RE = re.compile(r'[ \t]*<!-- reels -->[\s\S]*?<!-- /reels -->\n?')
+
+def reels(s, page):
+    """Put the reel tiles of this page's platform (published ones only) at the top of the grid."""
+    import datetime, yaml
+    s = REEL_RE.sub('', s)
+    g = re.search(r'<div class="grid"[^>]*>\n', s)
+    if not os.path.exists(REELS) or not g: return s
+    platform = os.path.basename(os.path.dirname(page)); fa = page.endswith('.fa.md')
+    on_page = set(re.findall(r'(?:youtu\.be/|v=|shorts/)([A-Za-z0-9_-]{11})', s))   # public videos
+    now = datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%dT%H:%MZ')
+    rows = [r for r in (yaml.safe_load(open(REELS, encoding='utf-8')) or [])
+            if r.get('platform') == platform and str(r['date']) <= now and os.path.exists(os.path.join(REEL_DIR, 'p', f"{r['id']}.webp"))]
+    out = []
+    rows.sort(key=lambda r: str(r['date']), reverse=True)
+    rows.sort(key=lambda r: r.get('pin') or 99)          # pinned reels first, like on the profile
+    for r in rows:
+        if r.get('video') in on_page: href, target, full = f"https://www.youtube.com/watch?v={r['video']}", ' target="_blank"', ''
+        else: href, target, full = ('/fa/' if fa else '/') + r.get('doc', 'app/'), '', ' data-full="' + ('آموزش کامل در سایت' if fa else 'Full guide on the site') + '"'
+        out.append(REEL_TILE.format(href=href, target=target, full=full, id=r['id'], title=html.escape(str(r['title']), quote=True)))
+    if not out: return s
+    i = g.end()
+    return s[:i] + '      <!-- reels -->\n' + ''.join(out) + '      <!-- /reels -->\n' + s[i:]
+
 def only_covers():
     for page in PAGES:
         if not os.path.exists(page): continue
-        s = open(page, encoding='utf-8').read(); n = covers(s)
+        s = open(page, encoding='utf-8').read(); n = reels(covers(REEL_RE.sub('', s)), page)
         if n != s: open(page, 'w', encoding='utf-8').write(n); print(os.path.basename(os.path.dirname(page)), os.path.basename(page), 'covers updated')
 
 def main():
@@ -137,12 +178,12 @@ def main():
     if not vids: sys.exit('could not list the channel (is yt-dlp installed?)')
     os.makedirs(IMG_DIR, exist_ok=True)
     for page in PAGES:
-        s = open(page, encoding='utf-8').read()
+        s0 = open(page, encoding='utf-8').read(); s = REEL_RE.sub('', s0)
         have = set(re.findall(r'(?:youtu\.be/|v=|shorts/)([A-Za-z0-9_-]{11})', s))
         new = [(v, t, k) for v, t, k in vids if v not in have]
         if not new:
-            n = covers(s)
-            if n != s: open(page, 'w', encoding='utf-8').write(n)
+            n = reels(covers(s), page)
+            if n != s0: open(page, 'w', encoding='utf-8').write(n)
             print(os.path.basename(page), 'up to date'); continue
         # tiles of the page, in order: (video id or None, html)
         start = s.index('<div class="grid">') + len('<div class="grid">\n')
@@ -167,7 +208,7 @@ def main():
         placed = ''.join(out)
         for x in tiles:
             if x.strip() and x.rstrip() not in placed: out.append(x.rstrip() + '\n')
-        s = covers(s[:start] + ''.join(out).rstrip('\n') + s[end:])
+        s = reels(covers(s[:start] + ''.join(out).rstrip('\n') + s[end:]), page)
         open(page, 'w', encoding='utf-8').write(s)
         print(os.path.basename(page), f'+{len(new)} videos')
 

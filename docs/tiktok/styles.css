@@ -48,3 +48,6 @@ body:has(.tiktok),.md-container:has(.tiktok),.md-main:has(.tiktok){background:#1
 .tiktok .post.is-earlier figure{filter:saturate(.55);opacity:.85}
 @media (min-width:700px){.tiktok .grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .md-main:has(.tiktok) .md-main__inner{margin-top:0}
+/* the grid fills left to right on the Persian page too, like the apps; the captions stay right to left */
+.tiktok .grid{direction:ltr}
+html[lang^=fa] .tiktok .post{direction:rtl}

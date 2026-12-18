@@ -71,3 +71,5 @@
 .igp-search input::placeholder{color:var(--ig-muted)}
 .md-typeset .igp-none{padding:1.5rem .8rem;text-align:center;color:var(--ig-muted)}
 .igp-none[hidden]{display:none}
+/* the grid fills left to right on the Persian page too, like the Instagram grid */
+.instagram .grid{direction:ltr}
