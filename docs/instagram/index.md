@@ -63,12 +63,17 @@ headless: true
         </figure>
       </a>
       <!-- /reels -->
+      <a href="https://www.youtube.com/watch?v=GgEy60H3p6o" target="_blank" class="post" title="یه پنل، چند کشور 🌍 نودها در هیدیفای منیجر ۱۴.۵: چندسروره کردن پنل و خروجی‌ها">
+        <figure markdown="span">
+          <img src="/instagram/img/yt/GgEy60H3p6o.webp" alt="یه پنل، چند کشور 🌍 نودها در هیدیفای منیجر ۱۴.۵: چندسروره کردن پنل و خروجی‌ها" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=b4mufh-YGZw" target="_blank" class="post" title="Your own private VPN with one command 🚀 Install Hiddify Manager on Docker, step by step">
         <figure markdown="span">
           <img src="/instagram/img/yt/b4mufh-YGZw.webp" alt="Your own private VPN with one command 🚀 Install Hiddify Manager on Docker, step by step" loading="lazy" decoding="async">
         </figure>
       </a>
-      <a href="https://www.youtube.com/watch?v=PM1p44tT5S0" target="_blank" class="post" title="فیلترشکن شخصی خودت با یک دستور 🚀 نصب هیدیفای منیجر با داکر، از سرور خالی تا اولین اتصال">
+<a href="https://www.youtube.com/watch?v=PM1p44tT5S0" target="_blank" class="post" title="فیلترشکن شخصی خودت با یک دستور 🚀 نصب هیدیفای منیجر با داکر، از سرور خالی تا اولین اتصال">
         <figure markdown="span">
           <img src="/instagram/img/yt/PM1p44tT5S0.webp" alt="فیلترشکن شخصی خودت با یک دستور 🚀 نصب هیدیفای منیجر با داکر، از سرور خالی تا اولین اتصال" loading="lazy" decoding="async">
         </figure>
