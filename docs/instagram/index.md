@@ -47,6 +47,11 @@ headless: true
           <img src="/instagram/img/reel/p/473081290.webp" alt="تازه می‌خوای هیدیفای رو شروع کنی؟ فقط چهار قدم" loading="lazy" decoding="async">
         </figure>
       </a>
+      <a href="https://www.youtube.com/watch?v=7uBMQ9tx334" target="_blank" class="post is-reel is-clip" title="همه‌چی از یه راه؟ حتی اپ بانک؟ «های» پلیس راه شده">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/471508279.webp" alt="همه‌چی از یه راه؟ حتی اپ بانک؟ «های» پلیس راه شده" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=sm0dihcOuT8" target="_blank" class="post is-reel is-clip" title="«های» قدرت‌های تازه گرفته! ✨ هیدیفای ۵ اومده">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/465235949.webp" alt="«های» قدرت‌های تازه گرفته! ✨ هیدیفای ۵ اومده" loading="lazy" decoding="async">
