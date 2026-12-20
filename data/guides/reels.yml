@@ -106,25 +106,31 @@
   title: Everything on one road? Even your bank app? Hi becomes a traffic officer
   video: xgbRr1Ks9RY
   doc: app/Routing-in-Hiddify-app/
-- id: 466199942
-  platform: tiktok
-  date: 2026-12-20T15:30Z
-  lang: en
-  title: Hi just got new powers! ✨ Hiddify 5 is here
-  video: QGTfAsosVeo
-  doc: app/How-to-use-Hiddify-app/
-- id: 474532865
+- id: 477158737
   platform: instagram
-  date: 2026-12-21T08:30Z
+  date: 2026-12-20T16:00Z
   lang: fa
-  title: یلداتون مبارک 🍉✨ بلندترین شبِ سال، ولی کنارِ هم
-  doc: app/Share-your-connection/
-- id: 466199975
+  title: شبِ یلدا… و نت قطع شد 😩 تو فامیلِ شما کی درستش می‌کنه؟
+  post: https://www.instagram.com/reel/DhLS5s2AOxC/
+  doc: app/How-to-use-Hiddify-app/
+- id: 477158760
   platform: tiktok
-  date: 2026-12-21T15:30Z
+  date: 2026-12-20T16:00Z
   lang: fa
-  title: «های» قدرت‌های تازه گرفته! ✨ هیدیفای ۵ اومده
-  video: sm0dihcOuT8
+  title: شبِ یلدا… و نت قطع شد 😩 تو فامیلِ شما کی درستش می‌کنه؟
+  post: https://www.tiktok.com/@hiddify.com/video/7721418563088665889
+  doc: app/How-to-use-Hiddify-app/
+- id: 476617245
+  platform: instagram
+  date: 2026-12-21T16:00Z
+  lang: fa
+  title: شبِ یلدا… پشتِ هر پنجره، یه نفر وصله 🍉✨
+  doc: app/How-to-use-Hiddify-app/
+- id: 476594774
+  platform: tiktok
+  date: 2026-12-21T16:00Z
+  lang: fa
+  title: شبِ یلدا… پشتِ هر پنجره، یه نفر وصله 🍉✨
   doc: app/How-to-use-Hiddify-app/
 - id: 474346962
   platform: instagram
@@ -245,6 +251,20 @@
   title: He bet his brother couldn't build a VPN before the tea got cold ☕
   video: b4mufh-YGZw
   doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
+- id: 476594675
+  platform: tiktok
+  date: 2027-01-02T15:30Z
+  lang: en
+  title: Hi just got new powers! ✨ Hiddify 5 is here
+  video: QGTfAsosVeo
+  doc: app/How-to-use-Hiddify-app/
+- id: 476594608
+  platform: tiktok
+  date: 2027-01-03T15:30Z
+  lang: fa
+  title: «های» قدرت‌های تازه گرفته! ✨ هیدیفای ۵ اومده
+  video: sm0dihcOuT8
+  doc: app/How-to-use-Hiddify-app/
 - id: 472209427
   platform: instagram
   date: 2027-01-03T15:30Z
