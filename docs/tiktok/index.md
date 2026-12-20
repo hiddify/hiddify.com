@@ -29,6 +29,11 @@ headless: true
     <p class="ttp-none" hidden>No video found. Try another word.</p>
     <div class="grid">
       <!-- reels -->
+      <a href="https://www.youtube.com/watch?v=QGTfAsosVeo" target="_blank" class="post is-reel is-clip" title="Hi just got new powers! ✨ Hiddify 5 is here">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/466199942.webp" alt="Hi just got new powers! ✨ Hiddify 5 is here" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=xgbRr1Ks9RY" target="_blank" class="post is-reel is-clip" title="Everything on one road? Even your bank app? Hi becomes a traffic officer">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/466199906.webp" alt="Everything on one road? Even your bank app? Hi becomes a traffic officer" loading="lazy" decoding="async">

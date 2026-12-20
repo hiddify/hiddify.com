@@ -68,12 +68,17 @@ headless: true
         </figure>
       </a>
       <!-- /reels -->
+      <a href="https://www.youtube.com/watch?v=iQDRBul41V0" target="_blank" class="post" title="One panel, many countries 🌍 Nodes in Hiddify Manager 14.5: multi-server panel + outbounds">
+        <figure markdown="span">
+          <img src="/instagram/img/yt/iQDRBul41V0.webp" alt="One panel, many countries 🌍 Nodes in Hiddify Manager 14.5: multi-server panel + outbounds" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=GgEy60H3p6o" target="_blank" class="post" title="یه پنل، چند کشور 🌍 نودها در هیدیفای منیجر ۱۴.۵: چندسروره کردن پنل و خروجی‌ها">
         <figure markdown="span">
           <img src="/instagram/img/yt/GgEy60H3p6o.webp" alt="یه پنل، چند کشور 🌍 نودها در هیدیفای منیجر ۱۴.۵: چندسروره کردن پنل و خروجی‌ها" loading="lazy" decoding="async">
         </figure>
       </a>
-      <a href="https://www.youtube.com/watch?v=b4mufh-YGZw" target="_blank" class="post" title="Your own private VPN with one command 🚀 Install Hiddify Manager on Docker, step by step">
+<a href="https://www.youtube.com/watch?v=b4mufh-YGZw" target="_blank" class="post" title="Your own private VPN with one command 🚀 Install Hiddify Manager on Docker, step by step">
         <figure markdown="span">
           <img src="/instagram/img/yt/b4mufh-YGZw.webp" alt="Your own private VPN with one command 🚀 Install Hiddify Manager on Docker, step by step" loading="lazy" decoding="async">
         </figure>
