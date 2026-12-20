@@ -29,9 +29,9 @@ headless: true
     <p class="ttp-none" hidden>ویدیویی پیدا نشد. یه کلمهٔ دیگه امتحان کن.</p>
     <div class="grid">
       <!-- reels -->
-      <a href="https://www.youtube.com/watch?v=QGTfAsosVeo" target="_blank" class="post is-reel is-clip" title="Hi just got new powers! ✨ Hiddify 5 is here">
+      <a href="/fa/app/How-to-use-Hiddify-app/" class="post is-reel is-clip" data-full="آموزش کامل در سایت" title="شبِ یلدا… و نت قطع شد 😩 تو فامیلِ شما کی درستش می‌کنه؟">
         <figure markdown="span">
-          <img src="/instagram/img/reel/p/466199942.webp" alt="Hi just got new powers! ✨ Hiddify 5 is here" loading="lazy" decoding="async">
+          <img src="/instagram/img/reel/p/477158760.webp" alt="شبِ یلدا… و نت قطع شد 😩 تو فامیلِ شما کی درستش می‌کنه؟" loading="lazy" decoding="async">
         </figure>
       </a>
       <a href="https://www.youtube.com/watch?v=xgbRr1Ks9RY" target="_blank" class="post is-reel is-clip" title="Everything on one road? Even your bank app? Hi becomes a traffic officer">
