@@ -47,6 +47,11 @@ headless: true
           <img src="/instagram/img/reel/p/473081290.webp" alt="تازه می‌خوای هیدیفای رو شروع کنی؟ فقط چهار قدم" loading="lazy" decoding="async">
         </figure>
       </a>
+      <a href="/app/How-to-use-Hiddify-app/" class="post is-reel is-clip" data-full="Full guide on the site" title="شبِ یلدا… پشتِ هر پنجره، یه نفر وصله 🍉✨">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/476617245.webp" alt="شبِ یلدا… پشتِ هر پنجره، یه نفر وصله 🍉✨" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="/app/How-to-use-Hiddify-app/" class="post is-reel is-clip" data-full="Full guide on the site" title="شبِ یلدا… و نت قطع شد 😩 تو فامیلِ شما کی درستش می‌کنه؟">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/477158737.webp" alt="شبِ یلدا… و نت قطع شد 😩 تو فامیلِ شما کی درستش می‌کنه؟" loading="lazy" decoding="async">

@@ -29,6 +29,11 @@ headless: true
     <p class="ttp-none" hidden>ویدیویی پیدا نشد. یه کلمهٔ دیگه امتحان کن.</p>
     <div class="grid">
       <!-- reels -->
+      <a href="/fa/app/How-to-use-Hiddify-app/" class="post is-reel is-clip" data-full="آموزش کامل در سایت" title="شبِ یلدا… پشتِ هر پنجره، یه نفر وصله 🍉✨">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/476594774.webp" alt="شبِ یلدا… پشتِ هر پنجره، یه نفر وصله 🍉✨" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="/fa/app/How-to-use-Hiddify-app/" class="post is-reel is-clip" data-full="آموزش کامل در سایت" title="شبِ یلدا… و نت قطع شد 😩 تو فامیلِ شما کی درستش می‌کنه؟">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/477158760.webp" alt="شبِ یلدا… و نت قطع شد 😩 تو فامیلِ شما کی درستش می‌کنه؟" loading="lazy" decoding="async">
