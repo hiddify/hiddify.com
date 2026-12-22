@@ -1,5 +1,6 @@
 ---
 title: Routing in the Hiddify app
+description: "Which sites and apps use the VPN, which open directly (such as local sites) and which are blocked (such as ads): every routing and split tunneling option of the Hiddify app."
 ---
 
 <div dir="ltr" markdown="1">

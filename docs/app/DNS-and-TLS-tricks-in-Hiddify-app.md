@@ -1,5 +1,6 @@
 ---
 title: DNS and TLS tricks in the Hiddify app
+description: "Change the DNS and turn on fragment and the other TLS tricks in the Hiddify app, for when a site does not open or your connection is blocked."
 ---
 
 <div dir="ltr" markdown="1">

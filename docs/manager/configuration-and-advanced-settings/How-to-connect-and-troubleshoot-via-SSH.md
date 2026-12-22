@@ -1,5 +1,6 @@
 ---
 title: How to connect and troubleshoot via SSH (Working with HiddifyManager Menu)
+description: "Connect to your server with SSH, use the Hiddify Manager menu, and see all hiddify commands: status, logs, restart, update and the admin link."
 weight: -145
 ---
 

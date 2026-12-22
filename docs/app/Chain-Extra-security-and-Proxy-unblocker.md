@@ -1,5 +1,6 @@
 ---
 title: Chain, Extra security and Proxy unblocker in the Hiddify app
+description: "Put WARP or Psiphon in front of or behind your own config in the Hiddify app: to connect a config that is blocked, or for extra security."
 ---
 
 <div dir="ltr" markdown="1">

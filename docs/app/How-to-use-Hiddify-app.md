@@ -1,5 +1,6 @@
 ---
 title: How to use the Hiddify app
+description: "How to use the Hiddify app: add a config or subscription link, connect, choose a server, and change the most useful settings."
 ---
 
 <div dir="ltr" markdown="1">

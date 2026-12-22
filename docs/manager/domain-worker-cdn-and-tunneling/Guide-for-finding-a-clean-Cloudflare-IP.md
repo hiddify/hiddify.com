@@ -1,5 +1,6 @@
 ---
 title: What is Cloudflare's clean IP and how to find it
+description: "What a clean Cloudflare IP is, and how to find one that works on your ISP with the Hiddify Manager scanner or another scanner."
 ---
 
 <div dir="ltr" markdown="1">

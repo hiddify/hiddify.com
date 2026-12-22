@@ -1,11 +1,11 @@
 ---
 title: DNS tunnels in the Hiddify app (Soar, DNSTT, MasterDNS)
-description: "What a DNS tunnel is, when it helps, and where to add resolvers for Soar, DNSTT and MasterDNS."
+description: "What a DNS tunnel is, when it helps (such as an internet shutdown), and where to add resolvers for Soar, DNSTT and MasterDNS."
 ---
 
 # DNS tunnels in the Hiddify app: Soar, DNSTT and MasterDNS
 
-When almost everything is blocked but DNS still works, the Hiddify app can carry your traffic inside DNS queries. This page explains what a DNS tunnel is, when it helps, and answers a frequent question: **where do I add resolvers?**
+When almost everything is blocked (for example in an internet shutdown) but DNS still works, the Hiddify app can carry your traffic inside DNS queries. This page explains what a DNS tunnel is, when it helps, and answers a frequent question: **where do I add resolvers?**
 
 <figure class="hi-diag">
 <picture><source media="(max-width: 700px)" srcset="/assets/app/DNS-tunnels-in-Hiddify-app/en-diagram-how-m-light.webp"><img alt="A DNS tunnel: your phone, a DNS resolver, your tunnel server and the open internet" src="/assets/app/DNS-tunnels-in-Hiddify-app/en-diagram-how-light.webp#only-light" loading="lazy"></picture>

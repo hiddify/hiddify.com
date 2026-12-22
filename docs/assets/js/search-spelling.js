@@ -14,14 +14,36 @@
     ["آیپی|آی پی|ایپی", "آی‌پی"],
     ["تانل", "تونل"],
     ["ورکرز", "ورکر"],
-    // search only (not a site spelling): the search has no Persian plural, so «ویدیوهای» would not find «ویدیو»
+    // search only from here on: how people write foreign names in Persian letters (longer ones first)
+    ["اوپن وی پی ان|اوپن‌وی‌پی‌ان|اوپن وی‌پی‌ان", "OpenVPN"],
+    ["وی پی ان|وی‌پی‌ان|ویپیان", "VPN"],
+    ["دی ان اس|دی‌ان‌اس", "DNS"],
+    ["اس اس ال|اس‌اس‌ال", "SSL"],
+    ["چت جی پی تی|چت‌جی‌پی‌تی|چت جی‌پی‌تی", "ChatGPT"],
+    ["جمینای|جمنای|جمینی", "Gemini"],
+    ["وی توری|ویتوری|وی‌توری", "V2ray"],
+    ["وی لس|وی‌لس|ویلس", "VLESS"],
+    ["وی مس|وی‌مس", "VMess"],
+    ["ام تی پروتو|ام‌تی‌پروتو|ام تی پروکسی", "MTProxy"],
+    ["ایفون|آي فون|آی فون|آی‌فون", "آیفون"],
+    ["اندروئید|آندروید|اندرويد|آندروئید", "اندروید"],
+    ["فیلتر شکن|فیلتر‌شکن", "فیلترشکن"],
+    ["بک آپ|بک‌آپ|بک اپ", "بکاپ"],
+    ["ساب دامین|ساب‌دامین|ساب دامنه", "زیردامنه"],
+    ["ارور", "خطا"],
+    ["اپدیت", "آپدیت"],
+    ["ان اینستال|آن اینستال|انینستال|آن‌اینستال", "آنینستال"],
+    ["هات اسپات", "هات‌اسپات"],
+    ["کیل سوئیچ|کیل‌سوییچ|کیل سویچ", "کیل سوییچ"],
+    ["تایم اوت|تایم‌اوت", "timeout"],
+    // the search has no Persian plural, so «ویدیوهای» would not find «ویدیو»
     ["ویدیوهای|ویدیوها|ویدئوهای|ویدئوها|ویدئو", "ویدیو"]
   ].map(function (r) { return [new RegExp(B + "(?:" + r[0] + ")", "g"), "$1" + r[1]]; });
 
   document.addEventListener("input", function (e) {
     var el = e.target;
     if (!el || !el.matches || !el.matches(".md-search__input")) return;
-    var v = el.value, w = v;
+    var v = el.value, w = v.replace(/ي/g, "ی").replace(/ك/g, "ک");   // Arabic keyboard
     RULES.forEach(function (r) { w = w.replace(r[0], r[1]); });
     if (w !== v) {
       var end = el.selectionEnd === v.length;

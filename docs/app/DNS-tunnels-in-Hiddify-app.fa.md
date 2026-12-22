@@ -1,13 +1,13 @@
 ---
 title: تونل‌های DNS در اپ هیدیفای (Soar، DNSTT، MasterDNS)
-description: "تونل DNS چیست، کِی به کارتان می‌آید، و ریزالورها را برای Soar، DNSTT و MasterDNS کجا اضافه کنید."
+description: "تونل DNS برای وقتی که اینترنت ملی شده و تقریباً همه‌چیز بسته است: چیست، کِی به کارتان می‌آید، و ریزالورها را برای Soar، DNSTT و MasterDNS کجا اضافه کنید."
 ---
 
 <div markdown="1" dir="rtl">
 
 # تونل‌های DNS در اپ هیدیفای: Soar، DNSTT و MasterDNS
 
-وقتی تقریباً همه‌چیز بسته است ولی DNS هنوز کار می‌کند، اپ هیدیفای می‌تواند ترافیک شما را داخل پرسش‌های DNS ببرد. این صفحه می‌گوید تونل DNS چیست، کِی به کارتان می‌آید، و جواب پرسش پرتکرار را می‌دهد: **ریزالورها را کجا اضافه کنم؟**
+وقتی تقریباً همه‌چیز بسته است (مثلاً موقع قطعی اینترنت بین‌المللی) ولی DNS هنوز کار می‌کند، اپ هیدیفای می‌تواند ترافیک شما را داخل پرسش‌های DNS ببرد. این صفحه می‌گوید تونل DNS چیست، کِی به کارتان می‌آید، و جواب پرسش پرتکرار را می‌دهد: **ریزالورها را کجا اضافه کنم؟**
 
 <figure class="hi-diag">
 <picture><source media="(max-width: 700px)" srcset="/assets/app/DNS-tunnels-in-Hiddify-app/fa-diagram-how-m-light.webp"><img alt="تونل DNS: گوشی، ریزالور DNS، سرور تونل و اینترنت آزاد" src="/assets/app/DNS-tunnels-in-Hiddify-app/fa-diagram-how-light.webp#only-light" loading="lazy"></picture>

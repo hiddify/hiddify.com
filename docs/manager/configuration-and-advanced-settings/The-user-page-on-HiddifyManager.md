@@ -11,7 +11,7 @@ weight: -45
 !!! info "Written for HiddifyManager v14.5"
     The pictures are from HiddifyManager v14.5. The name and links in them are made up.
 
-Every user has a page of their own. There they see how much data and time is left, connect their app with a few taps, and find your support. Knowing this page helps you answer your users' questions.
+Every user has a page of their own (a user panel). There they see how much data and time is left, connect their app with a few taps, and find your support. Knowing this page helps you answer your users' questions.
 
 To open a user's page, go to **Users** and click the QR code button in the user's row. The link you send to the user opens the same page in a browser.
 

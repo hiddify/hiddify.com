@@ -1,5 +1,6 @@
 ---
 title: How to set up Telegram proxy on HiddifyManager
+description: "Make a Telegram proxy (MTProto) on your own server with Hiddify Manager: MTProxy FakeTLS, the Telegram Web Proxy, and a sponsored channel."
 weight: -120
 ---
 

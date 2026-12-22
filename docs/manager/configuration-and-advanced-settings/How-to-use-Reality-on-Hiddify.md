@@ -1,5 +1,6 @@
 ---
 title: How to use Reality on HiddifyManager
+description: "Add a Reality domain in the Hiddify Manager panel, its settings, and why users sometimes don't see the Reality configs."
 weight: -140
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: How to add a relay server (domain) to HiddifyManager
+description: "Add a relay server (a middle server, for example one inside Iran) to the Hiddify Manager panel, so that users get configs that go through it."
 ---
 
 

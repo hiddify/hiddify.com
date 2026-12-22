@@ -1,5 +1,6 @@
 ---
 title: How to Reset HiddifyManager to default
+description: "Remove everything from the Hiddify Manager panel and start again like a fresh install, or reset only the admin password when you forgot it."
 weight: -80
 ---
 

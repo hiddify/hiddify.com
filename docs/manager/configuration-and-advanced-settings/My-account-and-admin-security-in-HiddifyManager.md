@@ -1,5 +1,6 @@
 ---
 title: My account and admin security in Hiddify Manager
+description: "The My account page of Hiddify Manager: secure sign-in to the panel, the role and limits of each admin or agent (reseller), and the configs and user page they set for their own users."
 weight: -36
 ---
 
@@ -10,7 +11,7 @@ weight: -36
 !!! info "Written for Hiddify Manager v14.5"
     The menus and names on this page are those of version 14.5. Passwords, passkeys and sign-in usernames for admins do not exist in older versions.
 
-Every admin of the panel (you, and the admins and agents you add) has a **My account** page: your role and limits, how you sign in, and a few things that apply to all of your users. Open it from the person icon at the top of the panel, then **My account**.
+Every admin of the panel (you, and the admins and agents (resellers) you add) has a **My account** page: your role and limits, how you sign in, and a few things that apply to all of your users. Open it from the person icon at the top of the panel, then **My account**.
 
 <img width=800 alt="My account" src="/assets/manager/My-account-and-admin-security-in-HiddifyManager/en-account.webp" style="display:block;margin:0 auto">
 

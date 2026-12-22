@@ -1,6 +1,6 @@
 ---
 title: Domain certificates on HiddifyManager and how to fix their errors
-description: How HiddifyManager gets and renews TLS certificates by itself, what each certificate label on the Domains page means, and how to fix port 80, DNS, CAA and rate limit errors.
+description: How HiddifyManager gets and renews SSL (TLS) certificates by itself, what each certificate label on the Domains page means, and how to fix port 80, DNS, CAA and rate limit errors.
 weight: -47
 ---
 
@@ -11,7 +11,7 @@ weight: -47
 !!! info "Written for HiddifyManager v14.5"
     The pictures and steps on this page are from HiddifyManager v14.5.
 
-A **certificate** proves to your users' apps that they are really talking to your domain. HiddifyManager gets one for each domain by itself, for free, and renews it before it expires. Usually you have nothing to do. This page is for the times it doesn't work.
+A **certificate** (SSL/TLS certificate) proves to your users' apps that they are really talking to your domain. HiddifyManager gets one for each domain by itself, for free, and renews it before it expires. Usually you have nothing to do. This page is for the times it doesn't work.
 
 ## What the panel does by itself
 

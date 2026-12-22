@@ -1,5 +1,6 @@
 ---
 title: Share your Hiddify connection (local proxy and network sharing)
+description: "Share the VPN connection of your phone or computer with a laptop, TV or game console on the same Wi-Fi, using the Hiddify app."
 ---
 
 <div dir="ltr" markdown="1">

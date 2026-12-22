@@ -353,3 +353,6 @@ html[data-page="core/features/"] .md-typeset h2+ul>li>a:first-child:hover{color:
 /* the site turns these .svg images into inline svg: the logo stays white and small inside its circle */
 .md-typeset .hx-org i svg{width:1.15em;height:1.15em;fill:#fff;color:#fff}
 .md-typeset .hx-org i svg *{fill:#fff}
+
+/* search words (data/search_words.yml) are in the index as tags: not shown in the results */
+.md-search-result .md-typeset .md-tag{display:none}

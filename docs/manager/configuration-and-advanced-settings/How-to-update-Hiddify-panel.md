@@ -1,5 +1,6 @@
 ---
 title: How to update HiddifyManager
+description: "Update the Hiddify Manager panel to the latest version, from the admin panel or over SSH."
 weight: -90
 ---
 

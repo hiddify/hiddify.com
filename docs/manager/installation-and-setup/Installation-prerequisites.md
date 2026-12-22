@@ -1,5 +1,6 @@
 ---
 title: Installation prerequisites
+description: "What you need before installing Hiddify Manager: a virtual server (VPS), its resources, operating system, ports and SSH access."
 weight: -82
 ---
 

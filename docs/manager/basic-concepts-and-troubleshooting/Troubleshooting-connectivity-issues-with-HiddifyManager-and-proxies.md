@@ -1,5 +1,6 @@
 ---
 title: Troubleshooting connectivity issues with HiddifyManager and proxies
+description: "Configs don't connect, are slow, or fail on some ISPs? Find out if the server, the user or filtering is the cause, and which Hiddify Manager tool fixes it."
 ---
 
 <div markdown="1">

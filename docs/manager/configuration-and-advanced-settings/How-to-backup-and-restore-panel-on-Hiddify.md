@@ -1,5 +1,6 @@
 ---
 title: How to backup and restore HiddifyManager
+description: "Back up the Hiddify Manager panel and restore it: move the panel and its users to a new server, get the backups in Telegram, and find the ones kept on the server."
 weight: -100
 ---
 

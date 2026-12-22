@@ -1,5 +1,6 @@
 ---
 title: How to import X-UI to HiddifyManager
+description: "Move your users from an X-UI or 3X-UI (Sanaei) panel to Hiddify Manager and keep their accounts and usage: what is imported, and the steps."
 ---
 
 <div dir="ltr" markdown="1">

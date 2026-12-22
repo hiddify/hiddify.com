@@ -1,5 +1,6 @@
 ---
 title: How to install the Hiddify app
+description: "Download and install the Hiddify app, a free and open-source VPN and proxy client, on Android, iPhone, Windows, Mac and Linux, and see which file is right for your device."
 ---
 
 <div dir="ltr" markdown="1">

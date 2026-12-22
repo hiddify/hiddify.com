@@ -1,5 +1,6 @@
 ---
 title: How to make sure the server's IP or domain is clean
+description: "How to tell whether your server's IP or domain is blocked (filtered) in your country, and what to do if it is."
 ---
 
 <div dir="ltr" markdown="1">

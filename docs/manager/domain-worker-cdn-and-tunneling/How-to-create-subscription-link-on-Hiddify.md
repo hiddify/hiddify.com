@@ -1,5 +1,6 @@
 ---
 title: How to create subscription link on HiddifyManager
+description: "What the subscription link (sub link) of Hiddify Manager is, and how to give it a domain of its own."
 ---
 
 <div dir="ltr" markdown="1">

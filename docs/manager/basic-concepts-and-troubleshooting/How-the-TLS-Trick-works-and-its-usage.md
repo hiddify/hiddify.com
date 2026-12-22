@@ -1,5 +1,6 @@
 ---
 title: How the TLS Trick works and its usage
+description: "How TLS fragment, padding and mixed SNI case work against filtering, and which values to set for them."
 ---
 
 <div dir="ltr" markdown="1">

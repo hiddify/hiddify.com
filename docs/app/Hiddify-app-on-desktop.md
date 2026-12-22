@@ -1,5 +1,6 @@
 ---
 title: The Hiddify app on Windows, macOS and Linux
+description: "The Hiddify app on a PC or laptop (Windows, macOS and Linux): VPN or system proxy, administrator permission, start with the computer, and keyboard shortcuts."
 ---
 
 <div dir="ltr" markdown="1">

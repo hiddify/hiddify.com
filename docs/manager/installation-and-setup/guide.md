@@ -1,5 +1,6 @@
 ---
 title: Main installation guide
+description: "Install the Hiddify Manager panel on your VPS with one command: a step-by-step guide for your case, and the panel's Quick Setup."
 weight: -90
 hide:
   - navigation

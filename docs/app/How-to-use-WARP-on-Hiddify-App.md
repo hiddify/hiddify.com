@@ -1,3 +1,7 @@
+---
+description: "Free Cloudflare WARP in the Hiddify app: the free WARP profile, WARP together with your own proxy, and writing a WARP config."
+---
+
 # How to use WARP in the Hiddify app
 
 This page explains how to use Cloudflare **WARP** in Hiddify app: the easy ways (a free profile, or one choice in the settings) and the advanced way (writing your own `warp://` config). Use it if you want a free connection, or if you want to hide your proxy traffic behind WARP.

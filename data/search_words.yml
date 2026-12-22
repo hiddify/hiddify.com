@@ -1,0 +1,86 @@
+# Words readers type in the site's search that the article does not use itself (or not in its title).
+# hooks/search_dedup.py puts them in the search index only: readers never see them, and Google and AI bots
+# don't either (for those, use the article's `description:` and first lines).
+#
+# <path under docs/, no .md>: {fa: "words", en: "words"}   (the Persian page gets both lists, the English one only `en`)
+# Order and repeats don't matter; the words of the title are added by the hook. Use a word only where the article
+# really answers it. To check the result: .cache/search-words/ has the phrases and the script that types them.
+
+# ---------------------------------------------------------------- manager: configuration
+manager/configuration-and-advanced-settings/Multi-server-with-nodes-on-HiddifyManager: {fa: "مولتی لوکیشن چند لوکیشن لوکیشن‌ها چند سرور چندسروره مولتی سرور لود بالانس لودبالانسر چند کشور نود نودها", en: "multi location multilocation multi server multiserver load balancer balancing locations nodes cluster"}
+manager/configuration-and-advanced-settings/Manage-many-users-on-HiddifyManager: {fa: "تمدید کاربر کاربران اشتراک فروش کانفیگ فروشنده چند کاربره ساخت گروهی ریست حجم روز اضافه کردن حجم دسته‌جمعی", en: "bulk users renew extend user sell seller reset usage traffic days create accounts"}
+manager/configuration-and-advanced-settings/My-account-and-admin-security-in-HiddifyManager: {fa: "نمایندگی نماینده ریسلر فروشنده زیرمجموعه همکار ادمین رمز پنل ورود فراموشی رمز پسورد اثر انگشت", en: "reseller agent sub admin password forgot login sign in passkey 2fa two factor"}
+manager/configuration-and-advanced-settings/The-user-page-on-HiddifyManager: {fa: "پنل کاربری صفحه کاربری پنل یوزر حجم باقیمانده باقی‌مانده حجم مصرفی مصرف کاربر چقدر مانده", en: "user panel userpanel client area dashboard remaining traffic usage account page"}
+manager/configuration-and-advanced-settings/Domain-certificates-on-HiddifyManager: {fa: "گواهینامه امنیتی سرتیفیکیت سرتیفیکت سرت گواهی اس‌اس‌ال نامعتبر امن نیست", en: "ssl tls certificate cert certbot acme let's encrypt letsencrypt zerossl ssl error renew https not secure"}
+manager/configuration-and-advanced-settings/How-to-backup-and-restore-panel-on-Hiddify: {fa: "بکاپ بک‌آپ مهاجرت انتقال سرور انتقال پنل تغییر سرور سرور جدید جابجایی جابه‌جایی منتقل کردن", en: "backup restore migrate migration move to new server transfer change server"}
+manager/configuration-and-advanced-settings/how-to-import-xui-to-hiddifymanager: {fa: "ثنایی سنایی علیرضا ایکس یو آی انتقال کاربران مهاجرت پنل دیگر", en: "x-ui xui 3x-ui 3xui sanaei alireza import migrate migration other panel"}
+manager/configuration-and-advanced-settings/How-to-Reset-Hiddify-panel-to-default: {fa: "آن‌اینستال حذف پنل حذف هیدیفای پاک کردن آنینستال حذف کامل نصب دوباره ریست پنل تنظیمات کارخانه", en: "uninstall remove panel delete purge factory reset reinstall"}
+manager/configuration-and-advanced-settings/How-to-connect-and-troubleshoot-via-SSH: {fa: "سرور ریبوت ری‌استارت پنل بالا نمیاد دستورات ترمینال کامند پنل باز نمیشه نمی‌شه نمیشود فراموشی رمز پنل لاگ", en: "commands command line terminal cli panel not opening forgot password logs menu"}
+manager/configuration-and-advanced-settings/How-to-update-Hiddify-panel: {fa: "آپدیت پنل اپدیت بروزرسانی ارتقا نسخه جدید", en: "update upgrade new version panel"}
+manager/installation-and-setup/Upgrade-from-version-12-to-14-of-HiddifyManager: {fa: "آپدیت از نسخه قدیمی ارتقا نسخه ۱۲ 12 ۱۰ 10", en: "upgrade old version v12 v10 v13 v14"}
+manager/configuration-and-advanced-settings/Which-protocol-to-turn-on-in-HiddifyManager: {fa: "بهترین پروتکل هیستریا شادوساکس وی‌لس تروجان کدام کانفیگ بهتر است پرسرعت افزایش سرعت اوپن‌وی‌پی‌ان", en: "best protocol hysteria hysteria2 tuic shadowsocks trojan vless vmess openvpn naive mieru anytls snell xhttp fastest"}
+manager/configuration-and-advanced-settings/How-to-use-Reality-on-Hiddify: {fa: "ریالتی ریلیتی", en: "reality sni"}
+manager/configuration-and-advanced-settings/How-to-use-Outbounds-on-HiddifyManager: {fa: "خروجی ثابت آی‌پی ثابت آی پی خروج اوت‌باند اوتباند بلاک سایت بستن سایت پورن", en: "outbound static ip fixed ip exit ip socks proxy tor block site"}
+manager/configuration-and-advanced-settings/How-to-activate-WARP-on-the-Hiddify-panel: {fa: "وارپ تغییر آی‌پی آی پی باز نشدن ChatGPT اسپاتیفای کپچا", en: "warp cloudflare change ip chatgpt spotify netflix captcha"}
+manager/configuration-and-advanced-settings/How-to-use-WireGuard-on-HiddifyManager: {fa: "وایرگارد وایر گارد", en: "wireguard wg conf"}
+manager/configuration-and-advanced-settings/How-to-set-up-Telegram-proxy-on-Hiddify: {fa: "پروکسی تلگرام ام‌تی‌پروتو ام تی پروتو", en: "telegram proxy mtproto mtproxy faketls"}
+manager/configuration-and-advanced-settings/How-to-set-up-and-use-Telegram-bot-on-Hiddify-panel: {fa: "ربات تلگرام بات تلگرام روبات فروش", en: "telegram bot"}
+manager/configuration-and-advanced-settings/Inbox-free-test-and-messages-on-HiddifyManager: {fa: "تست رایگان اکانت تست پیام همگانی پیام گروهی", en: "free trial test account broadcast mass message"}
+manager/configuration-and-advanced-settings/How-to-use-the-panel-tools-in-HiddifyManager: {fa: "اسکنر تست کانفیگ ابزار", en: "scanner config tester tools decoder"}
+manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly: {fa: "ورود به پنل تنظیمات پنل ادمین محدودیت آی‌پی آی پی محدودیت تعداد کاربر همزمان آموزش پنل", en: "admin panel settings ip limit concurrent users connection limit"}
+manager/domain-worker-cdn-and-tunneling/The-correct-format-of-admin-link: {fa: "لینک پنل لینک ورود به پنل رمز پنل پسورد آدرس پنل پنل باز نمیشه نمیشود", en: "admin link login url panel address lost link"}
+
+# ---------------------------------------------------------------- manager: domains, CDN, tunnels
+manager/domain-worker-cdn-and-tunneling/How-to-create-subscription-link-on-Hiddify: {fa: "لینک ساب ساب لینک ساب‌لینک سابسکریپشن اشتراک", en: "sub link sublink subscription link"}
+manager/domain-worker-cdn-and-tunneling/Subscription-link-formats-on-HiddifyManager: {fa: "لینک کانفیگ عوض شده لینک ساب ساب لینک ساب‌لینک آپدیت ساب آپدیت نشدن ساب کار نمیکنه", en: "sub link sublink subscription url clash sing-box v2ray base64 update"}
+manager/domain-worker-cdn-and-tunneling/Domain-types-and-how-to-register-them: {fa: "خرید دامنه ساب دامین ساب‌دامین زیردامنه دامین دامنه رایگان", en: "buy domain subdomain free domain dns record"}
+manager/domain-worker-cdn-and-tunneling/How-to-add-relay-domain-to-Hiddify-manager: {fa: "رله سرور ایران سرور واسط تونل ایران خارج", en: "relay iran server bridge server middle server"}
+manager/domain-worker-cdn-and-tunneling/How-to-setup-relay-server-using-Hiddify-Relay-Builder: {fa: "رله تونل تانل سرور ایران سرور واسط ایران به خارج", en: "relay tunnel iran server bridge server"}
+manager/domain-worker-cdn-and-tunneling/Guide-for-finding-a-clean-Cloudflare-IP: {fa: "آی‌پی تمیز آی پی سالم", en: "clean ip cloudflare scanner"}
+manager/domain-worker-cdn-and-tunneling/How-to-use-desired-clean-IPs-based-on-a-specific-format: {fa: "همراه اول ایرانسل رایتل اپراتور مخابرات شاتل همراهی", en: "operator mci irancell isp clean ip"}
+manager/domain-worker-cdn-and-tunneling/How-to-set-up-and-use-Cloudflare-workers: {fa: "ورکر ورکرز", en: "worker workers"}
+
+# ---------------------------------------------------------------- manager: basics and server care
+manager/basic-concepts-and-troubleshooting/Troubleshooting-connectivity-issues-with-HiddifyManager-and-proxies: {fa: "چرا کنده سرعت دانلود کم پنل بالا نمیاد وصل نمیشه وصل نمی‌شه نمیشود قطع شدن کانفیگ مشکل اتصال خطای اتصال کار نمیکنه پینگ نمیده سرعت پایین کند", en: "not connecting not working cannot connect connection failed slow disconnect"}
+manager/basic-concepts-and-troubleshooting/How-to-make-sure-the-server's-IP-or-domain-is-clean: {fa: "آی پی فیلتر شده سرور فیلتر شد فیلتر شده فیلتر شدن دامنه آی‌پی آی پی مسدود شدن سرور بلاک", en: "ip blocked server blocked filtered domain blocked blacklist"}
+manager/basic-concepts-and-troubleshooting/How-to-address-VPS-abuse-issue: {fa: "ابیوز اخطار دیتاسنتر تعلیق مسدود شدن سرور", en: "abuse suspended suspension hosting report"}
+manager/basic-concepts-and-troubleshooting/How-to-monitor-server-resources-on-Hiddify: {fa: "مانیتورینگ رم سرور هنگ کردن هنگ سی‌پی‌یو پر شدن هارد دیسک کند شدن سرور", en: "monitoring ram cpu disk full server hangs freeze high load"}
+manager/basic-concepts-and-troubleshooting/How-to-enable-Swap-on-Linux: {fa: "رم سرور کمبود رم هنگ کردن سرور", en: "swap low ram memory out of memory oom"}
+manager/basic-concepts-and-troubleshooting/How-to-do-speed-test-on-server: {fa: "تست سرعت سرعت پایین کند شدن سرعت", en: "speed test slow speed bandwidth"}
+manager/basic-concepts-and-troubleshooting/How-to-setup-Firewall-on-Hiddify-panel: {fa: "فایروال باز کردن پورت پورت‌ها بستن پورت", en: "firewall open port ports ufw"}
+manager/basic-concepts-and-troubleshooting/How-to-set-DNS-server: {fa: "تغییر DNS", en: "change dns resolver"}
+manager/basic-concepts-and-troubleshooting/How-to-check-and-prevent-DNS-leaks: {fa: "نشت DNS نشتی", en: "dns leak"}
+manager/basic-concepts-and-troubleshooting/How-the-TLS-Trick-works-and-its-usage: {fa: "فرگمنت فرگمنتیشن فراگمنت", en: "fragment fragmentation tls sni padding"}
+
+# ---------------------------------------------------------------- manager: installation
+manager/installation-and-setup/guide: {fa: "سرور خریدم حالا چیکار کنم نصب پنل آموزش نصب پنل نصب هیدیفای‌منیجر دستور نصب ساخت پنل راه‌اندازی", en: "install panel setup install command ubuntu"}
+manager/installation-and-setup/Installation-prerequisites: {fa: "سرور خریدم خرید سرور خرید سرور مجازی وی‌پی‌اس VPS خرید دامنه مشخصات سرور دامنه رایگان", en: "buy server vps requirements cheap server buy domain free domain"}
+manager/installation-and-setup/Install-Hiddify-using-Docker: {fa: "داکر نصب با داکر", en: "docker compose container"}
+
+# ---------------------------------------------------------------- app
+app/How-to-install-Hiddify-app: {fa: "دانلود نصب اپ فیلترشکن VPN آیفون ایفون ویندوز ۷ 7 مک اندروید هیدیفای نکست برنامه حذف اپ", en: "download install app vpn iphone ios windows 7 mac android linux hiddify next apk app is damaged operation not permitted uninstall app"}
+app/How-to-use-Hiddify-app: {fa: "فیلترشکن VPN اضافه کردن کانفیگ افزودن کانفیگ نحوه اتصال وصل شدن آموزش اپ هیدیفای نکست", en: "vpn add profile add config add proxy connect how to use hiddify next import"}
+app/Free-profiles-in-Hiddify-app: {fa: "کانفیگ رایگان سرور رایگان فیلترشکن رایگان VPN رایگان مجانی", en: "free config free configs free server free vpn free proxy"}
+app/Troubleshooting-in-Hiddify-app: {fa: "چرا کنده کند وصل نمیشه وصل نمی‌شه نمیشود خطا خطای اتصال مشکل اتصال تایم اوت تایم‌اوت پینگ بالا پینگ نمیده کار نمیکنه قطع و وصل باز نمیشه سرعت پایین", en: "not connecting not working connection failed error timeout failed to start background core operation not permitted slow no internet high ping crash unexpected error"}
+app/Default-proxy-and-Balancer-in-Hiddify-app: {fa: "کدوم کدام سرور سریعتره سریع‌تره سریعترین سرعت دانلود بازی گیم گیمینگ پینگ بازی پینگ بالا پایین لود بالانس افزایش سرعت", en: "gaming game low ping high ping load balancer fastest server auto"}
+app/Per-app-routing-in-Hiddify-app: {fa: "اسپلیت تونل اسپلیت برنامه بانکی بانک همراه بانک اسنپ تفکیک برنامه‌ها دور زدن برنامه استثنا کردن", en: "split tunneling split tunnel splittunnel exclude app bypass app banking per app"}
+app/Routing-in-Hiddify-app: {fa: "سایت‌های ایرانی سایت های ایرانی سایت ایرانی باز نشدن سایت دولتی تبلیغات حذف تبلیغات بلاک تبلیغ بستن سایت اسپلیت تونل", en: "split tunneling split routing block ads adblock block site iranian sites bypass domestic rules"}
+app/Share-your-connection: {fa: "هات اسپات هات‌اسپات اشتراک اینترنت اشتراک‌گذاری اینترنت پخش وای‌فای", en: "hotspot tethering lan sharing share vpn wifi local proxy"}
+app/Router-mode-on-Linux: {fa: "روتر مودم کل خانه", en: "router gateway whole network"}
+app/How-to-Enable-Free-Internet-Access-for-Clients-Behind-an-OpenWrt-Router-Using-HiddifyCli: {fa: "روتر مودم میکروتیک", en: "router modem openwrt"}
+app/Hiddify-on-Android-TV: {fa: "تلویزیون تی‌وی تلویزیون هوشمند تی وی باکس", en: "tv android tv smart tv box google tv"}
+app/Kill-switch-in-Hiddify-app: {fa: "کیل سوییچ قطع اینترنت قطع شدن VPN", en: "kill switch block internet"}
+app/Leak-test-in-Hiddify-app: {fa: "نشت DNS هوش مصنوعی ChatGPT Gemini چت بات باز نشدن سرویس اینستاگرام", en: "dns leak webrtc leak chatgpt gemini ai spotify service check"}
+app/DNS-tunnels-in-Hiddify-app: {fa: "اینترنت ملی قطعی اینترنت قطع کامل اینترنت نت ملی خاموشی", en: "internet shutdown blackout national internet dnstt slowdns"}
+app/Test-your-network-in-Hiddify-app: {fa: "اینترنت ملی قطعی اینترنت فیلترینگ فیلترنت چی کار میکنه الان", en: "blocked internet censorship test which protocol works shutdown"}
+app/Chain-Extra-security-and-Proxy-unblocker: {fa: "سایفون آی‌پی ثابت آی پی زنجیره دو پروکسی", en: "psiphon static ip double vpn multi hop chain proxy"}
+app/How-to-use-WARP-on-Hiddify-App: {fa: "وارپ", en: "warp"}
+app/DNS-and-TLS-tricks-in-Hiddify-app: {fa: "فرگمنت فرگمنتیشن فراگمنت تغییر DNS", en: "fragment fragmentation change dns sni spoof"}
+app/Lock-and-disguise-configs-in-Hiddify-app: {fa: "مخفی کردن کانفیگ رمزگذاری کانفیگ رمزنگاری محدودیت دستگاه محدودیت تعداد دستگاه", en: "encrypt encrypted config hide config hwid device limit obfuscation password"}
+app/Edit-a-profile-in-Hiddify-app: {fa: "اضافه کردن کانفیگ دستی حذف کانفیگ تکراری", en: "add proxy edit config remove duplicates manual config"}
+app/Server-flags-in-Hiddify-app: {fa: "پرچم کشور لوکیشن پرچم اشتباه", en: "flag country location wrong flag"}
+app/Hiddify-app-on-desktop: {fa: "ویندوز مک لینوکس کامپیوتر لپ‌تاپ شورتکات", en: "windows mac macos linux pc desktop shortcut hotkey system proxy tun"}
+app/Settings-of-Hiddify-app: {fa: "باتری تنظیمات برنامه", en: "settings options preferences"}
+app/Import-export-settings-and-edit-profile: {fa: "بکاپ تنظیمات اپ انتقال تنظیمات", en: "backup app settings export import"}
+app/Logs-and-reporting-a-problem: {fa: "لاگ گزارش خطا گزارش باگ", en: "log logs bug report"}
+app/Big-subscriptions-in-Hiddify-app: {fa: "باتری زیاد مصرف میکنه کانفیگ زیاد هنگ کردن اپ", en: "many configs too many servers slow app"}
