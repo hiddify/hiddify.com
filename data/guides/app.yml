@@ -77,6 +77,12 @@ categories:
           - path: app/Lock-and-disguise-configs-in-Hiddify-app
             fa: قفل و پنهان کردن کانفیگ
             en: Lock and disguise configs
+          - path: app/Settings-of-Hiddify-app
+            fa: همهٔ تنظیمات اپ
+            en: All settings of the app
+          - path: app/Test-your-network-in-Hiddify-app
+            fa: بررسی شبکه و فیلترینگ
+            en: Test your network
           - path: app/Import-export-settings-and-edit-profile
             fa: ورود و خروج تنظیمات و ویرایش پروفایل
             en: "Import, export settings and edit a profile"

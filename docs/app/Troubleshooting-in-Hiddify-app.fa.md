@@ -96,6 +96,7 @@ description: "پیام‌ها و بررسی‌های اپ هیدیفای چه م
 
 ## مقاله‌های مرتبط
 
+- [بررسی شبکه: چه چیزی بسته است؟](Test-your-network-in-Hiddify-app.md)
 - [گزارش‌ها و ارسال گزارش مشکل](Logs-and-reporting-a-problem.md)
 - [زنجیره، امنیت بیشتر و رفع فیلتر پروکسی](Chain-Extra-security-and-Proxy-unblocker.md)
 - [اپ هیدیفای چطور سرور انتخاب می‌کند](Default-proxy-and-Balancer-in-Hiddify-app.md)

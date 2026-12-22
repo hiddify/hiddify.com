@@ -82,6 +82,7 @@ description: "آزمون نشتی اپ هیدیفای نشان می‌دهد س�
 
 ## مقاله‌های مرتبط
 
+- [بررسی شبکه: چه چیزی بسته است؟](Test-your-network-in-Hiddify-app.md)
 - [کیل‌سوییچ: هیچ ترافیکی بیرون از VPN نمی‌رود](Kill-switch-in-Hiddify-app.md)
 - [تنظیمات DNS و ترفندهای TLS](DNS-and-TLS-tricks-in-Hiddify-app.md)
 - [مسیریابی در اپ هیدیفای](Routing-in-Hiddify-app.md)

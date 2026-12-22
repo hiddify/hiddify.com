@@ -97,6 +97,7 @@ description: "تونل DNS چیست، کِی به کارتان می‌آید، �
 
 ## مقاله‌های مرتبط
 
+- [بررسی شبکه: چه چیزی بسته است؟](Test-your-network-in-Hiddify-app.md)
 - [تونل‌های DNS در هیدیفای (بلاگ)](/fa/blog/2026/03/05/dns-tunnels/)
 - [ورود و خروج تنظیمات و ویرایش پروفایل](Import-export-settings-and-edit-profile.md)
 - [DNS و ترفندهای TLS](DNS-and-TLS-tricks-in-Hiddify-app.md)

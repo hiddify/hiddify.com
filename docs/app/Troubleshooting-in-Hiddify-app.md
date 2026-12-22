@@ -96,6 +96,7 @@ Send a report from **Settings → About → Report a problem**, ideally with det
 
 ## Related articles
 
+- [Test your network: what is blocked?](Test-your-network-in-Hiddify-app.md)
 - [Logs and reporting a problem](Logs-and-reporting-a-problem.md)
 - [Chain, Extra security and Proxy unblocker](Chain-Extra-security-and-Proxy-unblocker.md)
 - [How the Hiddify app picks a server](Default-proxy-and-Balancer-in-Hiddify-app.md)

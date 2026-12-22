@@ -50,6 +50,9 @@ manager/configuration-and-advanced-settings/How-to-backup-and-restore-panel-on-H
 manager/configuration-and-advanced-settings/Domain-certificates-on-HiddifyManager: {fa: "گرفتن گواهی دامنه و رفع خطاهایش", en: "Get domain certificates and fix their errors"}
 manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly: {fa: "گشتی در کل پنل و تنظیمات اولیه", en: "A tour of the whole panel and the first setup"}
 manager/configuration-and-advanced-settings/How-to-connect-and-troubleshoot-via-SSH: {fa: "منوی هیدیفای‌منیجر روی سرور", en: "The Hiddify Manager menu on the server"}
+manager/configuration-and-advanced-settings/Which-protocol-to-turn-on-in-HiddifyManager: {fa: "انتخاب پروتکل بر اساس شرایط شما", en: "Choose a protocol for your situation"}
+manager/configuration-and-advanced-settings/The-user-page-on-HiddifyManager: {fa: "کاربر چه می‌بیند و چطور وصل می‌شود", en: "What users see and how they connect"}
+manager/installation-and-setup/Upgrade-from-version-12-to-14-of-HiddifyManager: {fa: "ارتقای امن از نسخه‌های قدیمی", en: "A safe upgrade from old versions"}
 manager/configuration-and-advanced-settings/Manage-many-users-on-HiddifyManager: {fa: "ساخت، تمدید و مرتب کردن گروهی کاربران", en: "Create, renew and sort users in groups"}
 manager/configuration-and-advanced-settings/How-to-set-up-Telegram-proxy-on-Hiddify: {fa: "پروکسی تلگرام برای کاربران", en: "A Telegram proxy for your users"}
 manager/configuration-and-advanced-settings/How-to-set-up-and-use-Telegram-bot-on-Hiddify-panel: {fa: "اعلان، پشتیبان و پیام به کاربران با ربات تلگرام", en: "Alerts, backups and user messages with a Telegram bot"}
@@ -113,6 +116,8 @@ manager/installation-and-setup/Quick-installation-on-Vultr-Servers: {fa: "نصب
 manager/installation-and-setup/guide: {fa: "نصب هیدیفای‌منیجر با یک دستور", en: "Install Hiddify Manager with one command"}
 app/Edit-a-profile-in-Hiddify-app: {fa: "افزودن، ویرایش، پاک‌سازی و فیلتر پروکسی‌ها", en: "Add, edit, clean up and filter proxies"}
 app/Lock-and-disguise-configs-in-Hiddify-app: {fa: "کانفیگی که فقط اپ هیدیفای بازش می‌کند", en: "A config only the Hiddify app can open"}
+app/Settings-of-Hiddify-app: {fa: "هر گزینهٔ تنظیمات اپ چه کاری می‌کند", en: "What every setting of the app does"}
+app/Test-your-network-in-Hiddify-app: {fa: "اینترنت شما چه چیزی را می‌بندد؟", en: "What does your internet block?"}
 app/Kill-switch-in-Hiddify-app: {fa: "اگر VPN قطع شود، هیچ ترافیکی مستقیم بیرون نمی‌رود", en: "If the VPN drops, no traffic goes out directly"}
 app/Leak-test-in-Hiddify-app: {fa: "سایت‌ها چه می‌بینند، و ChatGPT و Gemini با این سرور کار می‌کنند؟", en: "What sites see, and do ChatGPT and Gemini work with this server?"}
 app/Server-flags-in-Hiddify-app: {fa: "پرچم، نشان شرکت و تیک سبز کنار سرورها", en: "The flag, company badge and green check beside servers"}

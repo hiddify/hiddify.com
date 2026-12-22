@@ -82,6 +82,7 @@ Many services don't work for some countries or for datacenter addresses. The **S
 
 ## Related articles
 
+- [Test your network: what is blocked?](Test-your-network-in-Hiddify-app.md)
 - [Kill switch: no traffic leaves outside the VPN](Kill-switch-in-Hiddify-app.md)
 - [DNS settings and TLS tricks](DNS-and-TLS-tricks-in-Hiddify-app.md)
 - [Routing in the Hiddify app](Routing-in-Hiddify-app.md)

@@ -156,7 +156,7 @@ Leave `Extra security` and `Proxy unblocker` on `Off` unless you need them. You 
 
 ## Settings
 
-Tap `Settings` at the bottom of the screen. The settings are grouped into `General`, `Device info`, `Chain`, `Kill switch`, `Auto select`, `Routing`, `DNS`, `Inbound`, `TLS tricks` and `Advanced`; on phones `Logs` and `About` are here too (version 5 has fewer groups). Leave everything except `General` at the defaults unless your provider tells you to change it.
+Tap `Settings` at the bottom of the screen. The settings are grouped into `General`, `Device info`, `Chain`, `Kill switch`, `Auto select`, `Routing`, `DNS`, `Inbound`, `TLS tricks` and `Advanced`; on phones `Logs` and `About` are here too (version 5 has fewer groups). Each one is explained in [All settings of the app](Settings-of-Hiddify-app.md). Leave everything except `General` at the defaults unless your provider tells you to change it.
 
 <img width=260 alt="Settings" src="/assets/app-use/en-settings.webp" style="display:block;margin:0 auto">
 

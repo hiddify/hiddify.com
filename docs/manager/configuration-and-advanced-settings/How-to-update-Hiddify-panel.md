@@ -8,7 +8,7 @@ weight: -90
 
 
 # How to update HiddifyManager
-There are 2 ways to update the panel.
+There are 2 ways to update the panel. If you have **version 12 or older**, first read [Upgrade from version 12 or older](/manager/installation-and-setup/Upgrade-from-version-12-to-14-of-HiddifyManager/).
 
 ## Update through admin panel
 In the panel sidebar, under **Settings**, click **Actions**. On the **Apply & Status** page, click **Update** in the **Update Hiddify** card.

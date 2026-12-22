@@ -92,6 +92,7 @@ For a profile you have already added:
 
 ## Related articles
 
+- [Test your network: what is blocked?](Test-your-network-in-Hiddify-app.md)
 - [DNS tunnels in Hiddify (blog)](/blog/2026/03/05/dns-tunnels/)
 - [Import, export settings and edit a profile](Import-export-settings-and-edit-profile.md)
 - [DNS and TLS tricks](DNS-and-TLS-tricks-in-Hiddify-app.md)

@@ -94,7 +94,7 @@ Click **Add user** to open the **New user** window:
 
 The Users page lists everyone with their usage, expiry date and last connection. Use the search box and the filters (Online, Active, Expiring soon, Low on data, …) to find users. To create many users at once, or change a group of them together, see [Manage many users](Manage-many-users-on-HiddifyManager.md).
 
-Each user has their own **user page**. Open it with the QR code button in the user's row, which shows the user's link. On the user page the user sees the remaining traffic and time and a big connect button. Tapping it opens **Configure Your VPN**, where the user picks an app or uses **Copy Link**. The menu of the user page also has **All Configs**, with every config of the user.
+Each user has their own **[user page](The-user-page-on-HiddifyManager.md)**. Open it with the QR code button in the user's row, which shows the user's link. On the user page the user sees the remaining traffic and time and a big connect button. Tapping it opens **Configure Your VPN**, where the user picks an app or uses **Copy Link**. The menu of the user page also has **All Configs**, with every config of the user.
 
 <img width=720 alt="User page" src="/assets/manager/How-to-configure-Hiddify-panel-properly/en-user-home-desk.webp" style="display:block;margin:0 auto">
 
@@ -272,6 +272,8 @@ Open **Protocols** to turn protocols, transports and TLS tricks on or off for th
 Further down the same page, the transports:
 
 ![Protocols and transports](/assets/manager/How-to-configure-Hiddify-panel-properly/en-protocols-transports.webp)
+
+Not sure what to choose? See [Which protocol should I turn on?](Which-protocol-to-turn-on-in-HiddifyManager.md)
 
 Note: plain HTTP connections are not encrypted. TLS connections are encrypted.
 

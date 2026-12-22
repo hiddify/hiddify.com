@@ -50,6 +50,9 @@ categories:
           - path: manager/installation-and-setup/Cloud-init-installation
             fa: نصب خودکار از پنل دیتاسنتر (Cloud-init)
             en: Automatic install from the data center (Cloud-init)
+          - path: manager/installation-and-setup/Upgrade-from-version-12-to-14-of-HiddifyManager
+            fa: ارتقا از نسخهٔ ۱۲ یا قدیمی‌تر
+            en: Upgrade from version 12 or older
           - path: manager/installation-and-setup/How-to-install-HiddifManager-Version-8
             fa: نصب نسخه ۸
             en: Install version 8
@@ -98,6 +101,12 @@ categories:
           - path: manager/configuration-and-advanced-settings/How-to-connect-and-troubleshoot-via-SSH
             fa: منوی هیدیفای‌منیجر در SSH
             en: The Hiddify Manager menu over SSH
+          - path: manager/configuration-and-advanced-settings/Which-protocol-to-turn-on-in-HiddifyManager
+            fa: کدام پروتکل را روشن کنم؟
+            en: Which protocol should I turn on?
+          - path: manager/configuration-and-advanced-settings/The-user-page-on-HiddifyManager
+            fa: صفحهٔ کاربر
+            en: The user page
           - path: manager/configuration-and-advanced-settings/Manage-many-users-on-HiddifyManager
             fa: مدیریت تعداد زیاد کاربر
             en: Manage many users
