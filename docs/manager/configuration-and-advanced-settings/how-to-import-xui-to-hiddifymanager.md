@@ -19,6 +19,15 @@ If you are moving from an X-UI panel (or a panel based on it, such as 3X-UI), Hi
 
 Inbounds, ports and other settings are not imported, because the two panels work differently. After the import, your users need their **new** Hiddify Manager links (their user page or subscription link).
 
+## Coming from Marzban? { #marzban }
+
+Hiddify Manager has no tool to import from a **Marzban** panel, and the steps on this page work only for X-UI. Create the users again:
+
+- **Users with the same plan:** [create them all at once](/manager/configuration-and-advanced-settings/Manage-many-users-on-HiddifyManager/#create-many), one time for each plan.
+- **A user in the middle of a plan:** add them on their own, with the data and days they have left.
+
+Marzban links do not work with the new panel, so send each user their new link. Keep the Marzban server running until everyone has theirs.
+
 ## Steps
 
 1. **Get the X-UI database.** On the X-UI server it is usually `/etc/x-ui/x-ui.db`. Copy it to your Hiddify Manager server, for example into `/tmp/`. See [How to transfer files between a server and a computer](/manager/basic-concepts-and-troubleshooting/How-to-transfer-files-between-a-server-and-a-computer/).
