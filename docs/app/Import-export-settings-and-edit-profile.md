@@ -42,7 +42,7 @@ On the Home page, tap the profile card (or **View all profiles**), then **⋮** 
 
 - **Pin**: keeps it at the top of the list.
 - **Update**: downloads the latest servers of the subscription now.
-- **Share** (1): as a QR code or subscription link, the full configuration (JSON, your settings included), or **Send to TV** (see [Hiddify on Android TV](Hiddify-on-Android-TV.md)).
+- **Share** (1): as a QR code or subscription link, the full configuration (JSON, your settings included), or **Send to another device** (**Send to TV** in version 5; see [Hiddify on Android TV](Hiddify-on-Android-TV.md)). Version 6 can also [lock and disguise it](Lock-and-disguise-configs-in-Hiddify-app.md).
 - **Edit** (2): opens the profile page below.
 - **Delete**: removes it (you can't undo this).
 
@@ -52,13 +52,13 @@ On the Home page, tap the profile card (or **View all profiles**), then **⋮** 
 2. **URL**: the subscription link the profile updates from.
 3. **Turn off auto update**: stops automatic updates of this profile.
 4. **Auto update interval**: how often it updates (for example every 12 hours).
-5. **Config Editor**: the profile's configuration, as a **tree** or as **text**, with search. Change it only if you know the config format; a wrong edit can stop the profile from connecting.
+5. **The proxies of the profile**: in version 6, a list you can edit with forms, clean up and filter: see [Edit a profile and its proxies](Edit-a-profile-in-Hiddify-app.md). In version 5 it is the **Config Editor**: the configuration as a **tree** or as **text**. A wrong edit can stop the profile from connecting.
 
 Tap **Save** at the top to keep your changes.
 
 On computers, the profile page also has **Administrator permission** (**Ask each time**, **Always use administrator permission** or **Always continue without administrator permission**): see [Hiddify on desktop](Hiddify-app-on-desktop.md).
 
-The profiles list (Home → profile card) also has **Sort** (alphabetically or by last update) and **Update subscriptions** (all at once). Subscriptions that have expired, ran out of traffic or keep failing to update can be removed together with **Remove inactive subscriptions**.
+The profiles list (Home → profile card) also has **Sort** (alphabetically, by last update or, in version 6, in your own order) and **Update subscriptions** (all at once). Subscriptions that have expired, ran out of traffic or keep failing to update can be removed together with **Remove inactive subscriptions**.
 
 ## Related articles
 

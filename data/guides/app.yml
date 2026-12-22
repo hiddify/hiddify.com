@@ -71,6 +71,12 @@ categories:
           - path: app/DNS-and-TLS-tricks-in-Hiddify-app
             fa: DNS و ترفندهای TLS
             en: DNS and TLS tricks
+          - path: app/Edit-a-profile-in-Hiddify-app
+            fa: ویرایش پروفایل و پروکسی‌ها
+            en: Edit a profile and its proxies
+          - path: app/Lock-and-disguise-configs-in-Hiddify-app
+            fa: قفل و پنهان کردن کانفیگ
+            en: Lock and disguise configs
           - path: app/Import-export-settings-and-edit-profile
             fa: ورود و خروج تنظیمات و ویرایش پروفایل
             en: "Import, export settings and edit a profile"

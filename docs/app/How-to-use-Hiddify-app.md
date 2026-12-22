@@ -116,7 +116,7 @@ If it stays on `Connecting...` or shows an error, try another server on the `Pro
 
     <img width=260 alt="The menu of a profile" src="/assets/app-use/en-profile-menu.webp" style="display:block;margin:0 auto">
 
-- **Share a profile**: `Share` shows a QR code that another phone can scan with Hiddify, the subscription link to copy, and `Send to TV` to send the profile to Hiddify on an Android TV.
+- **Share a profile**: `Share` shows a QR code that another phone can scan with Hiddify, the subscription link to copy, and `Send to another device` (`Send to TV` in version 5) to send the profile to Hiddify on an Android TV or, from version 6.1, a computer. To send it so that only the Hiddify app can read it, see [Lock and disguise configs](Lock-and-disguise-configs-in-Hiddify-app.md).
 
 ## Check and choose a server (Proxies)
 
