@@ -139,11 +139,91 @@ This page lists every value a template can use.
 
 A template can also output `SKIP` (or call `skip()`) to leave a proxy out when a condition is not met, for example when a user has no address in their extra parameters.
 
+## Examples: customising for one user or the whole server { #examples }
+
+Before you turn to templates, check whether the panel already has an option for it. Three common jobs all do:
+
+<div class="hi-grid c3">
+<div class="hi-opt"><div class="tx"><b>An extra subscription or config for one user</b><span>The user's window › <b>Advanced</b> › <b>Additional Configs</b> (below)</span></div></div>
+<div class="hi-opt"><div class="tx"><b>A separate outbound for one user (for example WARP)</b><span>The user's window › <b>Preferred Outbound</b>. <a href="../How-to-use-Outbounds-on-HiddifyManager/#per-user">Outbounds guide</a></span></div></div>
+<div class="hi-opt"><div class="tx"><b>The whole server out through a SOCKS proxy</b><span><b>Outbounds</b> › <b>Add outbound</b> › Socks, and make it the default. <a href="../How-to-use-Outbounds-on-HiddifyManager/#add-an-outbound">Outbounds guide</a></span></div></div>
+</div>
+
+### An extra subscription or config for one user { #user-additional-configs }
+
+Edit the user, open **Advanced**, and in **Additional Configs** add one of these:
+
+<img width=600 alt="Additional Configs in the user's window" src="/assets/manager/How-to-use-the-Proxy-Editor-in-HiddifyManager/en-user-additional-configs.webp" style="display:block;margin:0 auto">
+
+- **Add Subscription:** the address of another subscription link (for example from another panel or server). The panel fetches it for this user and adds its configs to the user's subscription.
+- **Add Offline Config:** paste a config itself, for example a `vless://…` link or a JSON or YAML config.
+- For each row, pick the **app format**: **Auto (All Formats)**, **Hiddify / Sing-Box**, **XRay**, **Clash** or **Share Links**. A row is only added to subscriptions in that format.
+
+If the second link is broken or doesn't answer, it is just left out; the user's own subscription keeps working. To add a config to **all** the users of an admin, use [Configs for My Users](My-account-and-admin-security-in-HiddifyManager.md#configs-for-my-users) in **My Account**; the users get those next to their own.
+
+The built-in **User Configs** proxy does this, and it is on by default; leave its templates as they are.
+
+### With templates: the user's extra params { #extra-params }
+
+For jobs with no ready option, every user has an **Extra Params (JSON)** field under **Advanced**. Every key you write there is available in templates as:
+
+```jinja
+ctx.user.extra.<key name>
+```
+
+A user without that key gets an empty value, so a simple `if` applies the change only to users who have it. In templates that build all users at once (such as the server-side ones), loop over `ctx.users` and read `u.extra.<key name>`.
+
+**Example: a routing rule from a key.** If a user's extra params say `{"outbound": "WARP"}`, this rule sends all their traffic to the outbound with that tag. Open the server's routing template in **Templates**, tick **Override**, and put the rule in the `rules` list, after the DNS rules and before the country rules and the last rule (rules are checked in order):
+
+| Core | Template |
+|---|---|
+| Xray | `xray/server/base/route` |
+| Hiddify core (sing-box) | `hiddify-core/server/base/route` |
+
+=== "Xray"
+
+    ```jinja
+    {% for u in ctx.users if u.extra.outbound %}
+    {"type": "field", "user": ["{{ u.uuid }}"], "outboundTag": "{{ u.extra.outbound }}"},
+    {% endfor %}
+    ```
+
+=== "Hiddify core (sing-box)"
+
+    ```jinja
+    {% for u in ctx.users if u.extra.outbound %}
+    {"auth_user": ["{{ u.uuid }}"], "outbound": "{{ u.extra.outbound }}"},
+    {% endfor %}
+    ```
+
+The `outbound` value must be **exactly** the tag of one of the server's outbounds (case matters): for example `freedom` or `direct` (direct internet), `WARP` and `blackhole` (in sing-box: `block`). For a plain outbound, **Preferred Outbound** is easier; this way helps when you want another condition too.
+
+### The `download` function { #download }
+
+Templates fetch one or more addresses with `download` (what **Additional Config** and **Additional Configs** do behind the scenes):
+
+```jinja
+{% set configs = download("txt", "1h", "https://example.com/sub/" ~ ctx.user.uuid) %}
+{% for conf in configs if conf %}
+{{ conf }}
+{% endfor %}
+```
+
+- **Type:** `txt`, `json` or `yaml`. For plain share links, the address must return plain text (one config per line).
+- **Cache time:** such as `1h`, `30m` or `90s`; `0` fetches it again every time.
+- You can give several addresses; the result is a list in the same order. An address that fails gives `None` and is skipped by `if conf`.
+- The request carries the user's own app User-Agent, so the other server returns the format the user's app expects.
+
+### If something doesn't work { #troubleshooting }
+
+- On a proxy or base config page, press **Validate** to see a template or JSON error.
+- In **Actions › Logs**, check the Xray or Hiddify core log.
+- To bring a built-in template back, untick **Override**.
+
 ## Good to know
 
 - Use the **Config Tester** (**Tools › Config Tester**) after a change: it connects through every config of a subscription and shows which ones work. See [Panel tools](How-to-use-the-panel-tools-in-HiddifyManager.md#config-tester).
 - **Reset all to defaults** on the Proxies page, or **Reset to catalog default** on one proxy, undoes your changes when something goes wrong.
-- More examples (a subscription for one user, one user through WARP, the whole server through a SOCKS proxy) are in [help_customize_proxies](https://github.com/hiddify/Hiddify-Manager/blob/main/docs/help_customize_proxies.md) (Persian).
 
 ## Related articles
 

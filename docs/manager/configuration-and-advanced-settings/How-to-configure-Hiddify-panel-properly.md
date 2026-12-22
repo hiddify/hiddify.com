@@ -108,6 +108,8 @@ You can give users access in three ways:
 
 For help connecting client apps, see the client tutorials on the [HiddifyManager tutorials page](/manager/).
 
+In the **Advanced** part of the user's window you can also add another subscription link or config to that user's subscription only: [Additional Configs](How-to-use-the-Proxy-Editor-in-HiddifyManager.md#user-additional-configs).
+
 ## Admins
 
 Here you create accounts for other people who help you manage the panel. Click **Add admin** and fill in the form. The admins are shown as a tree: each admin's limits cover their own users and everyone below them. Each admin has an **Admin link** button.

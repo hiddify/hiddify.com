@@ -49,7 +49,7 @@ When you add or edit an outbound, the **What goes through it** part has four lis
 
 The default outbound needs no lists: it already gets everything else. Its lists are used again if you move it up.
 
-## Add an outbound
+## Add an outbound { #add-an-outbound }
 
 1. Click **Add outbound** and choose a type.
 
@@ -85,7 +85,7 @@ The WARP settings under **Settings → WARP** still work and follow this page:
 
 More about WARP: [how to activate WARP](How-to-activate-WARP-on-the-Hiddify-panel.md).
 
-## A different outbound for some users or admins
+## A different outbound for some users or admins { #per-user }
 
 - **For one user**: in the user's window, **Preferred outbound** sends all of that user's traffic through one outbound. **Automatic** follows the order on this page.
 - **For an admin and their users**: in the admin's window, **Default outbound** sets where that admin's users (and their sub-admins' users) leave through, unless a user chooses another.
