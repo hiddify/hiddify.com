@@ -94,6 +94,14 @@ This is the safe way to see what your changes do. Nothing is saved or applied.
 4. The result: success, or warnings and errors. Click an error to see the template line that caused it.
 5. **Render context:** what it was built with. Below it, every server and client config, and the **Warnings**. A `skipped (SKIP)` warning is normal: that proxy does not apply to this domain or app.
 
+### Move a proxy to another panel { #export-import }
+
+On the page of a proxy, click **Export** to download it as a file, together with its templates. On the other panel, open or create a proxy and click **Import**. Base configs have the same two buttons.
+
+- If you only want to share your own changes, leave the built-in templates out of the file.
+- Import a file only from someone you trust: it changes the config of your server. Check the result with [Generate all configs](#generate-all-configs) before you apply it.
+- A built-in proxy has **Import** only after you turn on **Override**.
+
 ## Base Configs
 
 <img width=800 alt="Base Configs" src="/assets/manager/How-to-use-the-Proxy-Editor-in-HiddifyManager/en-bc-list.webp" style="display:block;margin:0 auto">

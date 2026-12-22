@@ -141,6 +141,9 @@ weight: -40
 | توقف | `docker compose down` |
 | اجرای دوباره بعد از توقف | `docker compose up -d` |
 
+!!! tip "با دستور به‌روز کنید، نه از داخل پنل"
+    در داکر، دکمهٔ **به‌روزرسانی** و **به‌روزرسانی خودکار** پنل خاموش است. از دستور به‌روزرسانی در جدول بالا استفاده کنید.
+
 ??? note "دیتابیس یا Redis جداگانه (پیشرفته)"
     اگر می‌خواهید هیدیفای‌منیجر به یک سرور MySQL/MariaDB یا Redis جداگانه وصل شود، به‌جای کانتینرهای داخلی، از فایل `docker-compose.external-db.yml` استفاده کنید. راهنمای آن در [EXTERNAL_DATABASE.md](https://github.com/hiddify/Hiddify-Manager/blob/beta/docs/EXTERNAL_DATABASE.md) است.
 

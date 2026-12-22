@@ -156,6 +156,8 @@ It applies the appropriate settings for each country according to the filtering 
 
 Type: a choice · After saving: needs **Reinstall**
 
+It also sets the server's clock to that country's time zone (Iran's for “Others”).
+
 Choices: Iran, China, Russia, Others
 
 ### 🪪 Default User Agent { #default_useragent_string }

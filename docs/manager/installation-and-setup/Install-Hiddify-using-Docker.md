@@ -141,6 +141,9 @@ If you lose your admin link, run the `hiddify admin` command inside the containe
 | Stop | `docker compose down` |
 | Start again after stopping | `docker compose up -d` |
 
+!!! tip "Update with the command, not from the panel"
+    In Docker, the **Update** button and **Auto Update** of the panel are off. Use the update command in the table above.
+
 ??? note "A separate database or Redis (advanced)"
     To connect HiddifyManager to your own MySQL/MariaDB or Redis server instead of the built-in containers, use the `docker-compose.external-db.yml` file. It is explained in [EXTERNAL_DATABASE.md](https://github.com/hiddify/Hiddify-Manager/blob/beta/docs/EXTERNAL_DATABASE.md).
 

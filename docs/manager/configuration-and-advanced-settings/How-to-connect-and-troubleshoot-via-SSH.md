@@ -206,6 +206,29 @@ Removes Hiddify Manager **and its database** completely. All users and settings 
 
 > If this does not work for any reason, you can **Rebuild** the server from your provider's control panel. This deletes all data on the server.
 
+## All commands { #commands }
+
+You can run these directly, without opening the menu:
+
+| Command | What it does |
+|---|---|
+| `hiddify` | Opens the menu |
+| `hiddify status` | Shows whether the services are running |
+| `hiddify admin` | Shows the admin links |
+| `hiddify reset-password` | Resets the owner's password |
+| `hiddify apply` | Applies the panel's configs to the server |
+| `hiddify restart` | Restarts the services |
+| `hiddify start` / `hiddify stop` | Starts / stops all services |
+| `hiddify sync-configs` | Builds the server configs from the panel again |
+| `hiddify upgrade release` | Updates to the latest stable version (`beta` for the beta) |
+| `hiddify install` | Installs again over the current one; your data stays |
+| `hiddify uninstall` | Removes HiddifyManager |
+
+Add `--no-gui` to `install`, `apply` or `upgrade` for plain text output, for example in a script.
+
+!!! note "After a reboot"
+    Each time the server starts, HiddifyManager sets itself up again from the panel's settings, so the services may take a few minutes. Files you changed by hand can go back to what they were: make lasting changes in the panel. The log is `/opt/hiddify-manager/data/log/reboot.log`.
+
 ## Related articles
 
 - [Every part and setting of the panel](/manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly/)

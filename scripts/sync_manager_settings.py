@@ -49,6 +49,7 @@ T = {
         "companion": "Set inside the editor of [{owner}](#{key}).",
         "notes": {
             "parent_panel": "Shown only on a node: a panel that is linked to a parent panel.",
+            "country": "It also sets the server's clock to that country's time zone (Iran's for “Others”).",
             "dns_server": "It does not change the DNS of the server's operating system: see [How to set DNS server](/manager/basic-concepts-and-troubleshooting/How-to-set-DNS-server/#system-dns).",
         },
         # wrong sentences in the panel's own help text (the DNS one becomes true with Hiddify-Manager PR #5658)
@@ -78,6 +79,7 @@ T = {
         "companion": "داخل ویرایشگر [{owner}](#{key}) تنظیم می‌شود.",
         "notes": {
             "parent_panel": "فقط در پنل نود دیده می‌شود: پنلی که به یک پنل مرکزی وصل است.",
+            "country": "ساعت سرور را هم روی منطقهٔ زمانی همان کشور می‌گذارد (برای «سایر»، ساعت ایران).",
             "dns_server": "این تنظیم، DNS سیستم‌عامل سرور را عوض نمی‌کند: [آموزش تنظیم DNS سرور](/fa/manager/basic-concepts-and-troubleshooting/How-to-set-DNS-server/#system-dns) را ببینید.",
         },
         "drop": {"dns_server": " DNS سیستم‌عامل سرور هم همراه آن عوض می‌شود."},

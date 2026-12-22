@@ -85,6 +85,18 @@ If the result is `OK`, the IP is very likely clean.
 !!! note "The firewall and ping tests"
     HiddifyManager's firewall setting (**Settings** → **General Settings** → **🛡️ Firewall**) is off by default. Even when you turn it on, HiddifyManager still lets ping through, so ping tests keep working. If ping fails but the TCP test on port `443` works, someone may have blocked ping by hand on the server. Use the TCP test in that case. See [How to set up the firewall](/manager/basic-concepts-and-troubleshooting/How-to-setup-Firewall-on-Hiddify-panel/).
 
+### 3. IP Info in the panel { #ip-info }
+
+This one doesn't test filtering. It shows what public sources say about your server's IP, which matters when sites such as ChatGPT or Google refuse your users or ask for a captcha.
+
+In HiddifyManager 14.5, open the **Dashboard**, go to **Node Health** and click **IP Info** on the server. You see:
+
+- the country, city and company of the IP;
+- **Detection:** whether it is seen as a datacenter, VPN, Tor or home address;
+- **Behaviour & Threats:** whether it is on an abuse blocklist.
+
+*Datacenter* and *VPN* are normal for a server. If the IP is on an abuse blocklist, the previous owner probably misused it: ask your provider for another IP.
+
 ## How to fix it
 
 - **The IP is blocked:** ask your hosting provider for a new IP, or create a new server, and test again before you install anything.

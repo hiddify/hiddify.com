@@ -50,6 +50,14 @@ In the sidebar, under **Settings**, click **Backup**.
 In the **Restore** card, drop the backup file that you saved in the previous step, or click the box to choose it. Then choose which parts to restore: **Settings**, **Users** and **Domains**. For example, if you want to restore the entire panel, select all 3 options, click **Restore** and wait for the operation to finish. It takes a few minutes. If the backup comes from another panel, the admin link changes; the new links are shown when it finishes.
 
 
+!!! tip "Keep your old admin links working"
+    In the **Restore** card, open **Advanced** and turn on **Keep the backup owner's GUID**. The owner of the new panel then gets the ID from the backup, so the old admin links keep working. The admin link you are using right now changes.
+
+To go back to an earlier state of the **same** panel, you don't need a file: open the **From This Server** tab and choose one of the saved backups.
+
+!!! warning "If your panel has nodes"
+    After you move the main panel, open **Nodes** and check each one. If a node isn't connected, add it again as in [Multi-server with nodes](/manager/configuration-and-advanced-settings/Multi-server-with-nodes-on-HiddifyManager/). Don't delete the old server until every node is connected to the new one.
+
 ## Changing subdomain settings
 
 After the restore, your domains and subdomains still point to the **old server's** IP. Where you manage your domain's DNS, change the records to the **new server's** IP. Only the IP changes; keep the record name and everything else as it is.

@@ -8,7 +8,7 @@ weight: -120
 # How to set up Telegram proxy on HiddifyManager
 One of the good features of the HiddifyManager panel is providing a Telegram proxy. There are two kinds, explained below.
 
-- **MTProxy FakeTLS**: a Telegram MTProxy hidden as TLS (`tg://proxy` links). It needs a Direct or Relay domain.
+- **MTProxy FakeTLS**: a Telegram MTProxy hidden as TLS (`tg://proxy` links). It needs a Direct or Relay domain, and it must be [alone on that domain](/manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly/#domain-proxies).
 - **Telegram Web Proxy**: a Telegram proxy over HTTPS on every domain with a real certificate, CDN included (`tg://webproxy` links).
 
 ## Telegram proxy activation

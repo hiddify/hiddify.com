@@ -47,6 +47,11 @@ A passkey lets you sign in with your fingerprint, face or the screen lock of you
 
 Admins and agents (not super admins) can set a **Sign-in username**. Then they sign in with that username and their password, and the links they share carry no ID. It needs a strong password first. Super admins sign in with their admin link only.
 
+The username must be 6 to 64 characters: small English letters, numbers and `.` `_` `-`, starting with a letter or number.
+
+!!! note "Too many tries from your network"
+    After 10 failed sign-ins from one IP address, that address has to wait **15 minutes**. If you forgot the owner's password, reset it on the server with `hiddify reset-password`.
+
 ## Configs for my users { #configs-for-my-users }
 
 Use it to give all your users one more server, for example the subscription of another panel or a config you made yourself.
@@ -80,6 +85,11 @@ On the **Admins** page you add admins under you (they are created as agents). Ea
 - Their **Default outbound** and **Configs for this admin's users**: the same as on My account, for their branch.
 
 What you set there is what they see on their own **My account** page.
+
+You can also change where an admin sits in the tree with **Parent Admin** (their users and sub-admins stay with them).
+
+!!! warning "Deleting an admin"
+    When you delete an admin, all of their sub-admins are deleted too. Their **users are not deleted**: they move to you and keep working.
 
 !!! tip "Keep the panel safe"
     - Set a password, and add a passkey if you open the panel on a domain.

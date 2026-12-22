@@ -72,6 +72,8 @@ Your own account (password, passkeys, language and the defaults for your users) 
 
 The Dashboard shows traffic, users and server health at a glance: online users, today's, this week's and this month's usage, and charts of usage and users over time (7, 30, 90 or 180 days). If you use several servers (nodes), pick one in the node filter. Further down, **Config Health** tests every config from the server, and **Node Health** shows CPU, RAM and network for each node. See [Automatic config health checks](Automatic-config-health-checks-on-HiddifyManager.md).
 
+The **bell** at the top of every page tells you about problems: for example a domain without a valid certificate, configs that fail the health check, a node the panel can't reach, a server that still allows SSH sign-in with a password, or an outdated panel. Read each one and fix it; you can also dismiss it.
+
 <img alt="Dashboard" src="/assets/manager/How-to-configure-Hiddify-panel-properly/en-dashboard.webp" style="display:block;margin:0 auto">
 
 ## Users
@@ -237,6 +239,30 @@ If you have many users and want to give each group its own domain, read [How to 
 - **Reality TLS mode:** see [How to use Reality](/manager/configuration-and-advanced-settings/How-to-use-Reality-on-Hiddify/).
 - **Cloudflare workers:** see [How to set up and use Cloudflare workers](/manager/domain-worker-cdn-and-tunneling/How-to-set-up-and-use-Cloudflare-workers/).
 
+### Which proxies run on a domain { #domain-proxies }
+
+When you edit a domain, **Custom Proxies** decides which proxies work on it:
+
+- **Automatic:** every proxy that fits the domain. Keep this unless you have a reason to change it.
+- **Choose:** only the ones you tick, for example only the Telegram proxy on one domain.
+
+A proxy of the **SNI Gateway** group (such as Telegram FakeTLS) must be alone on its domain. **IP Based** and **L7 Gateway** proxies can be together.
+
+### Advanced options of a domain { #domain-advanced }
+
+Edit a domain and open **Advanced**. All of them are optional; the panel works well without them.
+
+<img width=640 alt="The Advanced options of a CDN domain" src="/assets/manager/How-to-configure-Hiddify-panel-properly/en-domain-advanced.webp" style="display:block;margin:0 auto">
+
+- **Domain Fronting** (CDN only): the apps show another site's name instead of your domain. That site must be on the same CDN.
+- **Gateway Ports:** the TLS and HTTP ports users connect to on this domain, instead of 443 and 80. Useful when an operator slows down port 443. Nothing else on the server may use the port; the panel checks it for you. Behind a CDN, use only a port that the CDN supports.
+- **Server Domain:** the Direct or Relay domain that this entry really connects to.
+- **Download Domain** (only for **XHTTP** proxies): downloads come from this domain and uploads go through the main one. This is harder to detect and often faster.
+- **Force Configs to Use These IPs / Domains:** the address the users' configs connect to, for example a clean Cloudflare IP for each operator. See [the format for operators](/manager/domain-worker-cdn-and-tunneling/How-to-use-desired-clean-IPs-based-on-a-specific-format/).
+- **Resolve IP:** puts the IP in the configs instead of the domain name. Useful where DNS is disrupted.
+- **ECH** (CDN only): hides the domain's name in the connection. First turn on **TLS ECH** in the panel's settings.
+- **Tricks** (CDN and worker): sends a [TLS fragment](/manager/basic-concepts-and-troubleshooting/How-the-TLS-Trick-works-and-its-usage/) to the users of this domain.
+
 ## Proxies and protocols
 
 Open **Protocols** to turn protocols, transports and TLS tricks on or off for the whole panel. Tap a card to switch it, then save. The cards are grouped into **Protocols**, **Transports**, **Security & tricks** and **Other**, and each group has **Enable all** and **Disable all**. Each card's **Settings** link opens its settings. The same switches are also in **Settings → Proxies Settings**. The **Proxy Editor** lets advanced users edit each built-in proxy template.
@@ -308,6 +334,8 @@ Details: [How to back up and restore](/manager/configuration-and-advanced-settin
 Open **Actions** in the menu. The **Apply & Status** page lets you put changes into effect, update the server and see how everything is doing. Each card shows how long the action takes and when it last ran. Each action shows its log while it runs. You can leave the page; the action keeps running on the server. Below the cards are **Reset Cache**, **Public ports** and **Live connection test**.
 
 <img alt="Apply & Status page" src="/assets/manager/How-to-configure-Hiddify-panel-properly/en-actions.webp" style="display:block;margin:0 auto">
+
+**Live Connection Test** checks the connection that keeps the panel's pages up to date. Use it when pages don't update by themselves, especially behind a CDN. If the state is **Disconnected**, the panel still works, but asks the server for changes over normal requests. In **Server Push**, click **Start**: if not all the messages arrive, something on the way, such as a CDN or proxy, is holding them back.
 
 ### Check Status
 
