@@ -47,6 +47,11 @@ headless: true
           <img src="/instagram/img/reel/p/473081290.webp" alt="تازه می‌خوای هیدیفای رو شروع کنی؟ فقط چهار قدم" loading="lazy" decoding="async">
         </figure>
       </a>
+      <a href="https://www.youtube.com/watch?v=GgEy60H3p6o" target="_blank" class="post is-reel is-clip" title="سه تا سرور، سه تا پنل؟ 😵 یه پنل برای همه‌ی کشورها">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/474346962.webp" alt="سه تا سرور، سه تا پنل؟ 😵 یه پنل برای همه‌ی کشورها" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="/app/How-to-use-Hiddify-app/" class="post is-reel is-clip" data-full="Full guide on the site" title="شبِ یلدا… پشتِ هر پنجره، یه نفر وصله 🍉✨">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/476617245.webp" alt="شبِ یلدا… پشتِ هر پنجره، یه نفر وصله 🍉✨" loading="lazy" decoding="async">
