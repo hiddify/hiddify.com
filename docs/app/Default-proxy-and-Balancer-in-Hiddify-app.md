@@ -80,6 +80,17 @@ The app picks the server with the lowest "ping + twice its jitter". Servers are 
 
 The app scores servers by "ping + jitter" and moves only when another server is at least **30%** better, so a video is interrupted less while you watch.
 
+#### Highest speed { #highest-speed }
+
+*From version 6.1.* Low ping doesn't always mean fast downloads. With this goal, after each test the fastest servers really download 512 KB or more, one by one, and the app picks the one with the highest speed. Good for large downloads and high-quality video.
+
+!!! warning "It uses more data"
+    Every test downloads something from several servers. Don't use it on a small data plan.
+
+### Check servers with a real transfer { #real-transfer }
+
+*From version 6.1.* Some servers answer the ping but don't carry real traffic. When this switch is on, the fastest servers must also pass a small upload and download, and one that fails is used only when nothing else works. You choose the **Upload size** and **Download size**. It is off by default because it also uses a lot of data.
+
 ### How often the servers are tested { #test-interval }
 
 On the same page, set **Test servers every** from 1 to 60 minutes. The default is 10 minutes, and 1 minute for **Gaming**. More tests mean a quicker reaction when a server slows down, but a little more battery and data.

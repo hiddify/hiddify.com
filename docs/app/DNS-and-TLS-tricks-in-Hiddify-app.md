@@ -47,6 +47,16 @@ How these tricks work, and how to find good values: [How the TLS trick works](/m
 !!! info
     You can also send only some sites direct with the fragment trick: in a routing rule, choose **Direct with fragment**. That rule always cuts the first packet, with the **Fragment size** and **Fragment sleep** values above, even when **Turn on fragment** is off. See [Routing in the Hiddify app](Routing-in-Hiddify-app.md).
 
+### SNI spoof (experimental) { #sni-spoof }
+
+*From version 6.1.* Before the real connection starts, the app sends a fake packet with the name of another, unblocked site. Some filters then think you are opening that site. It works on some networks only.
+
+1. In **SNI spoof (experimental)**, type the name of a site that is open on your network. Empty means off.
+2. In **SNI spoof method**, choose how the fake packet is made. On Android only `fake-ttl` is offered, and it needs no root. On computers the other methods need administrator permission.
+3. If connections fail with `fake-ttl`, lower **SNI spoof TTL** (the default is 8).
+
+It is for proxies with normal TLS, not for REALITY. It is not available on iPhone and in the Mac App Store version. If it doesn't help, clear the name.
+
 ## Related articles
 
 - [How to use the Hiddify app](How-to-use-Hiddify-app.md): add a profile, connect, the basic settings

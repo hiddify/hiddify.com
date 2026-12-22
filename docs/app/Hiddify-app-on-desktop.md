@@ -50,6 +50,8 @@ The app puts an icon in the system tray (on Linux, in the top bar). Its menu has
 - **Dashboard** (Linux): opens the window.
 - **Connect** / **Disconnect**.
 - **Service mode**: switch between the modes.
+- **Profile** and **Proxy** (from version 6.1): switch to another profile or server without opening the window.
+- **Copy terminal proxy command** (from version 6.1): copies a command that makes programs in a terminal use Hiddify. Paste it in the terminal. In VPN mode you don't need it.
 - **Quit**: closes the app and disconnects.
 
 ## Start with your computer, and closing the window
@@ -59,6 +61,27 @@ In **Settings → General**:
 - **Start at login**: the app opens when you sign in to your computer.
 - **Start minimized**: it starts in the tray, without a window.
 - **When closing the window**: **Ask each time**, hide the app to the tray (it stays connected), or exit it. When asked (**Hide or exit the app?**), **Remember this choice** saves your answer.
+
+## Keyboard shortcuts { #shortcuts }
+
+*From version 6.1.* In **Settings → General → Keyboard shortcuts** you can set a shortcut that works in every program:
+
+- **Connect or disconnect**
+- **Switch to the next service mode**
+
+Click one and press the keys, for example `Ctrl+Alt+H`. If the app says **Could not register**, another program uses the same keys; choose others. On Linux with Wayland this may not be possible; there, set a shortcut for the command `HiddifyCli app toggle` in your desktop's own keyboard settings.
+
+## Control the app from a terminal { #terminal }
+
+*From version 6.1.* `HiddifyCli`, which is installed with the app, controls the running app. It is useful in scripts:
+
+| Command | What it does |
+|---|---|
+| `HiddifyCli app status` | Shows the state |
+| `HiddifyCli app connect` / `disconnect` / `toggle` | Connects, disconnects or switches |
+| `HiddifyCli app profiles` / `profile NAME` | Lists the profiles / switches to one |
+| `HiddifyCli app proxies` / `proxy NAME` | Lists the servers / switches to one |
+| `HiddifyCli app mode vpn` | Changes the mode (`vpn`, `system-proxy` or `proxy`) |
 
 ## Other settings only on computers
 

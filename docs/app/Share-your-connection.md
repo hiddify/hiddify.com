@@ -73,6 +73,17 @@ Under **Local network sharing**:
 !!! warning
     Keep a proxy secret while you share on a network you don't control (a café, an office). Anyone on that network could otherwise use your connection.
 
+### Limit who can use it { #limit-sharing }
+
+*From version 6.1.* Under **Local network sharing** you can also set:
+
+- **Allowed devices:** only these IP addresses can use the connection, for example `192.168.1.20`, or a range such as `192.168.1.0/24`. Empty means every device.
+- **Share only on these Wi-Fi networks** (Windows and Linux): sharing works only on the networks you name, separated by `;`. On a café's Wi-Fi it then stops by itself.
+
+### Keep some addresses out of the VPN { #excluded-ranges }
+
+*From version 6.1, in VPN mode.* With **Excluded ranges** on the same page, the addresses you list stay outside Hiddify. Use it if you also have another VPN, a company network or **Tailscale**, which has a ready button. It doesn't work while the [kill switch](Kill-switch-in-Hiddify-app.md) is on.
+
 ## Use the shared connection on another device
 
 1. Keep Hiddify connected on the sharing device, and put both devices on the same Wi-Fi.

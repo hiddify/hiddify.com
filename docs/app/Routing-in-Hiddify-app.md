@@ -65,6 +65,19 @@ Why is IPv6 off? IPv6 is the newer kind of internet address. Most proxy servers 
 - **On, IPv4 first** and **On, IPv6 first** use IPv6 only through a server that was tested and really carries it.
 - Your IPv6 traffic always stays inside the VPN; it never leaks around it.
 
+## Block QUIC { #block-quic }
+
+*From version 6; on by default.* QUIC is a newer way for browsers and apps to open sites, and it runs over UDP. Inside most proxies it is slow. With **Block QUIC** on, apps switch to the normal way (TCP) at once, and sites usually open faster.
+
+Turn it off only if an app or game doesn't work with it. A subscription can also turn it off for its own servers.
+
+## Two more options { #more-options }
+
+*From version 6.1.*
+
+- **GitHub proxy** (in the menu of the Routing page): the app downloads its lists and updates from GitHub. If GitHub is blocked for you, choose a proxy here. Without one, the app tries jsDelivr by itself.
+- **Connections with no app** (Android): some apps that you left out of the VPN can still send traffic through it on purpose, and find your server's IP that way. **Block** refuses such connections and **Bypass** sends them directly. If everything works, leave it **Off**.
+
 ## Built-in rules { #built-in-rules }
 
 Below the options is the list of rules. The app has four ready rules with a lock icon. Two are **on** from the start (**Bypass LAN** and **Sites in (your region)**); the other two are **off** until you switch them on:
@@ -149,6 +162,10 @@ Tap the ✓ at the top to save.
 !!! example "Example: send every `.ir` site direct"
     Add a rule, set **Outbound if match** to **Direct**, and under **Domain suffix** add `.ir`. (The built-in rule **Sites in Iran** already does this, and more.)
 
+### Which proxies: only some of your servers { #which-proxies }
+
+*From version 6.1.* A rule that sends traffic to the proxy can use only some of your servers. In the rule, open **Which proxies** and choose **Name contains**, **Name is** or **Regex**. For example, with `germany` the traffic of this rule goes only through servers that have *Germany* in their name. If no server matches, the main proxy is used.
+
 ### URLset: ready-made lists { #urlset }
 
 **URLset** is for long, ready-made lists of sites, such as every ad site or every Iranian site. It takes the **link of a list file**, not a site's address.
@@ -226,6 +243,16 @@ You can put several sites in one rule: add each one as a separate line.
     - The ✓ is grey when there is nothing new to save. If you changed something and the ✓ is still grey, go back and open the rule again to check that your values are there.
     - Rules are checked from top to bottom; if another rule above yours matches the site first, move yours higher with the handle (≡).
     - In versions before 5.9.9, **Domain suffix** accepts only endings like `.com`. Update the app, or use **Domain** `github.com` together with **Domain keyword** `github`.
+
+## Which way does a site go? Test a route { #test-route }
+
+*From version 6.1.* If you are not sure that a rule works, you don't have to guess:
+
+1. Connect, then open **Connections** (on a phone, the arrows icon at the top of the Home page; on a computer, in the side menu).
+2. Under **Test a route**, type a site, such as `example.com`. If the rule is for one app, type its name too.
+3. Tap **Test**. **Route rule** shows which rule decided, and **Goes through** shows the way: the proxy, direct or **Blocked**. The site itself is not opened.
+
+The same page lists all live connections. You can search in them, close one, or close all of them. On computers and Android, **Show program names** shows which app opened each one.
 
 ## Save, share and reset your rules
 

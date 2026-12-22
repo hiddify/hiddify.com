@@ -46,7 +46,8 @@ A few words you will see on this page:
 
         <img width=260 alt="Add a profile manually" src="/assets/app-use/en-manual.webp" style="display:block;margin:0 auto">
 
-    - Or, if the link is shown as a QR code, tap `QR code` and point your camera at it.
+    - Or, if the link is shown as a QR code, tap `QR code` and point your camera at it. On a computer (from version 6.1), show the code on the screen and choose `QR on screen`; or copy the picture of the code and choose `Clipboard`.
+    - Or, on a computer (from version 6.1), choose `Other device` to get a profile from your phone. On the phone, open the profile's **⋮** menu, tap `Share`, then `Send to another device`, and scan the code on the computer. Both must be on the same network.
     - Or, if you got the profile as a file, tap `File` and choose it. The app reads `.txt`, `.json`, `.yaml`/`.yml`, `.conf`, `.ovpn` and `.zip` files; a `.zip` becomes one profile with all the configs inside it.
 
 When it worked, your profile appears at the top of the `Home` page. If you see "Invalid URL" or "Failed to add profile", check that you copied the whole link and that it starts with `https://`.

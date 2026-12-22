@@ -35,11 +35,15 @@ At the top, a big shield tells the result in one sentence:
 - **What sites see:** the path "You → Proxy → Sites", the address sites see through the proxy (network, country, time zone), and in proxy mode or on Android, your own address. Tap an address to show it in full, hold it to copy.
 - **IPv4 and IPv6:** whether IPv6 also goes through the proxy or leaves directly. If your network has no IPv6, it says no IPv6 gets out.
 - **DNS:** the servers that look up site names for you. If your own network's or your operator's DNS shows up, the sites you open can be seen around the VPN. The same card says whether the DNS server in your settings answers.
+- **Routing** (from version 6.1): whether some sites go around the proxy because of your region or your own rules. This is not a leak but your own setting: the result then says **Some sites go around your proxy**. To send them through the proxy too, change the rules in [Routing](Routing-in-Hiddify-app.md).
 - **WebRTC:** browsers use WebRTC for voice and video calls, and any site can ask your address through it, even through a proxy.
 - **Services:** which services work with this server; see below.
 - **What else sites see:** the device's time zone and languages. If the time zone does not match the server's country, sites can tell you use a proxy. The "Full check at ipleak.net" button is here too.
 - **Cookies and fingerprint:** these depend on the browser, not the proxy. A few browsers that resist tracking (Mullvad Browser, Tor Browser, LibreWolf and Brave) are suggested in a random order, with a warning that browser extensions can read your cookies and pages.
 - **Torrent (optional):** "Get a magnet link" makes a test link. Open it in your torrent client to see which address that client announces. Nothing is downloaded.
+
+!!! note "The test can't reach the connection (Android)"
+    If you see this message, disconnect, connect again and repeat the test.
 
 ## An example: a WebRTC leak in proxy mode { #example }
 

@@ -37,7 +37,7 @@ The **kill switch** works like a fuse: when there is no VPN, the way to the inte
 ## What changes while it is on { #what-changes }
 
 - **Always VPN mode:** the app runs in VPN mode with strict routing, and while the kill switch is on you can't choose the proxy modes.
-- **Sites of your region also go through the proxy,** not directly, so they may be a little slower.
+- **Sites of your region also go through the proxy,** not directly, so they may be a little slower (unless you turn on [Custom routing](#custom-routing)).
 - **Hold to disconnect:** to disconnect, **hold** the connect button (about a second and a half). A short tap only shows a hint. The same goes for the system tray, the Android tile, the notification and the widget, so a stray tap does not drop the VPN.
 
 ## Options { #options }
@@ -50,6 +50,13 @@ The **kill switch** works like a fuse: when there is no VPN, the way to the inte
 </div>
 
 At the bottom of the same page is **Check for leaks**, which shows what sites can see about you.
+
+### Custom routing { #custom-routing }
+
+From version 6.1, the options also have **Custom routing**. It is off by default. When it is on, your region and routing rules work as they do without the kill switch: for example, sites of your country open directly.
+
+!!! warning "Those sites see your own IP"
+    With **Custom routing** on, every site that your rules send directly sees your own IP address and network. If hiding your IP matters more than speed, leave it off.
 
 ## On each system { #platforms }
 

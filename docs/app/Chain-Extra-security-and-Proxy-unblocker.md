@@ -73,9 +73,25 @@ On the **Extra security** layer, WARP has only these three options: Tunnel, Lice
 
 By default, **Extra security** uses WARP and **Proxy unblocker** uses Psiphon.
 
-For Psiphon you can **Select server region** (Auto, or a country).
 
 If WARP or Psiphon does not connect, try another **Tunnel**, or switch the layer to the other provider.
+
+## Psiphon options { #psiphon }
+
+When a layer is set to Psiphon, you can set:
+
+- **Select server region:** the country of the server, or **Auto**.
+- **Protocol** (from version 6.1): how it reaches Psiphon. Leave **Auto** unless it doesn't connect; then try **CDN fronting** or **Conduit (in-proxy)**, which are harder to block.
+- **Keep the same Psiphon exit IP** (from version 6.1): after a reconnect, the app waits longer for the previous server, so your IP stays the same. Useful for sites that sign you out when your IP changes. Reconnecting can be slower.
+- **Beast mode** (Unblocker only, from version 6.1): tries every protocol and more servers at once from the start. Turn it on when Psiphon takes very long to connect; it uses more battery and data.
+- **Obfuscated server list (OSL) URL:** leave it empty unless someone you trust gave you an address.
+
+## Your own profile as a layer { #profile-layer }
+
+Besides Psiphon and WARP, a layer can be **another profile of yours**. In **Settings → Chain**, choose **Profile** for **Extra security** or **Unblocker**, then **Select profile**.
+
+- As the **Unblocker**: your main server is blocked, but you have another one that works. The connection reaches the main server through it.
+- As **Extra security**: you want sites to see the IP of your own server, not that of a public proxy.
 
 ## Related articles
 
