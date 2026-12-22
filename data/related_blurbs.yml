@@ -47,8 +47,10 @@ manager/configuration-and-advanced-settings/How-to-Reset-Hiddify-panel-to-defaul
 manager/configuration-and-advanced-settings/How-to-activate-WARP-on-the-Hiddify-panel: {fa: "خروجی وارپ برای سایت‌هایی که آی‌پی سرور را نمی‌پذیرند", en: "WARP outbound for sites that refuse the server IP"}
 manager/configuration-and-advanced-settings/How-to-use-WireGuard-on-HiddifyManager: {fa: "روشن کردن وایرگارد، پورت UDP و کانفیگ کاربران", en: "Turn on WireGuard, its UDP port and users' configs"}
 manager/configuration-and-advanced-settings/How-to-backup-and-restore-panel-on-Hiddify: {fa: "پشتیبان‌گیری و انتقال پنل به سرور دیگر", en: "Back up the panel and move it to another server"}
+manager/configuration-and-advanced-settings/Domain-certificates-on-HiddifyManager: {fa: "گرفتن گواهی دامنه و رفع خطاهایش", en: "Get domain certificates and fix their errors"}
 manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly: {fa: "گشتی در کل پنل و تنظیمات اولیه", en: "A tour of the whole panel and the first setup"}
 manager/configuration-and-advanced-settings/How-to-connect-and-troubleshoot-via-SSH: {fa: "منوی هیدیفای‌منیجر روی سرور", en: "The Hiddify Manager menu on the server"}
+manager/configuration-and-advanced-settings/Manage-many-users-on-HiddifyManager: {fa: "ساخت، تمدید و مرتب کردن گروهی کاربران", en: "Create, renew and sort users in groups"}
 manager/configuration-and-advanced-settings/How-to-set-up-Telegram-proxy-on-Hiddify: {fa: "پروکسی تلگرام برای کاربران", en: "A Telegram proxy for your users"}
 manager/configuration-and-advanced-settings/How-to-set-up-and-use-Telegram-bot-on-Hiddify-panel: {fa: "اعلان، پشتیبان و پیام به کاربران با ربات تلگرام", en: "Alerts, backups and user messages with a Telegram bot"}
 manager/configuration-and-advanced-settings/How-to-update-Hiddify-panel: {fa: "به‌روزرسانی هیدیفای‌منیجر به آخرین نسخه", en: "Update Hiddify Manager to the latest version"}
@@ -81,6 +83,7 @@ manager/domain-worker-cdn-and-tunneling/How-to-setup-relay-server-using-Hiddify-
 manager/domain-worker-cdn-and-tunneling/How-to-use-Amazon-CDN: {fa: "CDN آمازون (CloudFront) برای سرور شما", en: "Amazon CloudFront CDN for your server"}
 manager/domain-worker-cdn-and-tunneling/How-to-use-Cloudflare-CDN: {fa: "دامنه پشت کلادفلر، قدم‌به‌قدم", en: "Put your domain behind Cloudflare, step by step"}
 manager/domain-worker-cdn-and-tunneling/How-to-use-GCore-CDN-on-Cloudflare-registered-domain: {fa: "CDN جی‌کور برای دامنه‌ای روی کلادفلر", en: "GCore CDN for a domain on Cloudflare"}
+manager/domain-worker-cdn-and-tunneling/Subscription-link-formats-on-HiddifyManager: {fa: "هر برنامه کدام آدرس اشتراک را می‌خواهد", en: "Which subscription address each app needs"}
 manager/domain-worker-cdn-and-tunneling/How-to-use-a-PHP-site-for-sub-links: {fa: "لینک اشتراک از طریق یک هاست PHP رایگان", en: "Subscription links through a free PHP host"}
 manager/domain-worker-cdn-and-tunneling/How-to-use-desired-clean-IPs-based-on-a-specific-format: {fa: "گذاشتن آی‌پی تمیز دلخواه برای هر اپراتور", en: "Your own clean IPs for each ISP"}
 manager/domain-worker-cdn-and-tunneling/How-to-use-the-Cloudflare-worker-domain-on-Hiddify: {fa: "افزودن دامنهٔ ورکر به پنل", en: "Add a Worker domain to the panel"}

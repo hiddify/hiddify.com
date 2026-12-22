@@ -43,6 +43,7 @@ For its tutorial, go [here](/manager/domain-worker-cdn-and-tunneling/How-to-use-
 
 ## Related articles
 
+- [The subscription link for each app](/manager/domain-worker-cdn-and-tunneling/Subscription-link-formats-on-HiddifyManager/)
 - [Subscription link through a PHP site](/manager/domain-worker-cdn-and-tunneling/How-to-use-a-PHP-site-for-sub-links/)
 - [Domain types and how to add them](/manager/domain-worker-cdn-and-tunneling/Domain-types-and-how-to-register-them/)
 - [Fake domain](/manager/domain-worker-cdn-and-tunneling/How-to-create-and-use-fake-domain/)

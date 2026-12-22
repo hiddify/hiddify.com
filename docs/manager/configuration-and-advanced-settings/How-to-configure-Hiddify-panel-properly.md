@@ -90,7 +90,7 @@ Click **Add user** to open the **New user** window:
 
 <img width=600 alt="New user window" src="/assets/manager/How-to-configure-Hiddify-panel-properly/en-user-add.webp" style="display:block;margin:0 auto">
 
-The Users page lists everyone with their usage, expiry date and last connection. Use the search box and the filters (Online, Active, Expiring soon, Low on data, …) to find users.
+The Users page lists everyone with their usage, expiry date and last connection. Use the search box and the filters (Online, Active, Expiring soon, Low on data, …) to find users. To create many users at once, or change a group of them together, see [Manage many users](Manage-many-users-on-HiddifyManager.md).
 
 Each user has their own **user page**. Open it with the QR code button in the user's row, which shows the user's link. On the user page the user sees the remaining traffic and time and a big connect button. Tapping it opens **Configure Your VPN**, where the user picks an app or uses **Copy Link**. The menu of the user page also has **All Configs**, with every config of the user.
 
@@ -189,7 +189,7 @@ Modes (**How is it set up?**):
 - **Relay:** users connect to another server in between, which forwards the traffic to this one.
 - **Subscription only:** used only for subscription links, with no proxies.
 
-TLS (**Which TLS?**): **Valid TLS** (a real certificate, issued automatically), **Fake** (decoy TLS with a fake site's name; not recommended) and **Reality** (borrows another site's TLS with the Reality protocol). Some modes always use a valid certificate; the window tells you when.
+TLS (**Which TLS?**): **Valid TLS** (a real certificate, issued automatically: [how it works and how to fix errors](Domain-certificates-on-HiddifyManager.md)), **Fake** (decoy TLS with a fake site's name; not recommended) and **Reality** (borrows another site's TLS with the Reality protocol). Some modes always use a valid certificate; the window tells you when.
 
 !!! info "Changed in v13"
     The old separate types **Auto CDN IP**, **Fake** and **Reality** are no longer domain types. On upgrade, Auto CDN IP domains became **CDN** domains, and Fake and Reality domains became **Direct** domains with the **Fake** or **Reality** TLS mode.

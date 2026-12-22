@@ -45,6 +45,7 @@ title: آموزش ایجاد لینک سابسکریپشن در هیدیفای�
 
 ## مقاله‌های مرتبط
 
+- [لینک اشتراک مناسب هر برنامه](/fa/manager/domain-worker-cdn-and-tunneling/Subscription-link-formats-on-HiddifyManager/)
 - [لینک ساب با سایت PHP](/fa/manager/domain-worker-cdn-and-tunneling/How-to-use-a-PHP-site-for-sub-links/)
 - [انواع دامنه و ثبت آن‌ها](/fa/manager/domain-worker-cdn-and-tunneling/Domain-types-and-how-to-register-them/)
 - [دامنهٔ فیک](/fa/manager/domain-worker-cdn-and-tunneling/How-to-create-and-use-fake-domain/)

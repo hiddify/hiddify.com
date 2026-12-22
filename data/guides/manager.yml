@@ -98,6 +98,12 @@ categories:
           - path: manager/configuration-and-advanced-settings/How-to-connect-and-troubleshoot-via-SSH
             fa: منوی هیدیفای‌منیجر در SSH
             en: The Hiddify Manager menu over SSH
+          - path: manager/configuration-and-advanced-settings/Manage-many-users-on-HiddifyManager
+            fa: مدیریت تعداد زیاد کاربر
+            en: Manage many users
+          - path: manager/configuration-and-advanced-settings/Domain-certificates-on-HiddifyManager
+            fa: گواهی دامنه و رفع خطاهای آن
+            en: Domain certificates and their errors
           - path: manager/configuration-and-advanced-settings/how-to-import-xui-to-hiddifymanager
             fa: انتقال کاربران از پنل X-UI
             en: Import users from X-UI
@@ -251,6 +257,9 @@ categories:
           - path: manager/domain-worker-cdn-and-tunneling/How-to-create-subscription-link-on-Hiddify
             fa: ساخت لینک سابسکریپشن
             en: Create a subscription link
+          - path: manager/domain-worker-cdn-and-tunneling/Subscription-link-formats-on-HiddifyManager
+            fa: لینک اشتراک مناسب هر برنامه
+            en: The subscription link for each app
           - path: manager/domain-worker-cdn-and-tunneling/How-to-use-a-PHP-site-for-sub-links
             fa: لینک ساب با سایت PHP
             en: Subscription link through a PHP site
