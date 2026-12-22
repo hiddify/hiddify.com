@@ -116,16 +116,21 @@ Here you create accounts for other people who help you manage the panel. Click *
 
 <img alt="Admins list" src="/assets/manager/How-to-configure-Hiddify-panel-properly/en-admins.webp" style="display:block;margin:0 auto">
 
-There are three admin types:
+The owner of the panel is the **Super Admin**, with full access to everything. Every admin you add is an **Agent**: they manage their own users, and you decide what else they may do with the switches under **Permissions**:
 
-- **Super admin:** full access to the whole panel and all settings.
-- **Admin:** can manage users and some settings.
-- **Agent:** can only manage users.
+- **Add Sub-admins:** create their own agents, within the limits you set.
+- **Add Extra Subscription Links:** add extra configs or subscription links for their users.
+- **Customize User Page:** change the branding of their users' page.
+- **Manage Domains:** add and edit the panel's domains.
+- **Manage Outbounds:** set up the server's [outbounds](/manager/configuration-and-advanced-settings/How-to-use-Outbounds-on-HiddifyManager/) (WARP, SOCKS and so on).
+- **Change Preferred Outbound:** choose which outbound a user's traffic leaves through.
+- **Define the Free Test:** have their own [free test](/manager/configuration-and-advanced-settings/Inbox-free-test-and-messages-on-HiddifyManager/) package; without it, yours is used.
+
+All of them are off for a new agent until you turn them on, and you can only give permissions that you have yourself. If you upgraded from an older version, some accounts may still show the old type **Admin**; their permissions work the same way.
 
 For each admin you can:
 
 - limit the number of users and active users;
-- allow or forbid adding sub-admins;
 - reset their password.
 
 !!! note

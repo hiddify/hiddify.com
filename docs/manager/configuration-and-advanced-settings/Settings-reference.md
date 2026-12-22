@@ -132,9 +132,11 @@ It is General System Configurations
 
 ### 🖥 DNS Server { #dns_server }
 
-The DNS the server and its proxies use. Pick a public DNS from the list, or your own with “Custom”. The server's system DNS changes with it.
+The DNS the server and its proxies use. Pick a public DNS from the list, or your own with “Custom”.
 
 Type: text · After saving: needs **Apply changes** · *advanced*
+
+It does not change the DNS of the server's operating system: see [How to set DNS server](/manager/basic-concepts-and-troubleshooting/How-to-set-DNS-server/#system-dns).
 
 ### 👁️‍🗨️ Show Usage in Sublink { #show_usage_in_sublink }
 

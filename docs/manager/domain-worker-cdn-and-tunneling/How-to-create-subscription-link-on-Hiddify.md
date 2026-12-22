@@ -29,6 +29,11 @@ To do this, in the panel's sidebar, under `Settings`, click `Domains`, and then 
 - And finally, check `Show configs of` for the new domain in the `Domains` list. By default it is `All domains`, so the subscription link carries the configs of all the domains you created for different connections (for example, several domains for CDN or worker). If you want only some of them, click the pencil (edit) icon of the subscription domain and select those domains in the `Show configs of` field, then press `Save`.
 - Then apply the changes if the panel asks you to (or click `Actions` in the sidebar and press `Apply now`). The work is done. You created a separate domain for subscription links and attached it to the configs.
 
+!!! warning "Your users' old links stop working on the other domains"
+    As soon as the panel has one **Subscription only** domain, user pages and subscription links open only on **Subscription only** domains. On every other domain (Direct, CDN and so on) the same link shows *This domain … is invalid*, and apps that use it can no longer update.
+
+    Configs that are already in your users' apps keep working. Send each user the new link (same path, with the new domain) and ask them to replace the old one. If you want to go back, delete the subscription domain; the old links work again.
+
 You can also use a PHP site for the subscription link, in which case the schematic will look like this.
 
 ![php sub link schematic](/assets/manager/How-to-create-subscription-link-on-Hiddify/en-sub-php.svg)

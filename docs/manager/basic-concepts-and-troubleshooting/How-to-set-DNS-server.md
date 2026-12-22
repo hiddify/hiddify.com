@@ -36,7 +36,7 @@ The fix is one or both of the methods below.
 
 ## Method 1: set the DNS server in the panel
 
-The panel's **DNS Server** setting is the DNS server that the server and its proxies use to look up sites for your users. When you change it, the server's own system DNS changes with it. The default is `1.1.1.1` (Cloudflare).
+The panel's **DNS Server** setting is the DNS server that your proxies use to look up sites for your users. It does not change the DNS of the server's operating system: for that, use [method 2](#system-dns). The default is `1.1.1.1` (Cloudflare).
 
 1. Log in to your HiddifyManager admin panel.
 2. In the sidebar, under **Settings**, click **Settings**.
@@ -50,9 +50,9 @@ The panel's **DNS Server** setting is the DNS server that the server and its pro
 <img src="/assets/manager/How-to-set-DNS-server/en-dns-server.webp" alt="The DNS Server field in General Settings" />
 </div>
 
-## Method 2: set the server's own DNS over SSH
+## Method 2: set the server's own DNS over SSH { #system-dns }
 
-The server's operating system also uses a DNS server, for example to download updates. On Ubuntu, HiddifyManager uses the `systemd-resolved` service for this. Method 1 already changes it, but if the server's DNS doesn't work (for example, you can't open the panel), set it with the script that comes with HiddifyManager (the installer uses the same script).
+The server's operating system also uses a DNS server, for example to download updates. On Ubuntu, HiddifyManager uses the `systemd-resolved` service for this. If the server's own DNS doesn't work (for example, the installer shows `DNS is not working.`), set it with the script that comes with HiddifyManager. The installer uses the same script, but only when it finds that DNS is broken.
 
 1. [Connect to your server over SSH](/manager/installation-and-setup/How-to-connect-to-server-via-SSH/). If the HiddifyManager menu opens, press `Ctrl+C` to leave it.
 2. Run this command on your server. It sets the DNS servers to `8.8.8.8` and `1.1.1.1`:

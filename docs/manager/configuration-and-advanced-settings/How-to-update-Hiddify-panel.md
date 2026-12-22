@@ -25,7 +25,7 @@ This may take between 5 and 10 minutes. HiddifyManager downloads and installs th
 
 ## Change the update mode
 
-If you need to change the update mode, go to **Settings** in the sidebar and find **Package Update Mode** in the **Advanced Settings** card. Choose one of the `Release`, `Beta` and `Develop` versions and then update.
+If you need to change the update mode, go to **Settings** in the sidebar and find **Package Update Mode** in the **Advanced Settings** card. Choose `Release` (stable, recommended) or `Beta` (newer, may have bugs) and then update. `Develop` is shown only on a panel that is already on it.
 
 
 <div align=center markdown=1>
@@ -40,7 +40,7 @@ Then open **Actions** in the sidebar and click **Update** in the **Update Hiddif
 
 ## Automatic update settings in the panel
 
-The panel updates itself daily with the latest released version on the project's GitHub. Its setting is **Auto Update** in the **General Settings** card of the **Settings** page.
+The panel can update itself every day, to the latest version of the channel you chose in **Package Update Mode**: on `Release` it gets stable versions only, on `Beta` it gets beta versions too. This is on by default. Its setting is **Auto Update** in the **General Settings** card of the **Settings** page.
 
 
 <div align=center markdown=1>

@@ -106,6 +106,9 @@ A real HTTP header wins over the same header in the content. The app reads only 
 | `extra-security` | `psiphon` or `warp` | Turns on [Extra security](Chain-Extra-security-and-Proxy-unblocker.md) through Psiphon or WARP for this profile. The user's own choice in the app wins. |
 | `fragment` | `size,sleep,method` or `tlshello,size,sleep` | Turns on TLS fragment for this profile, read like the link parameter [below](#fragment-parameters). The user's own setting wins. |
 | `keep-top` | a number, or `-1` | How many of the fastest proxies the app keeps running (default 5). `-1` keeps all. The user's own choice wins. |
+| `block-quic` | `false`, `0` or `off` | From version 6: turns off the app's QUIC blocking for this subscription. The app blocks QUIC by default. |
+| `connection-test-url` | an `http` or `https` URL | From version 6.1: the address the app tests this profile's proxies with. Useful when your servers reach only some sites. |
+| `serverless` | `true` or `1` | From version 6.1: marks the profile as serverless-only. Needed only when the config is encrypted and the app can't see it for itself. |
 
 !!! note "Not read any more"
     `moved-permanently-to` and `DNS` were read by older versions. Hiddify app 5.9 ignores them.

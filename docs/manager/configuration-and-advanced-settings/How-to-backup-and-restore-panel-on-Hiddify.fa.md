@@ -30,7 +30,7 @@ weight: -100
 
 <div dir=ltr markdown=1>
  
-`/opt/hiddify-manager/hiddify-panel/backup`
+`/opt/hiddify-manager/data/backup`
 </div>
 
 

@@ -47,7 +47,12 @@ T = {
         "choices": "Choices",
         "count": "{n} settings",
         "companion": "Set inside the editor of [{owner}](#{key}).",
-        "notes": {"parent_panel": "Shown only on a node: a panel that is linked to a parent panel."},
+        "notes": {
+            "parent_panel": "Shown only on a node: a panel that is linked to a parent panel.",
+            "dns_server": "It does not change the DNS of the server's operating system: see [How to set DNS server](/manager/basic-concepts-and-troubleshooting/How-to-set-DNS-server/#system-dns).",
+        },
+        # wrong sentences in the panel's own help text (the DNS one becomes true with Hiddify-Manager PR #5658)
+        "drop": {"dns_server": " The server's system DNS changes with it."},
         "auto": "Made automatically from the panel's code (scripts/sync_manager_settings.py). Do not edit by hand.",
     },
     "fa": {
@@ -71,7 +76,11 @@ T = {
         "choices": "گزینه‌ها",
         "count": "{n} تنظیم",
         "companion": "داخل ویرایشگر [{owner}](#{key}) تنظیم می‌شود.",
-        "notes": {"parent_panel": "فقط در پنل نود دیده می‌شود: پنلی که به یک پنل مرکزی وصل است."},
+        "notes": {
+            "parent_panel": "فقط در پنل نود دیده می‌شود: پنلی که به یک پنل مرکزی وصل است.",
+            "dns_server": "این تنظیم، DNS سیستم‌عامل سرور را عوض نمی‌کند: [آموزش تنظیم DNS سرور](/fa/manager/basic-concepts-and-troubleshooting/How-to-set-DNS-server/#system-dns) را ببینید.",
+        },
+        "drop": {"dns_server": " DNS سیستم‌عامل سرور هم همراه آن عوض می‌شود."},
         "auto": "این صفحه خودکار از کد پنل ساخته می‌شود (scripts/sync_manager_settings.py). دستی ویرایشش نکنید.",
     },
 }
@@ -187,7 +196,7 @@ def write(lang, version, categories, settings, essential, choices, texts, compan
             k = s["key"]
             label = md(tr(f"config.{k}.label", k))
             out += [f"### {label} {{ #{k} }}", ""]
-            d = md(tr(f"config.{k}.description"))
+            d = md(tr(f"config.{k}.description")).replace(t["drop"].get(k, "\0"), "")
             if d:
                 out += [d, ""]
             kind = "select" if k in choices else {"Bool": "bool", "Int": "number"}.get(s["kind"], "text")

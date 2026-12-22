@@ -22,7 +22,7 @@ Check that your device is supported:
 | Android | Android 7.0 or later |
 | iPhone / iPad | iOS 15.5 or later |
 | Windows | Windows 10 (version 1809) or Windows 11, 64-bit |
-| macOS | macOS 12 (Monterey) or later, Intel or Apple Silicon |
+| macOS | macOS 13 (Ventura) or later, Intel or Apple Silicon. On macOS 12 (Monterey), use version 5.9 or 6.0 |
 | Linux | 64-bit Linux, x64 or ARM64 (arm64); Debian/Ubuntu and Fedora-based systems are best supported |
 
 !!! note "Windows 7 and Windows 8"

@@ -46,7 +46,7 @@ Click **Edit Package** (2) on a package, or **Add Package** at the bottom of the
 
 Click **Save**.
 
-A person can get the free test **once**. If you have reached your **user limit** (for admins with a limit), requests wait until there is room.
+A free test is given automatically only **once** per person. Someone who already had one can ask again, but that request always waits for your approval. If you have reached your **user limit** (for admins with a limit), requests wait until there is room.
 
 Sub-admins have their own packages and links. A sub-admin can also choose **Use My Parent's Package**; then the package says *set by* the parent admin.
 
@@ -54,7 +54,7 @@ Sub-admins have their own packages and links. A sub-admin can also choose **Use 
 
 1. The person opens your link. The bot shows the package (days and data) and a button.
 2. With **Given Automatically**, they tap **Get my free test** and their account arrives in the chat in a few seconds.
-3. With approval, they tap **Request the free test**. The request appears in your Inbox, and the bot also sends it to you in Telegram with **Approve**, **Decline** and **Reply** buttons, so you can answer from either place. When you approve it, the account is sent to them in Telegram. If you decline it, they are told, and they can still write to you.
+3. With approval, they tap **Request the free test**. The request appears in your Inbox, and the bot also sends it to you in Telegram with **Approve**, **Decline** and **Reply** buttons, so you can answer from either place. When you approve it, the account is sent to them in Telegram. If you decline it, they are told; they can still write to you, and can ask again after one day.
 
 New messages from people also reach you in Telegram, with a **Reply** button.
 

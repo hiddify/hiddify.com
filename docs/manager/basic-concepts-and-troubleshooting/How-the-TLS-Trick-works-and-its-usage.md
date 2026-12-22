@@ -28,7 +28,8 @@ In the Hiddify app, **Fragmentation packets** chooses what is split:
 
 #### Where to set the TLS tricks { #where-to-set }
 - **Hiddify app:** open **Settings** › **TLS tricks**. There you turn on fragment and set **Fragmentation packets**, **Fragment size**, **Fragment sleep**, **mixed SNI case** and **padding** and its size. They apply to every config in the app.
-- **Hiddify Manager (v14.5):** open **Settings** › **TLS Trick** (turn on **Show Advanced Settings** first). It has **TLS Mixed SNI Case**, **TLS Padding** and the padding length; they go into the configs of your users' subscription (TLS Padding is also a switch on the **Protocols** page, under **Security & tricks**). The fragment settings are no longer in the panel: users set fragment in their app.
+- **Hiddify Manager (v14.5):** open **Settings** › **TLS Trick** (turn on **Show Advanced Settings** first). It has **TLS Mixed SNI Case**, **TLS Padding** and the padding length; they go into the configs of your users' subscription (TLS Padding is also a switch on the **Protocols** page, under **Security & tricks**). There is no fragment setting for the whole panel any more; users set it in their app.
+- **Hiddify Manager, for one CDN or worker domain:** open **Domains**, edit the domain and go to **Advanced** › **Tricks**. The fragment you choose there is sent to your users in the configs of that domain. To find good values, use the [Fragment tab of the Scanner](/manager/configuration-and-advanced-settings/How-to-use-the-panel-tools-in-HiddifyManager/#fragment).
 - The old apps HiddifyN and HiddifyNG had the same settings in their advanced menu; they are no longer updated.
 
 In the Hiddify app (**Settings › TLS tricks**), with fragment on and the values suggested below:

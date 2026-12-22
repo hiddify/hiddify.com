@@ -155,7 +155,7 @@ Leave `Extra security` and `Proxy unblocker` on `Off` unless you need them. You 
 
 ## Settings
 
-Tap `Settings` at the bottom of the screen. The settings are grouped into `General`, `Chain`, `Routing`, `DNS`, `Inbound`, `TLS tricks`, `Logs` and `About`. Leave everything except `General` at the defaults unless your provider tells you to change it.
+Tap `Settings` at the bottom of the screen. The settings are grouped into `General`, `Device info`, `Chain`, `Kill switch`, `Auto select`, `Routing`, `DNS`, `Inbound`, `TLS tricks` and `Advanced`; on phones `Logs` and `About` are here too (version 5 has fewer groups). Leave everything except `General` at the defaults unless your provider tells you to change it.
 
 <img width=260 alt="Settings" src="/assets/app-use/en-settings.webp" style="display:block;margin:0 auto">
 
@@ -166,7 +166,7 @@ Open `General`. The most useful options are:
 - `Language`: the language of the app.
 - `Theme mode`: `System default`, `Light mode`, `Dark mode` or `Black mode` (fully black, which saves battery on some phone screens).
 - `Turn on analytics`: send anonymous crash reports to help the developers. It is off by default.
-- `Reduce animations`: keeps the connect button still and stops looping effects, to save battery.
+- `Reduce animations` (up to version 6.1.0): keeps the connect button still and stops looping effects, to save battery. Newer versions follow your device instead: turn animations off in its accessibility settings.
 - `Turn off battery optimization` (Android): stops Android from closing the VPN in the background.
 - `Start at login` (computers): start the app when you log in.
 - `Start minimized` (computers): start the app hidden in the system tray (the small icons next to the clock) instead of opening its window.
