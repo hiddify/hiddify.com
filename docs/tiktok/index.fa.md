@@ -29,6 +29,11 @@ headless: true
     <p class="ttp-none" hidden>ویدیویی پیدا نشد. یه کلمهٔ دیگه امتحان کن.</p>
     <div class="grid">
       <!-- reels -->
+      <a href="https://www.youtube.com/watch?v=GgEy60H3p6o" target="_blank" class="post is-reel is-clip" title="سه تا سرور، سه تا پنل؟ 😵 یه پنل برای همه‌ی کشورها">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/471613037.webp" alt="سه تا سرور، سه تا پنل؟ 😵 یه پنل برای همه‌ی کشورها" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=7uBMQ9tx334" target="_blank" class="post is-reel is-clip" title="همه‌چی از یه راه؟ حتی اپ بانک؟ «های» پلیس راه شده">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/466200002.webp" alt="همه‌چی از یه راه؟ حتی اپ بانک؟ «های» پلیس راه شده" loading="lazy" decoding="async">
