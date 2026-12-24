@@ -92,13 +92,6 @@
   post: https://www.tiktok.com/@hiddify.com/video/7720667088251047207
   video: 7uBMQ9tx334
   doc: app/Routing-in-Hiddify-app/
-- id: 471508279
-  platform: instagram
-  date: 2026-12-19T14:30Z
-  lang: fa
-  title: همه‌چی از یه راه؟ حتی اپ بانک؟ «های» پلیس راه شده
-  video: 7uBMQ9tx334
-  doc: app/Routing-in-Hiddify-app/
 - id: 466199906
   platform: tiktok
   date: 2026-12-19T15:30Z
@@ -187,13 +180,6 @@
   title: شرط بستن که تا چایی سرد بشه، نمی‌تونه فیلترشکن شخصی بسازه ☕
   video: PM1p44tT5S0
   doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
-- id: 471745535
-  platform: tiktok
-  date: 2026-12-25T15:30Z
-  lang: fa
-  title: ۱۴۲ تا کانفیگ… کدومش خرابه؟ 😵 جعبه‌ابزار مخفی هیدیفای منیجر
-  video: xNzgSsBVZAs
-  doc: manager/configuration-and-advanced-settings/Settings-reference/
 - id: 471613777
   platform: tiktok
   date: 2026-12-26T15:30Z
@@ -222,13 +208,6 @@
   title: دیروز رد شد… امروز «ایست!» 🚗 پارکینگ پروتکل‌ها
   video: uZhsyrMFBf4
   doc: core/features/
-- id: 471745586
-  platform: tiktok
-  date: 2026-12-29T15:30Z
-  lang: en
-  title: 142 configs… which one is broken? 😵 Hiddify Manager's secret toolbox
-  video: KF9Hn9HSaeU
-  doc: manager/configuration-and-advanced-settings/Settings-reference/
 - id: 471614019
   platform: tiktok
   date: 2026-12-30T15:30Z
@@ -236,13 +215,6 @@
   title: Got through yesterday… "STOP!" today 🚗 a garage of protocols
   video: arSIA56uYEA
   doc: core/features/
-- id: 472209076
-  platform: instagram
-  date: 2026-12-31T15:30Z
-  lang: fa
-  title: تایپ لینک با کنترل تلویزیون کلافه‌ات کرده؟ 📺
-  video: HOF6NJa55SI
-  doc: app/How-to-use-Hiddify-app/
 - id: 471745638
   platform: tiktok
   date: 2026-12-31T15:30Z
