@@ -83,6 +83,9 @@ categories:
           - path: app/Settings-of-Hiddify-app
             fa: همهٔ تنظیمات اپ
             en: All settings of the app
+          - path: app/Home-widget-and-shortcuts-in-Hiddify-app
+            fa: ویجت و میان‌برهای گوشی
+            en: Home widget and shortcuts
           - path: app/Test-your-network-in-Hiddify-app
             fa: بررسی شبکه و فیلترینگ
             en: Test your network

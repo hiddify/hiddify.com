@@ -73,6 +73,20 @@ The most common messages:
 
 Others are **No internet connection**, **Too many tries** (wait a few minutes), **The VPN provider's server has a problem** (try again later) and **The subscription is too large**.
 
+## Windows: "IP forwarding in Windows blocks the VPN" { #ip-forwarding }
+
+*From version 6.2.* While **Mobile hotspot** or internet sharing is on in Windows, it can happen that no server answers. The app shows a card with this title on the home page. Click **Turn off**, and the app fixes it and tests the servers again.
+
+- This stops the hotspot and internet sharing on that network adapter. Hiddify turns it back on when you disconnect.
+- If it can't be turned off, turn off **Mobile hotspot** in Windows Settings yourself and connect again.
+
+## "Your device closed Hiddify" { #closed-by-device }
+
+*From version 6.2.* This means the app did not crash: the phone itself closed it to save battery or memory, and the VPN stopped. To keep it from happening again:
+
+1. In **Settings → General**, turn on **Turn off battery optimization**.
+2. If your phone has an "Autostart" setting, allow it for Hiddify.
+
 ## A proxy marked "Not secure"
 
 Some proxies send your traffic without real encryption: no TLS, encryption turned off, a weak method, or TLS that accepts any certificate. The app marks them **Not secure**; tap the label to see the exact reason.

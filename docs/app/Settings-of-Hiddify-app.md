@@ -52,6 +52,7 @@ On phones, **Logs** and **About** are at the end of this list. On computers they
 | **Keyboard shortcuts** | Computer | Shortcuts that work in every program: [guide](Hiddify-app-on-desktop.md#shortcuts) |
 | **Display speed in notification** | Android | Shows the speed in the notification |
 | **Haptic feedback** | Android | A light vibration when you tap |
+| **Control from other apps** | Android | From version 6.2: apps such as Tasker can connect and disconnect the VPN. On by default: [guide](Home-widget-and-shortcuts-in-Hiddify-app.md#other-apps) |
 
 ### Connection
 
@@ -83,6 +84,7 @@ The **⋮** menu at the top of the settings page exports all settings to a file,
 ## Related articles
 
 - [How to use the Hiddify app](How-to-use-Hiddify-app.md)
+- [Home widget and shortcuts](Home-widget-and-shortcuts-in-Hiddify-app.md)
 - [The Hiddify app on a computer](Hiddify-app-on-desktop.md)
 - [Troubleshooting](Troubleshooting-in-Hiddify-app.md)
 - [Import, export and reset settings](Import-export-settings-and-edit-profile.md)

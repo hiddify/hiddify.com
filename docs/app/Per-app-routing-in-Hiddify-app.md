@@ -66,6 +66,15 @@ For example, a rule that keeps Steam (and its games) outside the VPN:
 
 <img width=520 alt="A rule on a computer: steam.exe in Process names, Outbound Direct" src="/assets/app/Routing-in-Hiddify-app/en-desktop-process-rule.webp" style="display:block;margin:0 auto">
 
+### Send only a few programs through the VPN { #only-these-programs }
+
+*From version 6.2.* A rule with the outbound **Proxy** changes nothing by itself, because all other traffic goes through the VPN too. It takes two steps:
+
+1. As above, make a rule with the outbound **Proxy** and type the programs in **Process names**, for example `chrome.exe`.
+2. In **Settings → Routing**, at the end of the rule list, set [Other traffic](Routing-in-Hiddify-app.md#other-traffic) to **Direct**.
+
+Now only those programs use the VPN. To go back to normal, set **Other traffic** to **Proxy**.
+
 ### How do I find the program's name?
 
 <div class="hi-grid c3">

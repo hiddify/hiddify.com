@@ -122,3 +122,4 @@ app/Kill-switch-in-Hiddify-app: {fa: "اگر VPN قطع شود، هیچ تراف
 app/Leak-test-in-Hiddify-app: {fa: "سایت‌ها چه می‌بینند، و ChatGPT و Gemini با این سرور کار می‌کنند؟", en: "What sites see, and do ChatGPT and Gemini work with this server?"}
 app/Server-flags-in-Hiddify-app: {fa: "پرچم، نشان شرکت و تیک سبز کنار سرورها", en: "The flag, company badge and green check beside servers"}
 app/Does-Hiddify-sell-VPN: {fa: "نه؛ ابزارها رایگان‌اند. راه‌های وصل شدن را ببینید", en: "No, the tools are free. See the ways to connect"}
+app/Home-widget-and-shortcuts-in-Hiddify-app: {fa: "وصل شدن با یک لمس، بدون باز کردن اپ", en: "Connect with one tap, without opening the app"}

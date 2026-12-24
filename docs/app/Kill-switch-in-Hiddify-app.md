@@ -38,7 +38,7 @@ The **kill switch** works like a fuse: when there is no VPN, the way to the inte
 
 - **Always VPN mode:** the app runs in VPN mode with strict routing, and while the kill switch is on you can't choose the proxy modes.
 - **Sites of your region also go through the proxy,** not directly. They may be slower, and sites that open only from inside your country (some banks, for example) may not open. If you need them, turn on [Custom routing](#custom-routing).
-- **Hold to disconnect:** to disconnect, **hold** the connect button (about a second and a half). A short tap only shows a hint. The same goes for the system tray, the Android tile, the notification and the widget, so a stray tap does not drop the VPN.
+- **Hold to disconnect:** to disconnect, **hold** the connect button (about a second and a half). A short tap only shows a hint. The same goes for the system tray, the Android tile, the notification and the [widget](Home-widget-and-shortcuts-in-Hiddify-app.md#kill-switch), so a stray tap does not drop the VPN.
 
 ## Options { #options }
 

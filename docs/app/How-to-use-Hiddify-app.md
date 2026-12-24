@@ -43,7 +43,7 @@ A few words you will see on this page:
 
 5. Add the copied link in one of these ways:
     - Tap `Clipboard`. The app reads the link you copied and adds it.
-    - Or tap `Manually`, type any name in `Name`, paste the link in `URL`, and tap `Add`. You can also turn off auto update, or choose how often the app updates the profile.
+    - Or tap `Manually`, type any name in `Name` (from version 6.2 you can leave it empty, and it is taken from the subscription), paste the link in `URL`, and tap `Add`. You can also turn off auto update, or choose how often the app updates the profile.
 
         <img width=260 alt="Add a profile manually" src="/assets/app-use/en-manual.webp" style="display:block;margin:0 auto">
 

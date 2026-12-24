@@ -62,7 +62,7 @@ If you remove something by mistake, tap **Undo**. When you are done, tap **Save*
 Public subscriptions often have hundreds of servers. The filter is applied again after **every update**, so unlike the changes above it lasts. On the profile page, set what you need and tap **Save**:
 
 - **Only names matching** and **Remove names matching:** one text per line, for example `Germany`. Regular expressions work too.
-- **Protocols** and **Countries:** choose **Only these** or **Remove these**, then tap the ones you mean. The country comes from the flag in the server's name.
+- **Protocols** and **Countries:** choose one of the two modes, then tick the ones you mean. With **Only these**, only the ticked ones stay; with **Remove these**, the ticked ones are removed. The country comes from the flag in the server's name.
 - **Remove insecure proxies** and **Remove duplicates**.
 
 If the filter leaves no proxy at all, the app uses all of them, so you are not left without a connection.
@@ -82,6 +82,7 @@ No update overwrites this profile, so your changes stay.
 ## If something goes wrong
 
 - **It no longer connects after an edit:** if it is a subscription, tap **⋮** then **Update** to get the original list back.
+- **The app says "Configs that couldn't be read"** (from version 6.2): a few links in the subscription are broken, or the app doesn't know them. The others were added and work. Send the reason under the message to your provider.
 - **There is no Edit in the menu:** the profile is [locked](Lock-and-disguise-configs-in-Hiddify-app.md). Only its decryption password makes it editable.
 
 ## Related articles

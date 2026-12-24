@@ -370,4 +370,4 @@ html:is([data-page^="app/"],[data-page^="manager/"],[data-page^="core/"]) .md-ty
 html:is([data-page^="app/"],[data-page^="manager/"],[data-page^="core/"]) .md-content__inner>p:not([class])+p:not([class]){margin-top:.9em}
 /* pictures side by side: the grid has its own gaps */
 .md-typeset .hi-grid>figure:not([class]){margin-top:0;margin-bottom:0}
-.md-typeset .hi-grid>figure:not([class])>figcaption{margin:.7rem auto 0}
+.md-typeset .hi-grid>figure:not([class])>figcaption{margin:.7rem auto .5rem}

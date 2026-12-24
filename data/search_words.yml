@@ -86,6 +86,7 @@ app/Lock-and-disguise-configs-in-Hiddify-app: {fa: "مخفی کردن کانفی
 app/Edit-a-profile-in-Hiddify-app: {fa: "اضافه کردن کانفیگ دستی حذف کانفیگ تکراری", en: "add proxy edit config remove duplicates manual config"}
 app/Server-flags-in-Hiddify-app: {fa: "پرچم کشور لوکیشن پرچم اشتباه", en: "flag country location wrong flag"}
 app/Hiddify-app-on-desktop: {fa: "ویندوز مک لینوکس کامپیوتر لپ‌تاپ شورتکات", en: "windows mac macos linux pc desktop shortcut hotkey system proxy tun"}
+app/Home-widget-and-shortcuts-in-Hiddify-app: {fa: "ویجت ویجیت صفحه اصلی گوشی میان‌بر میانبر شورتکات کاشی اتصال خودکار وصل شدن خودکار", en: "widget home screen shortcut tile quick settings tasker macrodroid automation auto connect control center"}
 app/Settings-of-Hiddify-app: {fa: "باتری تنظیمات برنامه", en: "settings options preferences"}
 app/Import-export-settings-and-edit-profile: {fa: "بکاپ تنظیمات اپ انتقال تنظیمات", en: "backup app settings export import"}
 app/Logs-and-reporting-a-problem: {fa: "لاگ گزارش خطا گزارش باگ", en: "log logs bug report"}

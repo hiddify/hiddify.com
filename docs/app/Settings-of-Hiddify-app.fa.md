@@ -52,6 +52,7 @@ description: هر صفحهٔ تنظیمات اپ هیدیفای برای چه ک
 | **میان‌برهای صفحه‌کلید** | کامپیوتر | میان‌برهایی که در همهٔ برنامه‌ها کار می‌کنند: [آموزش](Hiddify-app-on-desktop.md#shortcuts) |
 | **نمایش سرعت در اعلان** | اندروید | سرعت را در اعلان نشان می‌دهد |
 | **بازخورد لرزشی** | اندروید | لرزش کوتاه هنگام لمس |
+| **کنترل از برنامه‌های دیگر** | اندروید | از نسخهٔ ۶.۲: برنامه‌هایی مثل Tasker می‌توانند VPN را وصل و قطع کنند. به‌طور پیش‌فرض روشن است: [آموزش](Home-widget-and-shortcuts-in-Hiddify-app.md#other-apps) |
 
 ### اتصال
 
@@ -83,6 +84,7 @@ description: هر صفحهٔ تنظیمات اپ هیدیفای برای چه ک
 ## مقاله‌های مرتبط
 
 - [آموزش کار با اپ هیدیفای](How-to-use-Hiddify-app.md)
+- [ویجت و میان‌برهای گوشی](Home-widget-and-shortcuts-in-Hiddify-app.md)
 - [اپ هیدیفای روی کامپیوتر](Hiddify-app-on-desktop.md)
 - [رفع مشکل در اپ هیدیفای](Troubleshooting-in-Hiddify-app.md)
 - [ورود، خروج و بازنشانی تنظیمات](Import-export-settings-and-edit-profile.md)

@@ -15,7 +15,7 @@ Routing decides which traffic goes through the proxy, which goes straight to the
 </figure>
 
 !!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.15). The screenshots come from Android. Everything on this page is the same on every platform.
+    This page was written for Hiddify app **5.9** (5.9.15), and the new options up to **version 6.2** were added. The screenshots come from Android. Everything on this page is the same on every platform.
 
 ## Open the routing settings
 
@@ -57,7 +57,7 @@ Until you pick a server yourself, the app uses the fastest one (**Lowest ping**)
 ## Resolve destination and IPv6 { #resolve-destination-and-ipv6 }
 
 <div class="hi-grid c2">
-<div class="hi-opt"><span class="hi-ic "><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2 0-.68.06-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.923 7.923 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8.008 8.008 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.65 15.65 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2Z"/></svg></span><div class="tx"><b>Resolve destination</b><span>Looks up the IP address of each site on your device before the traffic is sent. Leave it <b>off</b> unless someone who knows your setup asks you to turn it on.</span></div></div>
+<div class="hi-opt"><span class="hi-ic "><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2m-5.15 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56M14.34 14H9.66c-.1-.66-.16-1.32-.16-2 0-.68.06-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2M12 19.96c-.83-1.2-1.5-2.53-1.91-3.96h3.82c-.41 1.43-1.08 2.76-1.91 3.96M8 8H5.08A7.923 7.923 0 0 1 9.4 4.44C8.8 5.55 8.35 6.75 8 8m-2.92 8H8c.35 1.25.8 2.45 1.4 3.56A8.008 8.008 0 0 1 5.08 16m-.82-2C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2M12 4.03c.83 1.2 1.5 2.54 1.91 3.97h-3.82c.41-1.43 1.08-2.77 1.91-3.97M18.92 8h-2.95a15.65 15.65 0 0 0-1.38-3.56c1.84.63 3.37 1.9 4.33 3.56M12 2C6.47 2 2 6.5 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2Z"/></svg></span><div class="tx"><b>Resolve destination</b><span>Looks up the IP address of each site on your device before the traffic is sent. With it, the rules that work by IP (your region and the local network) also fit site names. From version 6 it is <b>on</b>; leave it that way. In version 5 it was off by default.</span></div></div>
 <div class="hi-opt"><span class="hi-ic pink"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 9h-2V7h2v2m7 11v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4v2h1a1 1 0 0 1 1 1h7M9 5H7v10h2V5m2 10h2v-4h2a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4v10Z"/></svg></span><div class="tx"><b>IPv6</b><span><b>Off (IPv4 only)</b> is the default and the safe choice. Tap the ⓘ next to it in the app for the full story.</span></div></div>
 </div>
 
@@ -71,6 +71,13 @@ Why is IPv6 off? IPv6 is the newer kind of internet address. Most proxy servers 
 *From version 6; on by default.* QUIC is a newer way for browsers and apps to open sites, and it runs over UDP. Inside most proxies it is slow. With **Block QUIC** on, apps switch to the normal way (TCP) at once, and sites usually open faster.
 
 Turn it off only if an app or game doesn't work with it. A subscription can also turn it off for its own servers.
+
+## Combine internet connections { #combine-connections }
+
+*From version 6.2; off by default.* If your device has more than one internet connection at the same time (Wi-Fi, mobile data, a cable), this option spreads the connections to your proxy servers over all of them. It is faster when you download several things at once; a connection that can't reach the server is left out.
+
+- **It uses mobile data,** even while you are on Wi-Fi. Leave it off if your data plan is limited.
+- It has no effect on **Direct** traffic or on proxies that work over UDP (such as Hysteria and WireGuard).
 
 ## Two more options { #more-options }
 
@@ -92,7 +99,7 @@ Below the options is the list of rules. The app has four ready rules with a lock
 
 ### The first rule that matches decides
 
-For every new connection the app reads the rules from the top down, like a checklist, and stops at the first rule that fits. If no rule fits, the connection goes through the VPN.
+For every new connection the app reads the rules from the top down, like a checklist, and stops at the first rule that fits. If no rule fits, the connection goes through the VPN, unless you changed [Other traffic](#other-traffic).
 
 <div class="hi-ex"><div class="hd">Example: you open example.ir (Region: Iran, all four rules switched on)</div>
 <div class="hi-row"><span class="n">1</span><span class="why">Bypass LAN: is it a device at home?</span><span class="hi-sv off">no</span></div>
@@ -109,6 +116,20 @@ For every new connection the app reads the rules from the top down, like a check
 - A rule you add yourself appears at the top, so it wins over the built-in rules.
 - Drag the handle (≡) to change the order.
 - A built-in rule can't be edited. To change one, use **Duplicate rule**, edit the copy, and switch the original off.
+
+### Other traffic: when no rule fits { #other-traffic }
+
+*From version 6.2.* At the end of the rule list, **Other traffic** says where the traffic goes that no rule fits:
+
+<img width=460 alt="The end of the rule list: Other traffic set to Proxy" src="/assets/app/Routing-in-Hiddify-app/en-other-traffic.webp" style="display:block;margin:0 auto">
+
+- **Proxy** (the default): through the VPN, as always.
+- **Direct:** without the VPN. Only what you made a rule for, with the outbound **Proxy**, uses the VPN.
+
+**Direct** is useful when you want the VPN for a few sites or apps only, for example [only one program on a computer](Per-app-routing-in-Hiddify-app.md#only-these-programs).
+
+!!! warning "With Direct, most sites see your own IP"
+    This is so even with the [kill switch](Kill-switch-in-Hiddify-app.md#custom-routing) on. If you want everything to go through the VPN, keep it on **Proxy**.
 
 ## Add your own rule { #add-your-own-rule }
 
