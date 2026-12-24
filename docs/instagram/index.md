@@ -47,6 +47,11 @@ headless: true
           <img src="/instagram/img/reel/p/473081290.webp" alt="تازه می‌خوای هیدیفای رو شروع کنی؟ فقط چهار قدم" loading="lazy" decoding="async">
         </figure>
       </a>
+      <a href="https://www.youtube.com/watch?v=PM1p44tT5S0" target="_blank" class="post is-reel is-clip" title="دستور نصب رو زدی؟ حالا فقط این ۴ قدم مونده">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/474532840.webp" alt="دستور نصب رو زدی؟ حالا فقط این ۴ قدم مونده" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=lx-INeaQ7gs" target="_blank" class="post is-reel is-clip" title="روتر پیرِ خونه‌ی «های» یه زبون قدیمی بلده 🛜">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/471508971.webp" alt="روتر پیرِ خونه‌ی «های» یه زبون قدیمی بلده 🛜" loading="lazy" decoding="async">
