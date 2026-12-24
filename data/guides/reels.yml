@@ -173,13 +173,6 @@
   title: روتر پیرِ خونه‌ی «های» یه زبون قدیمی بلده 🛜
   video: lx-INeaQ7gs
   doc: manager/configuration-and-advanced-settings/Settings-reference/
-- id: 472209056
-  platform: instagram
-  date: 2026-12-25T14:30Z
-  lang: fa
-  title: شرط بستن که تا چایی سرد بشه، نمی‌تونه فیلترشکن شخصی بسازه ☕
-  video: PM1p44tT5S0
-  doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
 - id: 471613777
   platform: tiktok
   date: 2026-12-26T15:30Z
@@ -208,6 +201,12 @@
   title: دیروز رد شد… امروز «ایست!» 🚗 پارکینگ پروتکل‌ها
   video: uZhsyrMFBf4
   doc: core/features/
+- id: 483911123
+  platform: instagram
+  date: 2026-12-29T15:30Z
+  lang: fa
+  title: سرور خودت، فیلترشکن خودت؛ نصب روی اوبونتو با یه دستور 🚀
+  doc: manager/installation-and-setup/guide/
 - id: 471614019
   platform: tiktok
   date: 2026-12-30T15:30Z
@@ -217,6 +216,13 @@
   doc: core/features/
 - id: 471745638
   platform: tiktok
+  date: 2026-12-31T15:30Z
+  lang: fa
+  title: شرط بستن که تا چایی سرد بشه، نمی‌تونه فیلترشکن شخصی بسازه ☕
+  video: PM1p44tT5S0
+  doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
+- id: 472209056
+  platform: instagram
   date: 2026-12-31T15:30Z
   lang: fa
   title: شرط بستن که تا چایی سرد بشه، نمی‌تونه فیلترشکن شخصی بسازه ☕
