@@ -1,13 +1,13 @@
 ---
-title: Does Hiddify sell VPN or data?
-description: "No. Hiddify does not sell VPN, data or subscriptions; it makes free tools to get past internet blocking. See how to set up your own server, connect for free, and who to ask about a subscription you bought."
+title: Does Hiddify sell VPN subscriptions?
+description: "No. Hiddify does not sell VPN service, traffic or subscriptions; it makes free tools to get past internet blocking. See how to set up your own server, connect for free, and who to ask about a subscription you bought."
 ---
 
 <div dir="ltr" markdown="1">
 
-# Does Hiddify sell VPN or data?
+# Does Hiddify sell VPN subscriptions?
 
-**No.** We are not a VPN seller: we don't sell data, subscriptions or configs. We make the tools for getting past internet blocking, and all of them are free and open source.
+**No.** We are not a VPN seller: we don't sell subscriptions, traffic (GB) or configs. We make the tools for getting past internet blocking, and all of them are free and open source.
 
 ## So how do I connect?
 
@@ -37,11 +37,11 @@ Many people use these profiles at the same time, so they can be slow or fail to 
 Anyone can set up a server with our free tools, and some people sell subscriptions to theirs. These sellers are independent: they don't work for us, and we can't vouch for them.
 
 - **Want to use that subscription?** [Add its link](/app/How-to-use-Hiddify-app/) to the Hiddify app.
-- **Out of data or time, or want your money back?** Contact that seller. We have no access to their server or accounts.
+- **Used up your traffic or time, or want your money back?** Contact that seller. We have no access to their server or accounts.
 - **It doesn't connect?** First see [When the Hiddify app doesn't connect](/app/Troubleshooting-in-Hiddify-app/). If the problem is on the server, only the seller can fix it.
 
 !!! warning "Did someone sell you something in Hiddify's name?"
-    We don't charge anyone for the app, the panel, data or a subscription.
+    We don't charge anyone for the app, the panel, traffic or a subscription.
 
 ## Related articles
 
