@@ -46,6 +46,7 @@ The configs in the **Mix** profiles are run by people you don't know. For more s
 
 ## Related articles
 
+- [Does Hiddify sell VPN or data?](Does-Hiddify-sell-VPN.md)
 - [Big subscriptions: only the fastest proxies stay awake](Big-subscriptions-in-Hiddify-app.md)
 - [How to install the Hiddify app](How-to-install-Hiddify-app.md)
 - [How to use the Hiddify app](How-to-use-Hiddify-app.md)

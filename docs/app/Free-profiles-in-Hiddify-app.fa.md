@@ -46,6 +46,7 @@ description: "کانفیگ رایگان در اپ هیدیفای: پروفایل
 
 ## مقاله‌های مرتبط
 
+- [آیا هیدیفای VPN یا حجم می‌فروشد؟](Does-Hiddify-sell-VPN.md)
 - [اشتراک‌های بزرگ: فقط سریع‌ترین پروکسی‌ها بیدار می‌مانند](Big-subscriptions-in-Hiddify-app.md)
 - [نصب اپ هیدیفای](How-to-install-Hiddify-app.md)
 - [آموزش کار با اپ هیدیفای](How-to-use-Hiddify-app.md)

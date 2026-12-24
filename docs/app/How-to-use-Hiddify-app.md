@@ -267,6 +267,7 @@ sudo ~/Downloads/Hiddify-Linux-x64.AppImage
 
 ## Related articles
 
+- [Does Hiddify sell VPN or data?](Does-Hiddify-sell-VPN.md)
 - [When the Hiddify app doesn't connect](Troubleshooting-in-Hiddify-app.md)
 - [Big subscriptions: only the fastest proxies stay awake](Big-subscriptions-in-Hiddify-app.md)
 - [Install the Hiddify app](/app/How-to-install-Hiddify-app/)

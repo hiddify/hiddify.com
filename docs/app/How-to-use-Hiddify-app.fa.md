@@ -268,6 +268,7 @@ sudo ~/Downloads/Hiddify-Linux-x64.AppImage
 ## مقاله‌های مرتبط
 
 - [وقتی اپ هیدیفای وصل نمی‌شود](Troubleshooting-in-Hiddify-app.md)
+- [آیا هیدیفای VPN یا حجم می‌فروشد؟](Does-Hiddify-sell-VPN.md)
 - [اشتراک‌های بزرگ: فقط سریع‌ترین پروکسی‌ها بیدار می‌مانند](Big-subscriptions-in-Hiddify-app.md)
 - [نصب اپ هیدیفای](/fa/app/How-to-install-Hiddify-app/)
 - [پروفایل‌های رایگان](/fa/app/Free-profiles-in-Hiddify-app/)

@@ -40,6 +40,9 @@ categories:
           - path: app/Free-profiles-in-Hiddify-app
             fa: پروفایل‌های رایگان
             en: Free profiles
+          - path: app/Does-Hiddify-sell-VPN
+            fa: هیدیفای VPN یا حجم می‌فروشد؟
+            en: Does Hiddify sell VPN or data?
       - fa: قابلیت‌ها
         en: Features
         articles:

@@ -63,8 +63,9 @@ manager/installation-and-setup/Install-Hiddify-using-Docker: {fa: "داکر نص
 manager/client-software-on-android/Tutorial-for-V2rayNG-app: {fa: "وی‌توری", en: "v2ray v2rayng v2ray-app"}
 
 # ---------------------------------------------------------------- app
-app/How-to-install-Hiddify-app: {fa: "دانلود نصب اپ فیلترشکن VPN آیفون ایفون ویندوز ۷ 7 مک اندروید هیدیفای نکست برنامه حذف اپ", en: "download install app vpn iphone ios windows 7 mac android linux hiddify next apk app is damaged operation not permitted uninstall app"}
-app/How-to-use-Hiddify-app: {fa: "فیلترشکن VPN اضافه کردن کانفیگ افزودن کانفیگ نحوه اتصال وصل شدن آموزش اپ هیدیفای نکست", en: "vpn add profile add config add proxy connect how to use hiddify next import"}
+app/How-to-install-Hiddify-app: {fa: "فیلترشکن‌هیدیفای دانلود نصب اپ فیلترشکن VPN آیفون ایفون ویندوز ۷ 7 مک اندروید هیدیفای نکست برنامه حذف اپ", en: "vpnapp vpnclient download install app vpn iphone ios windows 7 mac android linux hiddify next apk app is damaged operation not permitted uninstall app"}
+app/How-to-use-Hiddify-app: {fa: "فیلترشکن‌هیدیفای فیلترشکن VPN اضافه کردن کانفیگ افزودن کانفیگ نحوه اتصال وصل شدن آموزش اپ هیدیفای نکست", en: "vpnapp vpnclient vpn add profile add config add proxy connect how to use hiddify next import"}
+app/Does-Hiddify-sell-VPN: {fa: "خرید‌حجم خرید‌فیلترشکن خرید‌اشتراک خرید حجم اشتراک کانفیگ سرویس قیمت تعرفه پلن فروش فروشنده تمدید اشتراک پشتیبانی", en: "buy buyvpn buydata buying data config subscription purchase price pricing plan plans cost seller refund scam paid premium"}
 app/Free-profiles-in-Hiddify-app: {fa: "کانفیگ رایگان سرور رایگان فیلترشکن رایگان VPN رایگان مجانی", en: "freeserver freevpn freeconfig free config free configs free server free vpn free proxy"}
 app/Troubleshooting-in-Hiddify-app: {fa: "چرا کنده کند وصل نمیشه وصل نمی‌شه نمیشود خطا خطای اتصال مشکل اتصال تایم اوت تایم‌اوت پینگ بالا پینگ نمیده کار نمیکنه قطع و وصل باز نمیشه سرعت پایین", en: "not connecting not working connection failed error timeout failed to start background core operation not permitted slow no internet high ping crash unexpected error"}
 app/Default-proxy-and-Balancer-in-Hiddify-app: {fa: "کدوم کدام سرور سریعتره سریع‌تره سریعترین سرعت دانلود بازی گیم گیمینگ پینگ بازی پینگ بالا پایین لود بالانس افزایش سرعت", en: "gaming game low ping high ping load balancer fastest server auto"}
