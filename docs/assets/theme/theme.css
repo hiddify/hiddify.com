@@ -356,3 +356,12 @@ html[data-page="core/features/"] .md-typeset h2+ul>li>a:first-child:hover{color:
 
 /* search words (data/search_words.yml) are in the index as tags: not shown in the results */
 .md-search-result .md-typeset .md-tag{display:none}
+
+/* site.css sets the margin of every paragraph to 0, so pictures stuck to the text above and below them.
+   Room around each picture of an article (not logos and badges), and around a row of pictures. */
+.md-typeset :is(p:not([class]),div[align=center])>img:not([src$=".svg"],[src*="shields.io"],[src*="badge"]),
+.md-typeset p:not([class])>a:only-child>img:not([src$=".svg"],[src*="shields.io"],[src*="badge"]),
+.md-typeset :is(p:not([class]),div[align=center])>picture{margin-top:1.25rem !important;margin-bottom:1.25rem !important}
+.md-typeset div[style*="display:flex"]:has(>img,>p>img,>figure){margin-top:1.25rem;margin-bottom:1.25rem}
+.md-typeset div[style*="display:flex"]>:is(img,p>img){margin-top:0 !important;margin-bottom:0 !important}
+.md-typeset figure:not([class],[markdown]){margin-top:1.4rem;margin-bottom:1.4rem}
