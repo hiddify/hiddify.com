@@ -29,6 +29,11 @@ headless: true
     <p class="ttp-none" hidden>ویدیویی پیدا نشد. یه کلمهٔ دیگه امتحان کن.</p>
     <div class="grid">
       <!-- reels -->
+      <a href="https://www.youtube.com/watch?v=iQDRBul41V0" target="_blank" class="post is-reel is-clip" title="Three servers, three panels? 😵 Every country from one panel">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/471613777.webp" alt="Three servers, three panels? 😵 Every country from one panel" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=lx-INeaQ7gs" target="_blank" class="post is-reel is-clip" title="روتر پیرِ خونه‌ی «های» یه زبون قدیمی بلده 🛜">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/471613127.webp" alt="روتر پیرِ خونه‌ی «های» یه زبون قدیمی بلده 🛜" loading="lazy" decoding="async">
