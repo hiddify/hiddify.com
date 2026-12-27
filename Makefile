@@ -44,6 +44,11 @@ spelling:
 # Instagram-style page (docs/instagram): add every YouTube channel video that is not there yet (needs yt-dlp)
 youtube: instagram
 	@$(PY) tools/youtube_sections.py
+	@$(PY) tools/video_summaries.py
+
+# what each video teaches, for the support bot (data/guides/video_summaries.yml)
+video-summaries:
+	@$(PY) tools/video_summaries.py
 
 instagram:
 	@$(if $(wildcard venv/bin/python),venv/bin/python,python3) tools/instagram_page.py
@@ -51,7 +56,7 @@ instagram:
 tw:
 	@npx tailwindcss -i ./input.css -o ./docs/assets/css/site.css
 
-.PHONY: all test clean docs core-docs manager-settings instagram youtube guides guide-pages spelling
+.PHONY: all test clean docs core-docs manager-settings instagram youtube guides video-summaries guide-pages spelling
 
 
 idx = lunr(ref='location',fields=('title', 'text'),documents={'location':1},languages="fa",)

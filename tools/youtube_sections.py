@@ -7,7 +7,6 @@
   data/guides/app.yml or data/guides/manager.yml (app videos on both languages of the app page;
   manager videos on the page of their title's language). Move it to another category if needed.
 - Its title goes to data/guides/videos.yml and its 480x270 thumbnail to docs/assets/youtube/<id>.jpg.
-- A draft of what it teaches goes to data/guides/video_summaries.yml (tools/video_summaries.py).
 - Then the pages are rebuilt (tools/guide_page.py).
 """
 import re, sys, subprocess, urllib.request, io, os, argparse, json
@@ -121,8 +120,6 @@ def main():
     for v in reversed(new):
         print(f"new {'app' if is_app(v) else 'manager'} video: {v['title']} ({v['id']})")
     print(len(new), 'new videos')
-    import video_summaries                       # what the video teaches, for the support bot: a draft to write later
-    for vid in video_summaries.add_drafts(): print('summary draft:', vid)
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'guide_page.py')], check=True)
 
 
