@@ -6,12 +6,12 @@ title: Hiddify Core on OpenWrt
 
 This page shows how to install **Hiddify Core** on an OpenWrt router, give it your connection link, and send the traffic of your whole home network through it. Hiddify Core (`hiddify-core`, also called HiddifyCli) is the engine of the Hiddify app, without the app: see [Hiddify Core](../core/index.md).
 
-!!! note "Written for Hiddify Core 5.9"
-    This page is for Hiddify Core **5.9** (5.9.15) and OpenWrt **23.05 or newer**. OpenWrt **25.12 and newer** use the `apk` package manager; **24.10 and older** use `opkg`. Not sure which one your router has? Run `apk --version`: if it says "not found", your router uses `opkg`. Older guides told you to download `hiddify-cli-linux-…tar.gz` and write a service by hand: that is not needed any more, and those files no longer exist.
+!!! note "Written for Hiddify Core 6.2"
+    This page is for Hiddify Core **6.2** (6.2.1) and OpenWrt **23.05 or newer**. OpenWrt **25.12 and newer** use the `apk` package manager; **24.10 and older** use `opkg`. Not sure which one your router has? Run `apk --version`: if it says "not found", your router uses `opkg`. Older guides told you to download `hiddify-cli-linux-…tar.gz` and write a service by hand: that is not needed any more, and those files no longer exist.
 
 ## Before you start
 
-- **Free space on the router:** Hiddify Core needs about **105 MB** of free storage. Check it on the router:
+- **Free space on the router:** Hiddify Core takes about **135 MB** once installed, so have about **150 MB** free. Check it on the router:
 
     ```bash
     df -h /overlay
@@ -52,7 +52,7 @@ When it finishes, it prints `Installation successful!` and the places of the con
     Each [Hiddify Core release](https://github.com/hiddify/hiddify-core/releases/latest) has a package for every OpenWrt processor type: `.apk` files for OpenWrt 25.12 and newer, `.ipk` files for OpenWrt 24.10 and older.
 
     1. Find your router's package architecture: `apk --print-arch` (or, on OpenWrt 24.10 and older, `opkg print-architecture`, the last line). For example `mipsel_24kc`, `aarch64_cortex-a53` or `x86_64`.
-    2. Download the file with that name from the release, for example `hiddify-core-5.9.15-r0_mipsel_24kc.apk` or `hiddify-core_5.9.15_mipsel_24kc.ipk`, and copy it to `/tmp` on the router.
+    2. Download the file with that name from the release, for example `hiddify-core-6.2.1-r0_mipsel_24kc.apk` or `hiddify-core_6.2.1_mipsel_24kc.ipk`, and copy it to `/tmp` on the router.
     3. Install it: `apk add --allow-untrusted /tmp/hiddify-core-*.apk` (or `opkg install /tmp/hiddify-core_*.ipk`).
     4. Start it: `/etc/init.d/hiddify-core enable && /etc/init.d/hiddify-core restart`.
 
@@ -74,7 +74,57 @@ Hiddify Core's `run` command reads your links and builds the rest of the configu
     /etc/init.d/hiddify-core restart
     ```
 
+Hiddify Core tests the servers of your link and uses the fastest one. If that server stops working, it moves to a working one at its next periodic test, which can take up to about 10 minutes. To make it test again at once, restart the service.
+
+## No link? Use free WARP { #free-warp }
+
+Hiddify Core can register a free [Cloudflare WARP](../core/features/protocols/warp.md) account by itself. This file turns on fake packets and the search for an address that answers on your network:
+
+```bash
+cat > /etc/hiddify-core/warp.json <<'EOF'
+{
+  "endpoints": [
+    { "type": "warp", "tag": "WARP",
+      "noise": { "fake_packet": { "enabled": true, "mode": "quic", "count": "2-4", "delay": "10-30" } },
+      "scanner": { "enabled": true } }
+  ]
+}
+EOF
+uci set hiddify-core.main.conffile='/etc/hiddify-core/warp.json'
+uci commit hiddify-core
+/etc/init.d/hiddify-core restart
+```
+
+### WARP in WARP { #warp-in-warp }
+
+Two tunnels, one inside the other:
+
+```bash
+cat > /etc/hiddify-core/warp2.json <<'EOF'
+{
+  "endpoints": [
+    { "type": "warp", "tag": "WARP 1 §hide§", "unique_identifier": "w1",
+      "noise": { "fake_packet": { "enabled": true, "mode": "quic", "count": "2-4", "delay": "10-30" } },
+      "scanner": { "enabled": true } },
+    { "type": "warp", "tag": "WARP in WARP", "unique_identifier": "w2", "detour": "WARP 1 §hide§" }
+  ]
+}
+EOF
+uci set hiddify-core.main.conffile='/etc/hiddify-core/warp2.json'
+uci commit hiddify-core
+/etc/init.d/hiddify-core restart
+```
+
+!!! warning "Keep `§hide§` in the name of the first WARP"
+    Without it, Hiddify Core can pick between the two WARPs, and it picks the faster one. That is usually the first layer alone, so you would have one layer while you think you have two. `§hide§` takes the first layer out of the choice. Write it the same way in `tag` and in `detour`.
+
 ## Step 3: check that it works
+
+- The service state. `running` means the service is on; only the IP check below shows that you are connected:
+
+    ```bash
+    /etc/init.d/hiddify-core status
+    ```
 
 - The service log:
 
@@ -83,6 +133,12 @@ Hiddify Core's `run` command reads your links and builds the rest of the configu
     ```
 
 - On a phone or computer connected to the router, open a site that shows your IP address. It should show the IP of your proxy server, not your own.
+
+!!! note "When the service is stopped"
+    Stopping the service does not cut the internet of your home: devices go on with your own IP, without the proxy. After a reboot of the router, the service starts and connects by itself.
+
+!!! note "Sites of your own country"
+    In router mode all traffic goes through the proxy, local sites too. If a site, such as your bank, does not open, use mobile data for it.
 
 ## Router mode and proxy mode
 
@@ -111,6 +167,14 @@ uci commit hiddify-core
 | Remove it | `apk del hiddify-core` (or `opkg remove hiddify-core`) |
 
 The package keeps its settings when you upgrade OpenWrt itself (sysupgrade). Every option of Hiddify Core is explained in [Hiddify Core](../core/index.md) and the [command-line reference](../core/cli.md).
+
+## MikroTik routers { #mikrotik }
+
+There is no official Hiddify Core package for RouterOS, the system of MikroTik routers. OpenWrt can replace RouterOS on many models, for example RB5009, hEX (RB750Gr3) and hAP ac³. After that, the steps of this page are the same. Before you start:
+
+- Find your model and its install steps in [OpenWrt's MikroTik guide](https://openwrt.org/toh/mikrotik/common).
+- Check its storage: RB5009 has 1 GB, but many models have only 16 MB and need a USB drive.
+- Back up your settings and export your license. Installing OpenWrt erases the settings; MikroTik's Netinstall tool can bring RouterOS back.
 
 ## Related articles
 
