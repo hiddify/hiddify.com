@@ -1,0 +1,1376 @@
+# What each video of the guide pages teaches. The support bot reads this file to suggest the right video;
+# nothing on the site is built from it. Title: videos.yml. Date and version: video_meta.yml. Link: https://youtu.be/<id>
+# (a chapter: https://youtu.be/<id>?t=<seconds>).
+#
+# offer:    "yes"  = up to date, suggest it when it answers the question
+#           "last" = older version or another app: suggest it only when no "yes" video fits, say it is for an earlier
+#                    version, and give `article` first
+#           "no"   = promo, very old or a retired app: never suggest it
+# lang:     the language spoken in the video
+# pair:     the same topic in the other language, or the video that replaces this one
+# article:  the up-to-date guide on the same topic: https://hiddify.com/fa/<article>/ (Persian), https://hiddify.com/<article>/ (English)
+#           (in a link, write a ? of the path as %3F)
+# fa / en:  what the video teaches
+# asks:     questions the video answers
+# chapters: start time and title of each part
+# draft:    added by itself from the YouTube description (tools/video_summaries.py): write it properly, then remove this line
+#
+# Check the file: python3 tools/video_summaries.py --check
+
+"QGTfAsosVeo":
+  offer: "yes"
+  lang: en
+  pair: "sm0dihcOuT8"
+  article: "app/How-to-use-Hiddify-app"
+  fa: "نسخهٔ انگلیسی معرفی قابلیت‌های تازهٔ اپ هیدیفای ۵."
+  en: "What is new in Hiddify app 5: the new home screen and connection check, keeping only the fastest proxies of a big subscription, a speed test for each proxy, pinning a proxy and seeing why one failed, connection sharing with a QR code, updates from inside the app, and Report a problem."
+  asks:
+    - "What changed in Hiddify 5?"
+    - "How do I test the speed of a proxy?"
+    - "How do I share the connection with another device?"
+    - "How do I report a problem?"
+  chapters:
+    "0:00": "What changed in Hiddify 5?"
+    "0:22": "Eight big changes"
+    "0:48": "1. Home screen and connection check"
+    "2:14": "2. Big subscriptions: only the fastest"
+    "3:19": "3. Speed test"
+    "3:58": "4. The proxy list: pin and why it failed"
+    "5:21": "5. Connection sharing"
+    "5:54": "6. Profiles"
+    "6:41": "7. Updates from inside the app"
+    "6:59": "8. The new core and new protocols"
+    "7:37": "More changes: report a problem, languages, desktop"
+    "8:43": "Wrap-up"
+
+"sm0dihcOuT8":
+  offer: "yes"
+  lang: fa
+  pair: "QGTfAsosVeo"
+  article: "app/How-to-use-Hiddify-app"
+  fa: "قابلیت‌های تازهٔ اپ هیدیفای ۵: صفحهٔ اصلی و بررسی اتصال، روشن ماندن فقط سریع‌ترین پروکسی‌ها در اشتراک‌های بزرگ، تست سرعت هر پروکسی، سنجاق کردن پروکسی و دیدن دلیل خطا، اشتراک‌گذاری اتصال با QR، به‌روزرسانی از داخل اپ و گزارش مشکل."
+  en: "What is new in Hiddify app 5, in Persian: connection check, only the fastest proxies, speed test, pinning, connection sharing, in-app updates and problem reports."
+  asks:
+    - "اپ هیدیفای ۵ چه تغییراتی کرده؟"
+    - "چطور سرعت هر سرور را در اپ تست کنم؟"
+    - "اشتراکم سرورهای زیادی دارد، چه کنم؟"
+    - "چطور یک پروکسی را سنجاق کنم؟"
+    - "چطور اتصال گوشی را با دستگاه دیگر به اشتراک بگذارم؟"
+    - "چطور مشکل اپ را گزارش کنم؟"
+  chapters:
+    "0:00": "هیدیفای ۵: چی عوض شده؟"
+    "0:24": "هشت تغییر مهم"
+    "0:52": "۱. صفحهٔ اصلی و بررسی اتصال"
+    "2:24": "۲. اشتراک‌های بزرگ: فقط سریع‌ترها"
+    "3:33": "۳. تست سرعت"
+    "4:09": "۴. فهرست پروکسی‌ها، سنجاق و دلیل خطا"
+    "5:37": "۵. اشتراک‌گذاری اتصال"
+    "6:15": "۶. پروفایل‌ها"
+    "7:04": "۷. آپدیت از داخل اپ"
+    "7:25": "۸. هستهٔ جدید و پروتکل‌های تازه"
+    "8:04": "چند تغییر دیگه: گزارش مشکل، زبان‌ها، کامپیوتر"
+    "9:14": "جمع‌بندی"
+
+"xgbRr1Ks9RY":
+  offer: "yes"
+  lang: en
+  pair: "7uBMQ9tx334"
+  article: "app/Routing-in-Hiddify-app"
+  fa: "نسخهٔ انگلیسی آموزش صفحهٔ مسیریابی اپ هیدیفای."
+  en: "The Routing page of the Hiddify app: which sites and apps go through the VPN, which go direct and which are blocked. Choosing the region, built-in rules (local sites, ads, LAN), making your own rule, app-based routing on Android and by process name on computers, and resetting the rules."
+  asks:
+    - "How do I open local sites without the VPN?"
+    - "How do I keep a banking app outside the VPN?"
+    - "How do I send only some apps through the VPN?"
+    - "How do I block ads?"
+  chapters:
+    "0:00": "Intro"
+    "0:51": "The routing page and region"
+    "1:40": "Built-in rules"
+    "3:33": "Make your own rule"
+    "5:48": "App-based routing"
+    "6:56": "Backups, reset and troubleshooting"
+    "7:41": "Wrap-up"
+
+"7uBMQ9tx334":
+  offer: "yes"
+  lang: fa
+  pair: "xgbRr1Ks9RY"
+  article: "app/Routing-in-Hiddify-app"
+  fa: "صفحهٔ مسیریابی اپ هیدیفای: کدام سایت و برنامه از فیلترشکن برود، کدام مستقیم و کدام مسدود شود. انتخاب منطقه، قانون‌های آماده (سایت‌های ایران، تبلیغات، شبکهٔ خانه)، ساختن قانون دلخواه، مسیریابی بر اساس برنامه در اندروید و کامپیوتر، و بازنشانی قانون‌ها."
+  en: "The Routing page of the Hiddify app in Persian: which sites and apps use the VPN, go direct or are blocked; built-in rules, own rules, app-based routing."
+  asks:
+    - "چطور سایت‌های ایرانی بدون فیلترشکن باز شوند؟"
+    - "برنامهٔ بانک با فیلترشکن باز نمی‌شود، چه کنم؟"
+    - "چطور فقط چند برنامه از VPN استفاده کنند؟"
+    - "چطور تبلیغات را مسدود کنم؟"
+    - "چطور برای یک سایت قانون بسازم؟"
+  chapters:
+    "0:00": "معرفی"
+    "1:06": "صفحهٔ مسیریابی و منطقه"
+    "2:05": "قانون‌های آماده"
+    "4:28": "ساختن قانون خودتون"
+    "7:09": "مسیریابی بر اساس برنامه"
+    "8:31": "پشتیبان، بازنشانی و رفع مشکل"
+    "9:21": "جمع‌بندی"
+
+"7L-qrI77fNg":
+  offer: "yes"
+  lang: en
+  pair: "ECYZs4vxHWs"
+  article: "app/Chain-Extra-security-and-Proxy-unblocker"
+  fa: "نسخهٔ انگلیسی آموزش «امنیت بیشتر» و «رفع فیلتر پروکسی»."
+  en: "Extra security and Proxy unblocker in the Hiddify app, and which one to turn on: the first is for public proxies you don't trust, the second for your own server when it is blocked. Also WARP settings and choosing the Psiphon country."
+  asks:
+    - "What is Extra security?"
+    - "What does the Proxy unblocker do?"
+    - "My server is blocked, what can I do in the app?"
+    - "How do I change the Psiphon country?"
+  chapters:
+    "0:00": "Intro"
+    "1:01": "Where are they?"
+    "1:36": "Extra security, and how to know it works"
+    "3:33": "Proxy unblocker"
+    "4:22": "The Chain page, WARP settings and Psiphon country"
+    "6:55": "Which one should I use? And if it doesn't connect"
+    "7:41": "Wrap-up"
+
+"ECYZs4vxHWs":
+  offer: "yes"
+  lang: fa
+  pair: "7L-qrI77fNg"
+  article: "app/Chain-Extra-security-and-Proxy-unblocker"
+  fa: "فرق «امنیت بیشتر» و «رفع فیلتر پروکسی» در اپ هیدیفای و این‌که کدام را روشن کنید. اولی برای پروکسی‌های عمومی و نامطمئن است؛ دومی برای وقتی که سرور شخصی خودتان فیلتر شده. تنظیمات وارپ و انتخاب کشور سایفون هم توضیح داده می‌شود."
+  en: "Extra security and Proxy unblocker in the Hiddify app, in Persian: which one to turn on, WARP settings and the Psiphon country."
+  asks:
+    - "امنیت بیشتر چیست و کِی روشنش کنم؟"
+    - "رفع فیلتر پروکسی چه کار می‌کند؟"
+    - "سرورم فیلتر شده، در اپ چه کنم؟"
+    - "کانفیگ رایگان امن است؟"
+    - "چطور کشور سایفون را عوض کنم؟"
+  chapters:
+    "0:00": "معرفی"
+    "1:07": "کجا پیداشون کنیم؟"
+    "1:44": "امنیت بیشتر، و از کجا بفهمم کار می‌کنه"
+    "3:52": "رفع فیلتر پروکسی"
+    "4:45": "صفحهٔ زنجیره، تنظیمات وارپ و کشور سایفون"
+    "7:35": "کدوم رو روشن کنم؟ و اگه وصل نشد"
+    "8:27": "جمع‌بندی"
+
+"ocntmajZ_oI":
+  offer: "yes"
+  lang: en
+  pair: "HOF6NJa55SI"
+  article: "app/Hiddify-on-Android-TV"
+  fa: "نسخهٔ انگلیسی آموزش هیدیفای روی تلویزیون اندروید."
+  en: "Hiddify on Android TV and Google TV: install it, send your subscription link by scanning a QR code instead of typing with the remote, send a profile from the phone app, connect, the Free option, and troubleshooting."
+  asks:
+    - "How do I install Hiddify on a TV?"
+    - "How do I send my link to the TV without typing?"
+  chapters:
+    "0:00": "Intro"
+    "2:07": "Install on the TV"
+    "3:02": "Send the link with a camera"
+    "4:33": "Connect the TV and test the speed"
+    "5:19": "Send from the phone app"
+    "6:53": "The Free option"
+    "7:09": "Troubleshooting"
+    "7:43": "Wrap-up"
+
+"Ry-KWY2R4bU":
+  offer: "no"
+  lang: fa
+  article: "app/How-to-install-Hiddify-app"
+  fa: "ویدیوی معرفی ۴۵ ثانیه‌ای اپ هیدیفای. آموزشی نیست."
+  en: "A 45-second promo of the Hiddify app; not a tutorial."
+
+"nuNEVziq4_I":
+  offer: "no"
+  lang: en
+  article: "app/How-to-install-Hiddify-app"
+  fa: "ویدیوی معرفی ۳۰ ثانیه‌ای اپ هیدیفای به انگلیسی. آموزشی نیست."
+  en: "A 30-second promo of the Hiddify app; not a tutorial."
+
+"Edqx3iI0NpY":
+  offer: "no"
+  lang: fa
+  pair: "jrvQD5xo6PU"
+  article: "app/HiddifyCli-guide"
+  fa: "تیزر کوتاه ویدیوی HiddifyCli؛ خود آموزش ویدیوی jrvQD5xo6PU است."
+  en: "Short teaser of the HiddifyCli video; the tutorial itself is jrvQD5xo6PU."
+
+"HOF6NJa55SI":
+  offer: "yes"
+  lang: fa
+  pair: "ocntmajZ_oI"
+  article: "app/Hiddify-on-Android-TV"
+  fa: "اپ هیدیفای روی تلویزیون اندروید: نصب، فرستادن لینک اشتراک با اسکن QR بدون تایپ با کنترل، ارسال مستقیم از اپ گوشی، وصل شدن، گزینهٔ رایگان و رفع مشکل."
+  en: "Hiddify on Android TV in Persian: install, send the subscription link by scanning a QR code, connect and fix problems."
+  asks:
+    - "چطور هیدیفای را روی تلویزیون نصب کنم؟"
+    - "چطور لینک را بدون تایپ به تلویزیون بفرستم؟"
+    - "ارسال به تلویزیون کار نمی‌کند، چه کنم؟"
+  chapters:
+    "0:00": "معرفی"
+    "2:46": "نصب روی تلویزیون"
+    "3:54": "ارسال لینک با دوربین"
+    "5:47": "اتصال تلویزیون و تست سرعت"
+    "6:41": "ارسال از برنامهٔ گوشی"
+    "8:35": "گزینهٔ رایگان"
+    "8:57": "رفع مشکل"
+    "9:43": "جمع‌بندی"
+
+"UsOrJ9wMUMo":
+  offer: "yes"
+  lang: fa
+  pair: "NGP_uC8edJI"
+  article: "app/How-to-use-Hiddify-app"
+  fa: "آموزش کامل اپ هیدیفای از صفر: دانلود و نصب روی اندروید، آیفون و آیپد، ویندوز، مک و لینوکس، انتخاب زبان و منطقه، افزودن پروفایل (لینک اشتراک خودتان یا پروفایل رایگان وارپ)، وصل شدن و تنظیمات کاربردی. رفع پیام «App is damaged» در مک هم هست."
+  en: "Full Hiddify app tutorial from scratch in Persian: install on every device, add a profile, connect and useful settings."
+  asks:
+    - "چطور اپ هیدیفای را نصب کنم؟"
+    - "چطور لینک اشتراک یا کانفیگ را به اپ اضافه کنم؟"
+    - "چطور با اپ هیدیفای وصل شوم؟"
+    - "پیام App is damaged در مک را چطور رفع کنم؟"
+    - "تازه شروع کرده‌ام، از کجا شروع کنم؟"
+  chapters:
+    "0:00": "معرفی"
+    "0:49": "هیدیفای چیه و از کجا دانلود کنیم"
+    "1:37": "نصب روی اندروید"
+    "3:12": "نصب روی آیفون و آیپد"
+    "3:58": "نصب روی ویندوز"
+    "4:29": "نصب روی مک"
+    "5:20": "نصب روی لینوکس"
+    "6:01": "شروع اولیه: زبان و منطقه"
+    "7:32": "افزودن پروفایل (لینک خودتون یا رایگان)"
+    "9:26": "اتصال"
+    "12:55": "اتصال روی کامپیوتر"
+    "14:30": "تنظیمات کاربردی"
+    "15:16": "جمع‌بندی"
+
+"NGP_uC8edJI":
+  offer: "yes"
+  lang: en
+  pair: "UsOrJ9wMUMo"
+  article: "app/How-to-use-Hiddify-app"
+  fa: "نسخهٔ انگلیسی آموزش کامل اپ هیدیفای: نصب روی همهٔ دستگاه‌ها، افزودن پروفایل، اتصال و تنظیمات کاربردی."
+  en: "Full Hiddify app tutorial from scratch: download and install on Android, iPhone and iPad, Windows, Mac and Linux, choose language and region, add a profile (your own subscription link or the free WARP and Psiphon profile), connect, and the most useful settings. Also fixes \"App is damaged\" on Mac."
+  asks:
+    - "How do I install the Hiddify app?"
+    - "How do I add a subscription link or config?"
+    - "How do I connect?"
+    - "How do I fix \"App is damaged\" on Mac?"
+  chapters:
+    "0:00": "Intro"
+    "0:39": "What Hiddify is and where to download it"
+    "1:18": "Install on Android"
+    "2:35": "Install on iPhone and iPad"
+    "3:14": "Install on Windows"
+    "3:41": "Install on Mac"
+    "4:22": "Install on Linux"
+    "4:55": "First run: language and region"
+    "6:13": "Add a profile (your own link or a free one)"
+    "7:45": "Connect"
+    "10:36": "Connecting on a computer"
+    "11:49": "Useful settings"
+    "12:28": "Wrap-up"
+
+"ywxx5AzQl-s":
+  offer: "last"
+  lang: fa
+  article: "app/Free-profiles-in-Hiddify-app"
+  fa: "وصل شدن رایگان با اپ هیدیفای بدون خرید VPN: معرفی و افزودن کانکشن‌های رایگان داخل اپ، و معرفی کوتاه هیدیفای‌منیجر برای ساخت VPN شخصی."
+  en: "Free connections inside the Hiddify app without buying a VPN, in Persian."
+  asks:
+    - "چطور رایگان وصل شوم؟"
+    - "کانفیگ رایگان از کجا بیاورم؟"
+    - "باید VPN بخرم؟"
+
+"Br3lIHIaUVc":
+  offer: "last"
+  lang: fa
+  article: "app/How-to-use-WARP-on-Hiddify-App"
+  fa: "ساخت کانفیگ رایگان وارپ به شکل حرفه‌ای برای اپ هیدیفای: پارامترهای وارپ، پیدا کردن آی‌پی تمیز، وارپ در وارپ، استفاده از لایسنس و ساخت لینک ساب برای وارپ."
+  en: "Making advanced free WARP configs for the Hiddify app, in Persian: parameters, clean IP scan, WARP in WARP, license key and a subscription link."
+  asks:
+    - "چطور کانفیگ وارپ بسازم؟"
+    - "وارپ در وارپ چیست؟"
+    - "چطور لایسنس وارپ را وارد کنم؟"
+    - "آی‌پی تمیز وارپ را چطور پیدا کنم؟"
+  chapters:
+    "0:00": "مقدمه"
+    "0:30": "توضیح پارامترهای وارپ"
+    "2:33": "ساخت کانفیگ‌ با تغییر پارامترها"
+    "4:32": "اسکن آیپی تمیز برای وارپ"
+    "7:03": "کانفیگ وارپ در وارپ"
+    "8:21": "استفاده از لایسنس وارپ"
+    "8:49": "ایجاد لینک ساب برای وارپ"
+
+"Xv_7TDo80k4":
+  offer: "last"
+  lang: fa
+  article: "app/Free-profiles-in-Hiddify-app"
+  fa: "معرفی فیلترشکن رایگان داخل اپ هیدیفای که از نسخهٔ ۱.۴ آمد."
+  en: "The free VPN built into the Hiddify app since version 1.4, in Persian."
+  asks:
+    - "اپ هیدیفای فیلترشکن رایگان دارد؟"
+
+"NtQ0bQlIRrY":
+  offer: "last"
+  lang: fa
+  article: "app/Settings-of-Hiddify-app"
+  fa: "توضیح تنظیمات پیشرفتهٔ اپ هیدیفای در نسخه‌های اول: Bypass LAN، IPv6، DNS، Mux، حالت سرویس و تونل، پورت‌ها و ترفندهای TLS مثل Fragment. جای گزینه‌ها در نسخه‌های تازه عوض شده است."
+  en: "Advanced settings of early Hiddify app versions, in Persian: DNS, Mux, service mode, ports and TLS tricks. The options have moved since."
+  asks:
+    - "Fragment در اپ هیدیفای چیست؟"
+    - "Mux چیست و کجا روشن می‌شود؟"
+    - "DNS اپ را چطور عوض کنم؟"
+  chapters:
+    "0:00": "مقدمه"
+    "2:14": "سطح لاگ"
+    "3:00": "Bypass Lan"
+    "4:14": "جایگذاری IP مقصد"
+    "4:52": "مسیریابی IPV6 در تونل"
+    "5:39": "DNS خارجی"
+    "5:58": "حالت DNS خارجی"
+    "6:56": "DNS مستقیم"
+    "7:32": "Enable DNS Routing"
+    "7:50": "Enable Mux"
+    "7:55": "Mux Protocol"
+    "8:30": "Max Concurrent Streams"
+    "9:23": "حالت سرویس"
+    "9:31": "Strict Route"
+    "9:46": "مدل تونل"
+    "10:19": "پورت همه منظوره"
+    "10:59": "پورت DNS داخلی"
+    "11:12": "Allow Connection from LAN"
+    "12:40": "TLS Tricks"
+    "15:18": "Enable TLS Mixed SNI Case"
+    "15:35": "Enable TLS Padding"
+    "15:55": "TLS Fragment Size"
+    "16:06": "TLS Fragment Sleep"
+    "16:15": "TLS Padding"
+    "17:00": "لینک تست اتصال"
+    "17:09": "زمان تست اتصال"
+    "17:15": "پورت کلش"
+
+"EjHjLQbC40E":
+  offer: "last"
+  lang: fa
+  pair: "UsOrJ9wMUMo"
+  article: "app/How-to-use-Hiddify-app"
+  fa: "کار با نسخهٔ اول اپ هیدیفای (هیدیفای نکست) روی ویندوز، مک و لینوکس: افزودن پروفایل، تب پروکسی‌ها و لاگ‌ها، و روشن کردن حالت VPN یا TUN."
+  en: "Using the first Hiddify app (Hiddify Next) on Windows, Mac and Linux, in Persian, with TUN mode."
+  asks:
+    - "حالت TUN یا VPN را در کامپیوتر چطور روشن کنم؟"
+  chapters:
+    "0:00": "مقدمه"
+    "1:10": "توضیحات اولیه روی ویندوز"
+    "2:07": "اضافه کردن پروفایل کاربری"
+    "3:40": "توضیح تب پروکسی‌ها"
+    "4:30": "دیدن پروفایل‌ها و کانفیگ‌های اضافه شده"
+    "5:58": "توضیح تب لاگ‌ها"
+    "6:18": "توضیح تب تنظیمات"
+    "8:03": "حالت سرویس یا TUN mode"
+    "8:58": "فایل‌های مسیریابی"
+    "9:31": "دیباگ مود و محدودیت مموری"
+    "9:40": "توضیح تب «درباره»"
+    "10:01": "فعال کردن حالت تانل TUN (یا VPN) روی ویندوز"
+    "11:04": "حالت تانل (یا VPN) روی مک"
+    "12:17": "حالت تانل (یا VPN) روی لینوکس"
+
+"vUaA1AEUy1s":
+  offer: "last"
+  lang: fa
+  pair: "UsOrJ9wMUMo"
+  article: "app/How-to-install-Hiddify-app"
+  fa: "نصب نسخهٔ اول اپ هیدیفای (هیدیفای نکست) روی ویندوز، مک و لینوکس."
+  en: "Installing the first Hiddify app (Hiddify Next) on Windows, Mac and Linux, in Persian."
+  asks:
+    - "چطور هیدیفای را روی ویندوز، مک یا لینوکس نصب کنم؟"
+  chapters:
+    "0:00": "مقدمه"
+    "1:10": "نصب روی ویندوز"
+    "4:28": "نصب روی مک"
+    "5:38": "نصب روی لینوکس"
+
+"jrvQD5xo6PU":
+  offer: "last"
+  lang: fa
+  article: "app/HiddifyCli-guide"
+  fa: "استفاده از HiddifyCli، نسخهٔ خط فرمان هیدیفای، روی سرور و سیستم‌هایی که محیط گرافیکی ندارند."
+  en: "Using HiddifyCli, the command-line version of Hiddify, on servers and systems without a desktop (in Persian)."
+  asks:
+    - "چطور هیدیفای را روی سرور لینوکس بدون محیط گرافیکی اجرا کنم؟"
+    - "HiddifyCli چیست؟"
+
+"qDbI72J-INM":
+  offer: "no"
+  lang: fa
+  article: "manager/client-software-on-android/Tutorial-for-HiddifyNG-app"
+  fa: "آموزش اپ HiddifyNG (اندروید، بر پایهٔ Xray) که دیگر به‌روز نمی‌شود؛ جایش را اپ هیدیفای گرفته است."
+  en: "Tutorial of HiddifyNG, a retired Android app; use the Hiddify app."
+
+"L1VxAcG_7jg":
+  offer: "no"
+  lang: en
+  article: "manager/client-software-on-desktop/Tutorial-for-HiddifyClashDesktop-software"
+  fa: "آموزش Hiddify Clash Desktop (ویندوز، مک و لینوکس) که دیگر به‌روز نمی‌شود؛ جایش را اپ هیدیفای گرفته است."
+  en: "Tutorial of Hiddify Clash Desktop, a retired desktop app; use the Hiddify app."
+
+"Jnnx1VWMlEs":
+  offer: "no"
+  lang: en
+  article: "manager/client-software-on-desktop/Tutorial-for-HiddifyN-software"
+  fa: "آموزش HiddifyN (ویندوز) که دیگر به‌روز نمی‌شود؛ جایش را اپ هیدیفای گرفته است."
+  en: "Tutorial of HiddifyN, a retired Windows app; use the Hiddify app."
+
+"omGIz97mbzM":
+  offer: "no"
+  lang: fa
+  article: "manager/client-software-on-desktop/Tutorial-for-HiddifyClashDesktop-software"
+  fa: "آموزش فارسی Hiddify Clash Desktop که دیگر به‌روز نمی‌شود؛ جایش را اپ هیدیفای گرفته است."
+  en: "Persian tutorial of the retired Hiddify Clash Desktop."
+
+"Pqactnz_PdU":
+  offer: "no"
+  lang: fa
+  article: "manager/client-software-on-android/Tutorial-for-HiddifyNG-app"
+  fa: "معرفی نیم‌دقیقه‌ای اپ HiddifyNG (اندروید، بر پایهٔ Xray) که دیگر به‌روز نمی‌شود؛ جایش را اپ هیدیفای گرفته است."
+  en: "Half-minute intro of the retired HiddifyNG app."
+
+"qT43zDPev6o":
+  offer: "no"
+  lang: en
+  article: "manager/client-software-on-android/Tutorial-for-HiddifyNG-app"
+  fa: "معرفی نیم‌دقیقه‌ای اپ HiddifyNG (اندروید، بر پایهٔ Xray) که دیگر به‌روز نمی‌شود؛ جایش را اپ هیدیفای گرفته است."
+  en: "Half-minute intro of the retired HiddifyNG app."
+
+"o9L2sI2T53Q":
+  offer: "no"
+  lang: fa
+  article: "manager/client-software-on-desktop/Tutorial-for-HiddifyN-software"
+  fa: "آموزش فارسی HiddifyN (ویندوز) که دیگر به‌روز نمی‌شود؛ جایش را اپ هیدیفای گرفته است."
+  en: "Persian tutorial of the retired HiddifyN Windows app."
+
+"hVcWJ8Qg1GQ":
+  offer: "no"
+  lang: en
+  article: "manager/client-software-on-android/Tutorial-for-HiddifyNG-app"
+  fa: "آموزش کوتاه انگلیسی اپ HiddifyNG (اندروید، بر پایهٔ Xray) که دیگر به‌روز نمی‌شود؛ جایش را اپ هیدیفای گرفته است."
+  en: "Short tutorial of the retired HiddifyNG app."
+
+"7B0PO3HM6Vg":
+  offer: "no"
+  lang: fa
+  article: "manager/client-software-on-android/Tutorial-for-HiddifyNG-app"
+  fa: "آموزش کوتاه اپ HiddifyNG (اندروید، بر پایهٔ Xray) که دیگر به‌روز نمی‌شود؛ جایش را اپ هیدیفای گرفته است."
+  en: "Short tutorial of the retired HiddifyNG app, in Persian."
+
+"mUTfYd1_UCM":
+  offer: "no"
+  lang: en
+  article: "app/How-to-use-Hiddify-app"
+  fa: "آموزش اپ قدیمی هیدیفای اندروید بر پایهٔ Clash که دیگر به‌روز نمی‌شود."
+  en: "Tutorial of the retired Clash-based Hiddify Android app."
+
+"8P887E-KMls":
+  offer: "no"
+  lang: fa
+  article: "app/How-to-use-Hiddify-app"
+  fa: "آموزش فارسی اپ قدیمی هیدیفای اندروید بر پایهٔ Clash که دیگر به‌روز نمی‌شود."
+  en: "Persian tutorial of the retired Clash-based Hiddify Android app."
+
+"uZhsyrMFBf4":
+  offer: "yes"
+  lang: fa
+  article: "manager/configuration-and-advanced-settings/Which-protocol-to-turn-on-in-HiddifyManager"
+  fa: "همهٔ پروتکل‌های هیدیفای به زبان ساده: پروتکل، ترنسپورت و TLS چه فرقی دارند، VLESS، Hysteria2، ریالتی، وایرگارد، OpenVPN، تونل DNS، وارپ و سایفون به چه درد می‌خورند، و کدام‌ها را در پنل روشن کنید."
+  en: "All Hiddify protocols in simple words, in Persian: protocol, transport and TLS, what each one is good for, and which to turn on in the panel."
+  asks:
+    - "کدام پروتکل بهتر است؟"
+    - "در پنل کدام پروتکل‌ها را روشن کنم؟"
+    - "فرق VLESS و Hysteria2 و ریالتی چیست؟"
+    - "پروتکل یعنی چه؟"
+    - "تونل DNS چیست؟"
+  chapters:
+    "0:00": "مقدمه"
+    "0:50": "فصل ۱ · پروتکل یعنی چی؟"
+    "2:43": "فصل ۲ · ماشین، جاده، بدنه"
+    "5:24": "فصل ۳ · شبکه‌های ناپایدار"
+    "6:24": "فصل ۴ · پنهان‌کارهای تازه"
+    "7:48": "فصل ۵ · راه‌های زیرزمینی"
+    "9:26": "فصل ۶ · دو باور اشتباه"
+    "10:01": "فصل ۷ · کدوم رو روشن کنم؟"
+    "10:33": "جمع‌بندی"
+
+"lx-INeaQ7gs":
+  offer: "yes"
+  lang: fa
+  pair: "-kQFox1AN6s"
+  article: "manager/configuration-and-advanced-settings/Which-protocol-to-turn-on-in-HiddifyManager"
+  fa: "OpenVPN در هیدیفای‌منیجر ۱۴.۵: به چه درد می‌خورد (مثلاً روترها)، روشن کردنش در پنل، گرفتن فایل ovpn از صفحهٔ کاربر و وصل شدن با اپ هیدیفای. می‌گوید در ۱۴.۵ حجم OpenVPN شمرده نمی‌شود."
+  en: "OpenVPN in Hiddify Manager 14.5, in Persian: turn it on, get the .ovpn file from the user page and connect."
+  asks:
+    - "چطور OpenVPN را در پنل روشن کنم؟"
+    - "فایل ovpn را از کجا بگیرم؟"
+    - "روی روتر چطور وصل شوم؟"
+    - "چرا حجم OpenVPN حساب نمی‌شود؟"
+  chapters:
+    "0:00": "روتری که برنامه قبول نمی‌کنه"
+    "0:27": "تو این ویدیو"
+    "0:48": "۱. OpenVPN چیه؟"
+    "2:21": "۲. روشن کردن در هیدیفای منیجر"
+    "4:03": "۳. فایل ovpn از صفحهٔ کاربر"
+    "5:51": "۴. وصل شدن با اپ هیدیفای"
+    "7:14": "۵. نکته‌ها و اگه وصل نشد"
+    "7:54": "جمع‌بندی"
+
+"GgEy60H3p6o":
+  offer: "yes"
+  lang: fa
+  pair: "iQDRBul41V0"
+  article: "manager/configuration-and-advanced-settings/Multi-server-with-nodes-on-HiddifyManager"
+  fa: "چند سرور در کشورهای مختلف با یک پنل (مولتی لوکیشن): نود چیست، افزودن نود، خواندن کارت نود، وقتی نود در دسترس نیست چه کنیم، و خروجی‌ها (وارپ، Socks، Tor، سایفون) که به همهٔ نودها کپی می‌شوند."
+  en: "Several servers under one Hiddify Manager panel with nodes, in Persian: add a node, fix an unreachable node, outbounds."
+  asks:
+    - "چطور چند سرور را با یک پنل مدیریت کنم؟"
+    - "مولتی لوکیشن در هیدیفای چطور است؟"
+    - "نود در دسترس نیست، چه کنم؟"
+    - "چطور یک لینک چند کشور داشته باشد؟"
+    - "خروجی وارپ یا Socks را چطور اضافه کنم؟"
+  chapters:
+    "0:00": "یه پنل، چند کشور"
+    "0:24": "تو این ویدیو"
+    "0:48": "۱. نود چیه؟"
+    "2:14": "۲. قبل از شروع"
+    "2:48": "۳. افزودن نود"
+    "4:33": "۴. کارت نود"
+    "6:02": "۵. وقتی نود مشکل داره"
+    "7:29": "۶. خروجی‌ها، برای همهٔ نودها"
+    "8:41": "نکته‌ها و جمع‌بندی"
+
+"PM1p44tT5S0":
+  offer: "yes"
+  lang: fa
+  pair: "b4mufh-YGZw"
+  article: "manager/installation-and-setup/Install-Hiddify-using-Docker"
+  fa: "ساخت فیلترشکن شخصی از صفر با هیدیفای‌منیجر ۱۴.۵ و داکر: سرور چه مشخصاتی می‌خواهد، وصل شدن با SSH، نصب با یک دستور، راه‌اندازی سریع پنل در شش قدم، ساخت کاربر و اولین اتصال، بکاپ، به‌روزرسانی و رفع مشکل."
+  en: "Your own VPN from scratch with Hiddify Manager 14.5 on Docker, in Persian: server specs, one-command install, quick setup, first user, backup and troubleshooting."
+  asks:
+    - "چطور برای خودم فیلترشکن شخصی بسازم؟"
+    - "چطور هیدیفای‌منیجر را نصب کنم؟"
+    - "نصب پنل با داکر چطور است؟"
+    - "سرور چه مشخصاتی لازم دارد؟"
+    - "بعد از نصب پنل چه کار کنم؟"
+    - "لینک ادمین را گم کرده‌ام (داکر)"
+  chapters:
+    "0:00": "معرفی: چرا سرور شخصی و چرا داکر"
+    "1:21": "۱. سرور: خرید، مشخصات، پورت‌ها و SSH"
+    "2:56": "۲. نصب با یک دستور داکر"
+    "4:16": "۳. راه‌اندازی سریع پنل در شش قدم"
+    "7:06": "۴. ساختن کاربر و اولین اتصال"
+    "8:05": "۵. نگهداری: دستورها، بکاپ و رفع مشکل"
+    "9:21": "قدم بعدی و جمع‌بندی"
+
+"xWkBmzgiuns":
+  offer: "no"
+  lang: fa
+  pair: "aVrb1pjQbGU"
+  article: "manager/configuration-and-advanced-settings/How-to-set-up-Telegram-proxy-on-Hiddify"
+  fa: "شورت ۳۰ ثانیه‌ای وب‌پروکسی تلگرام؛ آموزش کامل ویدیوی aVrb1pjQbGU است."
+  en: "A 30-second Short; the full tutorial is aVrb1pjQbGU."
+
+"xNzgSsBVZAs":
+  offer: "yes"
+  lang: fa
+  pair: "KF9Hn9HSaeU"
+  article: "manager/configuration-and-advanced-settings/How-to-use-the-panel-tools-in-HiddifyManager"
+  fa: "پنج ابزار کمتر دیده‌شدهٔ هیدیفای‌منیجر ۱۴.۵: سلامت کانفیگ‌ها، تست کانفیگ، اسکنر (آی‌پی تمیز کلادفلر، Fragment و SNI ریالتی)، رمزگشای لینک، و سایت جعلی و بستن سایت‌های داخلی برای شناسایی نشدن سرور."
+  en: "Five lesser-known tools of Hiddify Manager 14.5, in Persian: config health, config tester, scanner, text decoders, decoy site."
+  asks:
+    - "از کجا بفهمم کدام کانفیگ خراب است؟"
+    - "چطور آی‌پی تمیز کلادفلر را از داخل پنل پیدا کنم؟"
+    - "بهترین SNI ریالتی را چطور پیدا کنم؟"
+    - "چطور سرورم دیرتر شناسایی شود؟"
+    - "چطور کانفیگ یک کاربر را تست کنم؟"
+  chapters:
+    "0:00": "معرفی"
+    "0:58": "۱. سلامت کانفیگ‌ها"
+    "2:58": "۲. تست کانفیگ"
+    "4:13": "۳. اسکنر: آی‌پی، Fragment و SNI ریالیتی"
+    "6:30": "۴. رمزگشای متن"
+    "7:24": "۵. آدرس سایت جعلی و بلاک سایت‌های ایرانی"
+    "8:27": "نصب هیدیفای منیجر ۱۴.۵"
+    "8:44": "جمع‌بندی"
+
+"iJPj30yc2ag":
+  offer: "last"
+  lang: fa
+  pair: "PM1p44tT5S0"
+  article: "manager/installation-and-setup/guide"
+  fa: "نصب و راه‌اندازی هیدیفای‌منیجر نسخهٔ ۱۰ از صفر. ظاهر پنل از نسخهٔ ۱۴ عوض شده است."
+  en: "Installing Hiddify Manager 10 from scratch, in Persian. The panel looks different since version 14."
+  asks:
+    - "چطور هیدیفای‌منیجر را بدون داکر نصب کنم؟"
+
+"tRrulSA8rZU":
+  offer: "last"
+  lang: fa
+  article: "manager/installation-and-setup/Installation-prerequisites"
+  fa: "آماده کردن سرور پیش از نصب هیدیفای‌منیجر: تنظیمات پایهٔ سرور و مخزن‌های اوبونتو."
+  en: "Preparing the server before installing Hiddify Manager, in Persian: base settings and Ubuntu repositories."
+  asks:
+    - "پیش از نصب پنل روی سرور چه کار کنم؟"
+    - "مخزن‌های اوبونتو را چطور عوض کنم؟"
+
+"GVEHJUOojUY":
+  offer: "last"
+  lang: fa
+  article: "manager/installation-and-setup/Installation-prerequisites"
+  fa: "خرید سرور مجازی (VPS) با رمزارز و بدون احراز هویت، و معرفی چند سایت فروش سرور. قیمت و شرایط سایت‌ها ممکن است عوض شده باشد."
+  en: "Buying a VPS with crypto and without ID, in Persian. Prices and terms may have changed."
+  asks:
+    - "از کجا سرور بخرم؟"
+    - "چطور با ارز دیجیتال سرور بخرم؟"
+
+"sZzXI7BGClI":
+  offer: "last"
+  lang: fa
+  article: "manager/domain-worker-cdn-and-tunneling/Domain-types-and-how-to-register-them"
+  fa: "خرید دامنه از Hostinger با ارز دیجیتال و ساخت حساب کلادفلر برای آن."
+  en: "Buying a domain from Hostinger with crypto and making a Cloudflare account, in Persian."
+  asks:
+    - "چطور دامنه بخرم؟"
+    - "چطور حساب کلادفلر بسازم؟"
+
+"DunP8wfctyA":
+  offer: "no"
+  lang: fa
+  pair: "xNzgSsBVZAs"
+  article: "manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly"
+  fa: "معرفی قابلیت‌های هیدیفای‌منیجر در تابستان ۲۰۲۳؛ قدیمی است."
+  en: "Hiddify Manager features in mid-2023, in Persian; outdated."
+
+"pydED363X-o":
+  offer: "no"
+  lang: fa
+  pair: "PM1p44tT5S0"
+  article: "manager/installation-and-setup/guide"
+  fa: "نصب هیدیفای‌منیجر نسخهٔ ۸؛ قدیمی است."
+  en: "Installing Hiddify Manager 8, in Persian; outdated."
+
+"h0yk3Vm3hcI":
+  offer: "no"
+  lang: fa
+  pair: "PM1p44tT5S0"
+  article: "manager/installation-and-setup/guide"
+  fa: "نصب هیدیفای‌منیجر نسخهٔ ۷ تا ساخت کاربر و وصل شدن؛ قدیمی است."
+  en: "Hiddify Manager 7 from install to first connection, in Persian; outdated."
+
+"_LYFqrXVupI":
+  offer: "no"
+  lang: fa
+  pair: "PM1p44tT5S0"
+  article: "manager/installation-and-setup/guide"
+  fa: "نصب نسخهٔ خیلی قدیمی هیدیفای‌منیجر (اوایل ۲۰۲۳)."
+  en: "Installing a very old Hiddify Manager (early 2023), in Persian."
+
+"-a4tfRUsrNY":
+  offer: "no"
+  lang: fa
+  article: "manager/installation-and-setup/guide"
+  fa: "معرفی امکانات پنل هیدیفای در نسخهٔ ۷؛ قدیمی است."
+  en: "Features of the Hiddify panel in version 7, in Persian; outdated."
+
+"s1QZD1Ujdds":
+  offer: "last"
+  lang: fa
+  article: "manager/installation-and-setup/Quick-Installation-on-Oracle-Cloud"
+  fa: "نصب هیدیفای روی سرور Oracle Cloud؛ برای نسخهٔ خیلی قدیمی پنل است و فقط بخش Oracle هنوز به کار می‌آید."
+  en: "Hiddify on Oracle Cloud, in Persian; made for a very old panel version, only the Oracle part is still useful."
+  asks:
+    - "چطور روی اوراکل نصب کنم؟"
+
+"hRRg10BURJI":
+  offer: "last"
+  lang: fa
+  article: "manager/installation-and-setup/Quick-installation-on-Vultr-Servers"
+  fa: "نصب هیدیفای روی سرور Vultr؛ برای نسخهٔ خیلی قدیمی پنل است."
+  en: "Hiddify on Vultr, in Persian; made for a very old panel version."
+  asks:
+    - "چطور روی ولتر نصب کنم؟"
+
+"06fMizOb-DE":
+  offer: "last"
+  lang: fa
+  article: "manager/installation-and-setup/Quick-Installation-on-OVH-Servers"
+  fa: "نصب هیدیفای روی سرور OVH؛ برای نسخهٔ خیلی قدیمی پنل است."
+  en: "Hiddify on OVH, in Persian; made for a very old panel version."
+  asks:
+    - "چطور روی OVH نصب کنم؟"
+
+"l-KKRus2KS0":
+  offer: "last"
+  lang: fa
+  article: "manager/domain-worker-cdn-and-tunneling/Domain-types-and-how-to-register-them"
+  fa: "گرفتن زیردامنهٔ رایگان از FreeDNS برای پنل، تا گواهی رایگان بگیرد."
+  en: "Getting a free subdomain from FreeDNS for the panel, in Persian."
+  asks:
+    - "چطور دامنهٔ رایگان بگیرم؟"
+
+"tcd1wBUR3cY":
+  offer: "last"
+  lang: fa
+  pair: "GVEHJUOojUY"
+  article: "manager/installation-and-setup/Installation-prerequisites"
+  fa: "ویدیوی کوتاه ۲۰۲۳ دربارهٔ خرید سرور از ایران."
+  en: "Short 2023 video about buying a server from Iran, in Persian."
+  asks:
+    - "از ایران چطور سرور بخرم؟"
+
+"-kQFox1AN6s":
+  offer: "yes"
+  lang: en
+  pair: "lx-INeaQ7gs"
+  article: "manager/configuration-and-advanced-settings/Which-protocol-to-turn-on-in-HiddifyManager"
+  fa: "نسخهٔ انگلیسی OpenVPN در هیدیفای‌منیجر ۱۴.۵."
+  en: "OpenVPN in Hiddify Manager 14.5: where it helps (routers, for example), turning it on in the panel, getting the .ovpn file from the user page, and connecting with the Hiddify app. In 14.5 its traffic is not counted."
+  asks:
+    - "How do I turn on OpenVPN in the panel?"
+    - "Where is the .ovpn file?"
+    - "How do I connect a router?"
+  chapters:
+    "0:00": "A router that takes no apps"
+    "0:27": "In this video"
+    "0:48": "1. What is OpenVPN?"
+    "2:16": "2. Turn it on in Hiddify Manager"
+    "3:54": "3. The user's .ovpn file"
+    "5:34": "4. Connect with the Hiddify app"
+    "6:51": "5. Good to know & if it doesn't connect"
+    "7:30": "Summary"
+
+"iQDRBul41V0":
+  offer: "yes"
+  lang: en
+  pair: "GgEy60H3p6o"
+  article: "manager/configuration-and-advanced-settings/Multi-server-with-nodes-on-HiddifyManager"
+  fa: "نسخهٔ انگلیسی آموزش نودها و خروجی‌ها در هیدیفای‌منیجر."
+  en: "Several servers in different countries under one Hiddify Manager panel: what a node is, adding one, reading the node card, what to do when a node is not reachable, and outbounds (WARP, Socks, Tor, Psiphon) that are copied to every node."
+  asks:
+    - "How do I manage several servers with one panel?"
+    - "How do I add a node?"
+    - "A node is not reachable, what now?"
+    - "How do outbounds work?"
+  chapters:
+    "0:00": "One panel, many countries"
+    "0:24": "In this video"
+    "0:47": "1. What is a node?"
+    "2:06": "2. Before you start"
+    "2:38": "3. Adding a node"
+    "4:21": "4. The node card"
+    "5:41": "5. When a node has a problem"
+    "7:02": "6. Outbounds, for every node"
+    "8:11": "Tips and summary"
+
+"b4mufh-YGZw":
+  offer: "yes"
+  lang: en
+  pair: "PM1p44tT5S0"
+  article: "manager/installation-and-setup/Install-Hiddify-using-Docker"
+  fa: "نسخهٔ انگلیسی نصب هیدیفای‌منیجر با داکر، از سرور خالی تا اولین اتصال."
+  en: "Your own private VPN from scratch with Hiddify Manager 14.5 on Docker: server specs and SSH, install with one command, the panel's Quick setup in six steps, creating a user and the first connection, backup, updates and troubleshooting."
+  asks:
+    - "How do I make my own VPN server?"
+    - "How do I install Hiddify Manager?"
+    - "How do I install the panel with Docker?"
+    - "What server do I need?"
+  chapters:
+    "0:00": "Intro: why your own server, why Docker"
+    "1:14": "1. Server: provider, specs, ports and SSH"
+    "2:38": "2. One-command Docker install"
+    "3:52": "3. Panel Quick setup in six steps"
+    "6:33": "4. Creating a user and the first connection"
+    "7:28": "5. Maintenance: commands, backup, troubleshooting"
+    "8:41": "Next step and summary"
+
+"KF9Hn9HSaeU":
+  offer: "yes"
+  lang: en
+  pair: "xNzgSsBVZAs"
+  article: "manager/configuration-and-advanced-settings/How-to-use-the-panel-tools-in-HiddifyManager"
+  fa: "نسخهٔ انگلیسی پنج ابزار پنهان هیدیفای‌منیجر ۱۴.۵."
+  en: "Five lesser-known tools of Hiddify Manager 14.5: Config Health, Config Tester, the Scanner (clean Cloudflare IPs, Fragment and REALITY SNI), Text Decoders, and the decoy site with blocking domestic sites to make the server harder to detect."
+  asks:
+    - "How do I find broken configs?"
+    - "How do I find a clean Cloudflare IP in the panel?"
+    - "How do I find a good REALITY SNI?"
+    - "How do I make my server harder to detect?"
+  chapters:
+    "0:00": "Intro"
+    "0:49": "1. Config Health"
+    "2:30": "2. Config Tester"
+    "3:39": "3. Scanner: IPs, Fragment and REALITY SNI"
+    "5:37": "4. Text Decoders"
+    "6:24": "5. Decoy Site and Block Domestic Sites"
+    "7:22": "Install Hiddify Manager 14.5"
+    "7:34": "Wrap-up"
+
+"tbkb20ci-5o":
+  offer: "no"
+  lang: en
+  pair: "5ude_1SnwtI"
+  article: "manager/configuration-and-advanced-settings/How-to-set-up-Telegram-proxy-on-Hiddify"
+  fa: "شورت انگلیسی وب‌پروکسی تلگرام؛ آموزش کامل ویدیوی 5ude_1SnwtI است."
+  en: "A 30-second Short; the full tutorial is 5ude_1SnwtI."
+
+"pt3gOIRgfoo":
+  offer: "no"
+  lang: en
+  article: "manager/installation-and-setup/guide"
+  fa: "تیزر یک‌دقیقه‌ای هیدیفای‌منیجر ۱۰. آموزشی نیست."
+  en: "One-minute promo of Hiddify Manager 10; not a tutorial."
+
+"LEgkCj-FYoE":
+  offer: "no"
+  lang: en
+  article: "manager/installation-and-setup/guide"
+  fa: "معرفی یک‌دقیقه‌ای پروژهٔ هیدیفای. آموزشی نیست."
+  en: "One-minute introduction of the Hiddify project; not a tutorial."
+
+"PcCfSkMjx4w":
+  offer: "no"
+  lang: en
+  pair: "KF9Hn9HSaeU"
+  article: "manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly"
+  fa: "معرفی قابلیت‌های پنل در تابستان ۲۰۲۳ به انگلیسی؛ قدیمی است."
+  en: "Hiddify panel features in mid-2023; outdated."
+
+"XSwCE35lqmU":
+  offer: "no"
+  lang: en
+  pair: "b4mufh-YGZw"
+  article: "manager/installation-and-setup/guide"
+  fa: "نصب نسخهٔ خیلی قدیمی پنل روی اوبونتو با SSH، به انگلیسی."
+  en: "Installing a very old panel version on Ubuntu over SSH."
+
+"aVrb1pjQbGU":
+  offer: "yes"
+  lang: fa
+  pair: "5ude_1SnwtI"
+  article: "manager/configuration-and-advanced-settings/How-to-set-up-Telegram-proxy-on-Hiddify"
+  fa: "پروکسی وب تلگرام پشت CDN کلادفلر با هیدیفای‌منیجر ۱۴، از صفر: خرید سرور، SSH، نصب، راه‌اندازی سریع، افزودن دامنهٔ CDN، روشن کردن پروکسی وب تلگرام، ساخت کاربر و وصل شدن تلگرام با یک کلیک."
+  en: "Telegram web proxy behind the Cloudflare CDN with Hiddify Manager 14, in Persian, from buying the server to connecting Telegram."
+  asks:
+    - "چطور پروکسی تلگرام بسازم؟"
+    - "پروکسی تلگرامم زود فیلتر می‌شود، چه کنم؟"
+    - "چطور دامنهٔ CDN به پنل اضافه کنم؟"
+    - "CDN چیست و چرا لازم است؟"
+  chapters:
+    "0:00": "معرفی"
+    "0:46": "پیش‌نیازها و خرید سرور"
+    "1:41": "اتصال به سرور با SSH"
+    "3:37": "نصب هیدیفای منیجر با یک دستور"
+    "5:20": "راه‌اندازی سریع پنل"
+    "6:54": "CDN چیست و چرا لازمش داریم؟"
+    "8:15": "افزودن دامنهٔ CDN"
+    "11:00": "پروتکل‌ها و فعال‌سازی پروکسی وب تلگرام"
+    "12:47": "ساخت کاربر با ۱۰۰ گیگ حجم"
+    "15:12": "اتصال تلگرام با یک کلیک"
+    "16:56": "رفع مشکل: Apply configs"
+    "17:25": "جمع‌بندی"
+
+"x5Tb6GUVvI0":
+  offer: "yes"
+  lang: fa
+  article: "manager/installation-and-setup/Upgrade-from-version-12-to-14-of-HiddifyManager"
+  fa: "معرفی هیدیفای‌منیجر ۱۴: پنل بازطراحی‌شده، پروتکل‌ها و روش‌های اتصال تازه، و پروکسی تلگرام پشت CDN. معرفی است، نه آموزش قدم‌به‌قدم نصب."
+  en: "Introducing Hiddify Manager 14, in Persian: the redesigned panel, new protocols and the Telegram proxy behind a CDN. An overview, not an install guide."
+  asks:
+    - "هیدیفای‌منیجر ۱۴ چه چیزهای تازه‌ای دارد؟"
+    - "به نسخهٔ ۱۴ ارتقا بدهم؟"
+
+"OfvKL9CaOQU":
+  offer: "no"
+  lang: fa
+  pair: "ui0PCRfF9v4"
+  article: "manager/configuration-and-advanced-settings/How-to-configure-Hiddify-panel-properly"
+  fa: "پیکربندی کامل پنل در نسخهٔ ۸؛ قدیمی است."
+  en: "Full configuration of panel version 8, in Persian; outdated."
+
+"aZEkJ54LIao":
+  offer: "last"
+  lang: fa
+  article: "manager/configuration-and-advanced-settings/The-user-page-on-HiddifyManager"
+  fa: "صفحهٔ کاربر در هیدیفای‌منیجر ۱۰: نحوهٔ اتصال، لینک اشتراک، پیوند کوتاه موقت، پروکسی تلگرام، DoH و تست سرعت."
+  en: "The user page of Hiddify Manager 10, in Persian: how to connect, subscription link, short link, Telegram proxy, DoH and speed test."
+  asks:
+    - "کاربر لینکش را از کجا بگیرد؟"
+    - "صفحهٔ کاربر چه بخش‌هایی دارد؟"
+    - "لینک کوتاه موقت چیست؟"
+  chapters:
+    "0:00": "مقدمه"
+    "1:12": "صفحه اصلی"
+    "1:42": "پشتیبانی"
+    "3:55": "نحوه اتصال"
+    "4:50": "لینک اشتراک"
+    "5:08": "پیوند کوتاه موقت"
+    "5:49": "همه تنظیمات"
+    "6:30": "پراکسی تلگرام"
+    "7:23": "DoH"
+    "10:27": "تست سرعت"
+
+"ui0PCRfF9v4":
+  offer: "last"
+  lang: fa
+  article: "manager/configuration-and-advanced-settings/Settings-reference"
+  fa: "تنظیمات هیدیفای‌منیجر نسخهٔ ۱۰، بخش به بخش: پروکسی تلگرام، TLS و Fragment، MUX، SSH، هیستریا، وارپ، ریالتی، وایرگارد و شادوساکس. جای گزینه‌ها در نسخهٔ ۱۴ عوض شده است."
+  en: "Settings of Hiddify Manager 10 section by section, in Persian. The options have moved in version 14."
+  asks:
+    - "MUX در پنل چیست؟"
+    - "Fragment را در پنل چطور تنظیم کنم؟"
+    - "وارپ را در پنل چطور روشن کنم؟"
+  chapters:
+    "0:00": "مقدمه"
+    "1:04": "تنظیمات هیدیفای منیجر"
+    "1:18": "تنظیمات ادمین"
+    "1:25": "شخصی‌سازی صفحه کاربران"
+    "1:49": "تنظیمات عمومی"
+    "4:17": "تنظیمات پروکسی"
+    "5:43": "پروکسی تلگرام"
+    "6:50": "تنظیمات HTTP"
+    "7:31": "تنظیمات TLS"
+    "7:54": "پیکربندی MUX"
+    "11:29": "ترفند TLS"
+    "15:53": "پروکسی SSH"
+    "16:28": "تنظیمات هیستریا"
+    "16:51": "تنظیمات پیشرفته"
+    "17:56": "تنظیمات خیلی پیشرفته"
+    "19:09": "وارپ WARP"
+    "21:51": "ریالیتی"
+    "22:07": "وایرگارد"
+    "22:33": "شادوساکس"
+
+"T1SKHk6HDks":
+  offer: "last"
+  lang: fa
+  pair: "xNzgSsBVZAs"
+  article: "manager/configuration-and-advanced-settings/How-to-use-Reality-on-Hiddify"
+  fa: "اسکنر جداگانهٔ ریالتی که روی سرور و کامپیوتر نصب می‌شود تا بهترین SNI را پیدا کند. در نسخهٔ ۱۴.۵ همین کار از داخل پنل انجام می‌شود (ویدیوی xNzgSsBVZAs)."
+  en: "The separate Reality scanner for finding the best SNI, in Persian. Since 14.5 the panel does this itself (video xNzgSsBVZAs)."
+  asks:
+    - "بهترین SNI برای ریالتی را چطور پیدا کنم؟"
+
+"QtS7595cH30":
+  offer: "last"
+  lang: fa
+  article: "manager/configuration-and-advanced-settings/How-to-use-Reality-on-Hiddify"
+  fa: "تنظیم ریالتی در پنل، نسخهٔ ۲۰۲۳. مراحل در پنل تازه فرق دارد."
+  en: "Setting up Reality in the panel, a 2023 version in Persian. The steps differ in the new panel."
+  asks:
+    - "ریالتی را چطور در پنل فعال کنم؟"
+
+"N819QPAtkrk":
+  offer: "no"
+  lang: fa
+  pair: "QtS7595cH30"
+  article: "manager/configuration-and-advanced-settings/How-to-use-Reality-on-Hiddify"
+  fa: "ویدیوی کمتر از یک دقیقه دربارهٔ ریالتی در نسخهٔ ۹؛ قدیمی است."
+  en: "Under a minute about Reality in version 9, in Persian; outdated."
+
+"Pzk2Y9Q4n_s":
+  offer: "last"
+  lang: fa
+  article: "manager/configuration-and-advanced-settings/How-to-connect-and-troubleshoot-via-SSH"
+  fa: "وصل شدن به سرور با SSH و کار با منوی هیدیفای. منو در نسخه‌های تازه گزینه‌های بیشتری دارد."
+  en: "Connecting over SSH and using the Hiddify menu, in Persian. The menu has more options now."
+  asks:
+    - "منوی هیدیفای در SSH چطور کار می‌کند؟"
+    - "پنل باز نمی‌شود، از SSH چه کنم؟"
+
+"4o4lDfOtpRw":
+  offer: "last"
+  lang: fa
+  article: "manager/configuration-and-advanced-settings/How-to-set-up-and-use-Telegram-bot-on-Hiddify-panel"
+  fa: "ساخت بات تلگرام و وصل کردنش به پنل، و ساخت و ویرایش کاربر از داخل بات."
+  en: "Making a Telegram bot, connecting it to the panel and managing users from it, in Persian."
+  asks:
+    - "چطور بات تلگرام را به پنل وصل کنم؟"
+    - "چطور از تلگرام کاربر بسازم؟"
+
+"5ude_1SnwtI":
+  offer: "yes"
+  lang: en
+  pair: "aVrb1pjQbGU"
+  article: "manager/configuration-and-advanced-settings/How-to-set-up-Telegram-proxy-on-Hiddify"
+  fa: "نسخهٔ انگلیسی ساخت پروکسی تلگرام پشت کلادفلر."
+  en: "Telegram without filtering: a Telegram proxy behind Cloudflare with Hiddify Manager."
+  asks:
+    - "How do I make a Telegram proxy?"
+    - "My Telegram proxy gets blocked, what can I do?"
+
+"eFNPBSy8_to":
+  offer: "last"
+  lang: en
+  article: "manager/configuration-and-advanced-settings/How-to-backup-and-restore-panel-on-Hiddify"
+  fa: "بکاپ گرفتن از پنل و بازیابی آن روی سرور دیگر، به انگلیسی، همراه با تنظیم دامنه بعد از انتقال."
+  en: "Backing up the panel and restoring it, including the domain and DNS setup afterwards. Made for a 2023 version."
+  asks:
+    - "How do I back up the panel?"
+    - "How do I move the panel to a new server?"
+  chapters:
+    "0:00": "Introduction"
+    "0:41": "Exporting the backup"
+    "1:07": "Importing the backup"
+    "2:11": "Finalizing the restore"
+    "3:10": "Domain and DNS setup"
+
+"XM9l-WCjNuo":
+  offer: "last"
+  lang: en
+  pair: "4o4lDfOtpRw"
+  article: "manager/configuration-and-advanced-settings/How-to-set-up-and-use-Telegram-bot-on-Hiddify-panel"
+  fa: "بات تلگرام پنل به انگلیسی."
+  en: "Setting up the panel's Telegram bot and what it can do."
+  asks:
+    - "How do I connect a Telegram bot to the panel?"
+
+"nOe7FhajX3g":
+  offer: "last"
+  lang: en
+  article: "manager/configuration-and-advanced-settings/How-to-use-Reality-on-Hiddify"
+  fa: "تنظیم ریالتی در پنل به انگلیسی، نسخهٔ ۲۰۲۳."
+  en: "Setting up Reality in the panel: what it is, domains, server names and supported clients. A 2023 version; the steps differ in the new panel."
+  asks:
+    - "How do I set up Reality?"
+  chapters:
+    "0:00": "Intro"
+    "0:18": "Requirements"
+    "0:28": "GitHub"
+    "0:35": "Wiki"
+    "0:41": "What is Reality"
+    "1:17": "Domains"
+    "1:32": "Connection Quality"
+    "1:50": "Multiple Server Names"
+    "2:31": "Yellow Warning"
+    "2:53": "Proxy Stack"
+    "3:07": "Share Domain Points"
+    "3:28": "Supported Clients"
+    "4:01": "Outro"
+
+"vBrD9iYeIrM":
+  offer: "last"
+  lang: fa
+  article: "manager/domain-worker-cdn-and-tunneling/What-is-CDN-and-how-does-it-help-us?"
+  fa: "CDN چیست و چطور به عبور از فیلترینگ کمک می‌کند. مفهومش هنوز درست است."
+  en: "What a CDN is and how it helps against filtering, in Persian. The concept is still valid."
+  asks:
+    - "CDN چیست؟"
+    - "چرا باید از کلادفلر استفاده کنم؟"
+
+"zq2sq43R1i0":
+  offer: "last"
+  lang: fa
+  pair: "G7uB_xSQc3Y"
+  article: "manager/domain-worker-cdn-and-tunneling/Domain-types-and-how-to-register-them"
+  fa: "انواع دامنه و ثبت آن‌ها در پنل، نسخهٔ ۲۰۲۳."
+  en: "Domain types and how to register them in the panel, a 2023 version in Persian."
+  asks:
+    - "انواع دامنه در هیدیفای چیست؟"
+
+"G7uB_xSQc3Y":
+  offer: "last"
+  lang: fa
+  article: "manager/domain-worker-cdn-and-tunneling/Domain-types-and-how-to-register-them"
+  fa: "تنظیم دامنه‌ها و پروکسی‌های مختلف در هیدیفای‌منیجر ۱۰: مستقیم، CDN و حالت‌های دیگر."
+  en: "Domains and proxies in Hiddify Manager 10, in Persian."
+  asks:
+    - "چطور دامنه به پنل اضافه کنم؟"
+    - "فرق دامنهٔ مستقیم و CDN چیست؟"
+
+"x44qGcnpBSE":
+  offer: "last"
+  lang: fa
+  article: "manager/domain-worker-cdn-and-tunneling/Tutorial-for-using-wildcard-subdomains-on-Hiddify"
+  fa: "زیردامنه‌های متغیر برای هر کاربر تا زیردامنه دیرتر بسته شود؛ ویدیوی کوتاه ۲۰۲۳."
+  en: "Random subdomains per user so they get blocked later; a short 2023 video in Persian."
+  asks:
+    - "زیردامنهٔ متغیر چیست؟"
+
+"kz_Ih__jS9c":
+  offer: "last"
+  lang: fa
+  article: "manager/domain-worker-cdn-and-tunneling/How-to-use-desired-clean-IPs-based-on-a-specific-format"
+  fa: "تنظیم آی‌پی خودکار برای دامنه‌های CDN تا هر اپراتور آی‌پی تمیز خودش را بگیرد؛ نسخهٔ ۲۰۲۳."
+  en: "Automatic clean IPs per operator for CDN domains, a 2023 version in Persian."
+  asks:
+    - "چطور برای هر اپراتور آی‌پی جدا بگذارم؟"
+
+"HHq4EQoUHXY":
+  offer: "last"
+  lang: fa
+  pair: "xNzgSsBVZAs"
+  article: "manager/domain-worker-cdn-and-tunneling/Guide-for-finding-a-clean-Cloudflare-IP"
+  fa: "پیدا کردن آی‌پی تمیز کلادفلر با اسکنر مرتضی باشسیز. در نسخهٔ ۱۴.۵ اسکنر داخل پنل ساده‌تر است (ویدیوی xNzgSsBVZAs)."
+  en: "Finding a clean Cloudflare IP with Bashsiz's scanner, in Persian. The panel's own scanner is easier since 14.5."
+  asks:
+    - "آی‌پی تمیز کلادفلر چیست؟"
+    - "چطور آی‌پی تمیز پیدا کنم؟"
+
+"147nyGlTuuA":
+  offer: "last"
+  lang: fa
+  pair: "ea5C93ynkUs"
+  article: "manager/domain-worker-cdn-and-tunneling/How-to-set-up-and-use-Cloudflare-workers"
+  fa: "ساخت ورکر کلادفلر و استفاده از آن در پنل."
+  en: "Making a Cloudflare Worker and using it in the panel, in Persian."
+  asks:
+    - "ورکر کلادفلر را چطور بسازم؟"
+
+"rdzYoOK6j2U":
+  offer: "last"
+  lang: fa
+  article: "manager/domain-worker-cdn-and-tunneling/How-to-create-subscription-link-on-Hiddify"
+  fa: "لینک سابسکریپشن چطور کار می‌کند و چطور دامنهٔ جدا برایش بسازید."
+  en: "How the subscription link works and how to give it its own domain, in Persian."
+  asks:
+    - "لینک ساب چیست؟"
+    - "چطور برای لینک اشتراک دامنهٔ جدا بگذارم؟"
+
+"Xn9qwxpWmWQ":
+  offer: "last"
+  lang: fa
+  article: "manager/domain-worker-cdn-and-tunneling/How-to-use-a-PHP-site-for-sub-links"
+  fa: "گذاشتن لینک اشتراک پشت یک سایت PHP رایگان، تا با فیلتر شدن سرور یا عوض کردنش، لینک کاربران ثابت بماند."
+  en: "Putting the subscription link behind a free PHP site so it stays the same when the server changes, in Persian."
+  asks:
+    - "چطور لینک ساب فیلتر نشود؟"
+    - "سرور را عوض می‌کنم، چطور لینک کاربران ثابت بماند؟"
+
+"YPDMFU2nJK0":
+  offer: "last"
+  lang: fa
+  article: "manager/domain-worker-cdn-and-tunneling/Tutorial-for-setting-up-local-IPv6"
+  fa: "تونل مقاوم‌تر با IPv6 محلی: ساخت IPv6 لوکال بین دو سرور، ساخت تونل، دامنه در کلادفلر و افزودن آن به هیدیفای‌منیجر."
+  en: "A more stable tunnel with local IPv6 between two servers, added to Hiddify Manager, in Persian."
+  asks:
+    - "چطور تونل ایران و خارج را پایدارتر کنم؟"
+    - "IPv6 لوکال چیست؟"
+  chapters:
+    "0:00": "مقدمه"
+    "0:44": "ایجاد آیپی وی ۶ لوکال"
+    "5:04": "ایجاد تانل با ایپی وی ۶ لوکال"
+    "7:21": "ایجاد دامنه در کلاودفلر"
+    "8:20": "اضافه کردن تانل به هیدیفای‌منیجر"
+    "9:29": "اضافه کردن کانفیگ‌ها به هیدیفای‌اپ"
+
+"r2dlt19OybM":
+  offer: "last"
+  lang: fa
+  article: "manager/domain-worker-cdn-and-tunneling/How-to-setup-relay-server-using-Hiddify-Relay-Builder"
+  fa: "ساخت سرور میانی (رله) با WS Tunnel که با دامنهٔ مستقیم و CDN کار می‌کند؛ ۲۰۲۳."
+  en: "A relay server with WS Tunnel, a 2023 video in Persian."
+  asks:
+    - "سرور میانی با WS Tunnel چطور ساخته می‌شود؟"
+
+"T3yfTqqQqJQ":
+  offer: "last"
+  lang: fa
+  article: "manager/domain-worker-cdn-and-tunneling/How-to-setup-relay-server-using-Hiddify-Relay-Builder"
+  fa: "ساخت سرور میانی (رله) با GOST و افزودن آن به پنل؛ ۲۰۲۳."
+  en: "A relay server with GOST, added to the panel, a 2023 video in Persian."
+  asks:
+    - "تونل GOST را چطور راه بیندازم؟"
+
+"MiD8FYWwHIc":
+  offer: "last"
+  lang: fa
+  article: "manager/domain-worker-cdn-and-tunneling/How-to-setup-relay-server-using-Hiddify-Relay-Builder"
+  fa: "ساخت سرور میانی (رله) با IP Tables و افزودن آن به پنل؛ ۲۰۲۳."
+  en: "A relay server with IP Tables, added to the panel, a 2023 video in Persian."
+  asks:
+    - "تونل با iptables چطور ساخته می‌شود؟"
+    - "چطور سرور ایران را به پنل اضافه کنم؟"
+
+"gAyfCJt0jXw":
+  offer: "last"
+  lang: en
+  pair: "KF9Hn9HSaeU"
+  article: "manager/domain-worker-cdn-and-tunneling/Guide-for-finding-a-clean-Cloudflare-IP"
+  fa: "CDN و پیدا کردن آی‌پی تمیز کلادفلر به انگلیسی."
+  en: "How a CDN works, and finding, testing and applying clean Cloudflare IPs. The panel's own scanner is easier since 14.5."
+  asks:
+    - "How do I find a clean Cloudflare IP?"
+  chapters:
+    "0:00": "Introduction"
+    "1:17": "CDN concepts and benefits"
+    "5:07": "DNS setup on Cloudflare"
+    "8:27": "Importing config to client"
+    "9:19": "Scanning for clean IPs"
+    "15:29": "Testing scanned IPs"
+    "20:46": "Applying clean IPs"
+
+"ea5C93ynkUs":
+  offer: "last"
+  lang: en
+  pair: "147nyGlTuuA"
+  article: "manager/domain-worker-cdn-and-tunneling/How-to-set-up-and-use-Cloudflare-workers"
+  fa: "ساخت ورکر کلادفلر به انگلیسی."
+  en: "What Cloudflare Workers are and how to use one as a CDN domain in the panel."
+  asks:
+    - "How do I use a Cloudflare Worker?"
+
+"UujtFy8YuB4":
+  offer: "last"
+  lang: fa
+  article: "manager/basic-concepts-and-troubleshooting/How-to-make-sure-the-server's-IP-or-domain-is-clean"
+  fa: "یک فیلترشکن خوب چه ویژگی‌هایی باید داشته باشد تا در برابر فیلترینگ دوام بیاورد. مفهومی است، نه قدم‌به‌قدم."
+  en: "What makes a VPN hard to block, in Persian. Concepts, not steps."
+  asks:
+    - "چرا فیلترشکن‌ها فیلتر می‌شوند؟"
+    - "یک فیلترشکن خوب چه ویژگی‌هایی دارد؟"
+
+"vN5sInIIOpU":
+  offer: "last"
+  lang: fa
+  article: "manager/basic-concepts-and-troubleshooting/How-to-make-sure-the-server's-IP-or-domain-is-clean"
+  fa: "سه روش برای فهمیدن این‌که آی‌پی یا دامنهٔ سرور فیلتر شده یا نه."
+  en: "Three ways to check if a server's IP or domain is blocked, in Persian."
+  asks:
+    - "از کجا بفهمم آی‌پی سرورم فیلتر شده؟"
+    - "دامنه‌ام فیلتر شده یا نه؟"
+
+"MRI3HYfayb4":
+  offer: "last"
+  lang: fa
+  article: "manager/basic-concepts-and-troubleshooting/How-to-change-SSH-port-on-your-server"
+  fa: "امن کردن SSH سرور: وصل شدن با SSH، عوض کردن پورت، و ورود با کلید به‌جای رمز."
+  en: "Securing SSH in Persian: connect, change the port, and sign in with a key instead of a password."
+  asks:
+    - "چطور با SSH به سرور وصل شوم؟"
+    - "چطور پورت SSH را عوض کنم؟"
+    - "چطور ورود با رمز را در SSH خاموش کنم؟"
+    - "SSH Key چیست؟"
+  chapters:
+    "0:00": "مقدمه"
+    "0:39": "آموزش اتصال به سرور از طریق SSH"
+    "2:22": "نحوه تغییر پورت SSH روی سرور"
+    "6:24": "آموزش غیرفعال‌‌سازی دسترسی با پسورد در SSH"
+
+"F2bC_mtbYmQ":
+  offer: "last"
+  lang: fa
+  article: "manager/client-software-on-ios/Tutorial-for-ShadowRocket-app"
+  fa: "برنامهٔ Shadowrocket (آیفون): افزودن لینک اشتراک، تست، به‌روزرسانی، لود بالانس و اشتراک اتصال. برنامهٔ هیدیفای نیست؛ اگر کاربر همین برنامه را نخواسته، اپ هیدیفای را پیشنهاد کنید."
+  en: "Adding a Hiddify subscription link to Shadowrocket, another client app (in Persian). Offer it only when the user asks for this app; otherwise offer the Hiddify app."
+  asks:
+    - "چطور لینک هیدیفای را به Shadowrocket اضافه کنم؟"
+  chapters:
+    "0:00": "مقدمه"
+    "0:11": "اضافه کردن لینک‌های سابسکریپشن به برنامه"
+    "1:50": "تست کانفیگ‌ها"
+    "2:12": "آپدیت کردن سابسکریپشن و کانفیگ‌ها"
+    "2:20": "سایر تنظیمات سابسکرایب برنامه"
+    "2:47": "جلوگیری از نشتی آیپی"
+    "2:59": "تنظیم برای رفع مشکل صدا در بعضی برنامه‌ها"
+    "3:15": "فعال‌سازی شورت‌کات برنامه"
+    "3:36": "فعال‌سازی کیلر سوییچ"
+    "4:03": "اشتراک‌گذاری کانکشن با سایر دستگاه‌ها"
+    "4:21": "ایجاد لودبالانس"
+
+"D0Xv54nRSY8":
+  offer: "last"
+  lang: fa
+  article: "manager/client-software-on-ios/Tutorial-for-Stash-app"
+  fa: "برنامهٔ Stash (آیفون): افزودن لینک اشتراک هیدیفای. برنامهٔ هیدیفای نیست؛ اگر کاربر همین برنامه را نخواسته، اپ هیدیفای را پیشنهاد کنید."
+  en: "Adding a Hiddify subscription link to Stash, another client app (in Persian). Offer it only when the user asks for this app; otherwise offer the Hiddify app."
+  asks:
+    - "چطور لینک هیدیفای را به Stash اضافه کنم؟"
+
+"knOxCtgvaDA":
+  offer: "last"
+  lang: fa
+  article: "manager/client-software-on-ios/Tutorial-for-FoXray-app"
+  fa: "برنامهٔ FoXray (آیفون): افزودن لینک اشتراک یا کانفیگ و به‌روزرسانی آن. برنامهٔ هیدیفای نیست؛ اگر کاربر همین برنامه را نخواسته، اپ هیدیفای را پیشنهاد کنید."
+  en: "Adding a Hiddify subscription link to FoXray, another client app (in Persian). Offer it only when the user asks for this app; otherwise offer the Hiddify app."
+  asks:
+    - "چطور لینک هیدیفای را به FoXray اضافه کنم؟"
+
+"jaMkZTLH2QY":
+  offer: "last"
+  lang: fa
+  article: "manager/client-software-on-ios/Tutorial-for-Streisand"
+  fa: "برنامهٔ Streisand (آیفون): افزودن لینک اشتراک هیدیفای. برنامهٔ هیدیفای نیست؛ اگر کاربر همین برنامه را نخواسته، اپ هیدیفای را پیشنهاد کنید."
+  en: "Adding a Hiddify subscription link to Streisand, another client app (in Persian). Offer it only when the user asks for this app; otherwise offer the Hiddify app."
+  asks:
+    - "چطور لینک هیدیفای را به Streisand اضافه کنم؟"
+
+"01m7w-I4JXE":
+  offer: "last"
+  lang: fa
+  article: "manager/client-software-on-ios/Tutorial-for-Fair-VPN-app"
+  fa: "برنامهٔ Fair VPN (آیفون): افزودن لینک، تست کیفیت و به‌روزرسانی اشتراک. برنامهٔ هیدیفای نیست؛ اگر کاربر همین برنامه را نخواسته، اپ هیدیفای را پیشنهاد کنید."
+  en: "Adding a Hiddify subscription link to Fair VPN, another client app (in Persian). Offer it only when the user asks for this app; otherwise offer the Hiddify app."
+  asks:
+    - "چطور لینک هیدیفای را به Fair VPN اضافه کنم؟"
+  chapters:
+    "0:00": "مقدمه"
+    "0:08": "اضافه کردن لینک‌ها"
+    "1:16": "تست و بررسی کیفیت کانکشن‌ها"
+    "1:35": "مرتب‌سازی کانکشن‌ها بر اساس نتیجه تست"
+    "1:55": "اشتراک پروکسی"
+    "2:18": "آپدیت سابسکریپشن"
+
+"qFKv4I-MNQc":
+  offer: "last"
+  lang: fa
+  article: "app/How-to-use-Hiddify-app"
+  fa: "برنامهٔ WingsX (آیفون): افزودن لینک اشتراک هیدیفای. برنامهٔ هیدیفای نیست؛ اگر کاربر همین برنامه را نخواسته، اپ هیدیفای را پیشنهاد کنید."
+  en: "Adding a Hiddify subscription link to WingsX, another client app (in Persian). Offer it only when the user asks for this app; otherwise offer the Hiddify app."
+  asks:
+    - "چطور لینک هیدیفای را به WingsX اضافه کنم؟"
+
+"6HncctDHXVs":
+  offer: "last"
+  lang: fa
+  article: "manager/client-software-on-android/Tutorial-for-V2rayNG-app"
+  fa: "برنامهٔ V2rayNG (اندروید): افزودن لینک اشتراک، وصل شدن و به‌روزرسانی. برنامهٔ هیدیفای نیست؛ اگر کاربر همین برنامه را نخواسته، اپ هیدیفای را پیشنهاد کنید."
+  en: "Adding a Hiddify subscription link to V2rayNG, another client app (in Persian). Offer it only when the user asks for this app; otherwise offer the Hiddify app."
+  asks:
+    - "چطور لینک هیدیفای را به V2rayNG اضافه کنم؟"
+
+"7kqprO7M4eM":
+  offer: "last"
+  lang: fa
+  article: "app/How-to-use-Hiddify-app"
+  fa: "برنامهٔ V2flyNG (اندروید): افزودن لینک اشتراک، وصل شدن و به‌روزرسانی. برنامهٔ هیدیفای نیست؛ اگر کاربر همین برنامه را نخواسته، اپ هیدیفای را پیشنهاد کنید."
+  en: "Adding a Hiddify subscription link to V2flyNG, another client app (in Persian). Offer it only when the user asks for this app; otherwise offer the Hiddify app."
+  asks:
+    - "چطور لینک هیدیفای را به V2flyNG اضافه کنم؟"
+
+"ORMdAzPNrCA":
+  offer: "last"
+  lang: fa
+  article: "app/How-to-use-Hiddify-app"
+  fa: "برنامهٔ Nekoray (کامپیوتر): افزودن لینک اشتراک هیدیفای. برنامهٔ هیدیفای نیست؛ اگر کاربر همین برنامه را نخواسته، اپ هیدیفای را پیشنهاد کنید."
+  en: "Adding a Hiddify subscription link to Nekoray, another client app (in Persian). Offer it only when the user asks for this app; otherwise offer the Hiddify app."
+  asks:
+    - "چطور لینک هیدیفای را به Nekoray اضافه کنم؟"
+
+"Ml7XeYp70mM":
+  offer: "last"
+  lang: en
+  article: "app/How-to-use-Hiddify-app"
+  fa: "برنامهٔ V2flyNG (اندروید): افزودن لینک اشتراک هیدیفای. برنامهٔ هیدیفای نیست؛ اگر کاربر همین برنامه را نخواسته، اپ هیدیفای را پیشنهاد کنید."
+  en: "Adding a Hiddify subscription link to V2flyNG, another client app. Offer it only when the user asks for this app; otherwise offer the Hiddify app."
+  asks:
+    - "How do I add my Hiddify link to V2flyNG?"
+
+"5AQgbCwHujk":
+  offer: "last"
+  lang: en
+  article: "manager/client-software-on-android/Tutorial-for-V2rayNG-app"
+  fa: "برنامهٔ V2rayNG (اندروید): افزودن لینک اشتراک هیدیفای. برنامهٔ هیدیفای نیست؛ اگر کاربر همین برنامه را نخواسته، اپ هیدیفای را پیشنهاد کنید."
+  en: "Adding a Hiddify subscription link to V2rayNG, another client app. Offer it only when the user asks for this app; otherwise offer the Hiddify app."
+  asks:
+    - "How do I add my Hiddify link to V2rayNG?"
