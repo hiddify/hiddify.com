@@ -95,6 +95,19 @@ uci commit hiddify-core
 /etc/init.d/hiddify-core restart
 ```
 
+!!! tip "لینک وارپ خودتان، یا سایفون"
+    مجبور نیستید از همین فایل استفاده کنید. فایل `links.txt` در قدم ۲ لینک‌های `warp://` و `psiphon://` را هم می‌خواند. مثلاً یکی از این‌ها را در آن بگذارید:
+
+    ```text
+    warp://auto#WARP
+    ```
+
+    ```text
+    psiphon://auto#Psiphon
+    ```
+
+    روش ساختن لینک `warp://`: [وارپ در اپ هیدیفای](How-to-use-WARP-on-Hiddify-App.md). سایفون فقط TCP را رد می‌کند، نه UDP.
+
 ### وارپ در وارپ { #warp-in-warp }
 
 دو تونل، یکی داخل دیگری:

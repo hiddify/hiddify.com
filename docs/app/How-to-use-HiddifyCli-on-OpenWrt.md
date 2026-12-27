@@ -95,6 +95,19 @@ uci commit hiddify-core
 /etc/init.d/hiddify-core restart
 ```
 
+!!! tip "Your own WARP link, or Psiphon"
+    You are not limited to this file. `links.txt` of [step 2](#step-2-give-it-your-connection-link) also reads `warp://` and `psiphon://` links. For example, put one of these in it:
+
+    ```text
+    warp://auto#WARP
+    ```
+
+    ```text
+    psiphon://auto#Psiphon
+    ```
+
+    How to write your own `warp://` link: [WARP in the Hiddify app](How-to-use-WARP-on-Hiddify-App.md). Psiphon carries TCP only, not UDP.
+
 ### WARP in WARP { #warp-in-warp }
 
 Two tunnels, one inside the other:
