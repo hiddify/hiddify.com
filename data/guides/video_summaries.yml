@@ -167,6 +167,7 @@
   asks:
     - "How do I install Hiddify on a TV?"
     - "How do I send my link to the TV without typing?"
+    - "Sending to the TV does not work, what can I do?"
   chapters:
     "0:00": "Intro"
     "2:07": "Install on the TV"
@@ -884,11 +885,13 @@
   offer: "yes"
   lang: fa
   article: "manager/installation-and-setup/Upgrade-from-version-12-to-14-of-HiddifyManager"
-  fa: "معرفی هیدیفای‌منیجر ۱۴: پنل بازطراحی‌شده، پروتکل‌ها و روش‌های اتصال تازه، و پروکسی تلگرام پشت CDN. معرفی است، نه آموزش قدم‌به‌قدم نصب."
-  en: "Introducing Hiddify Manager 14, in Persian: the redesigned panel, new protocols and the Telegram proxy behind a CDN. An overview, not an install guide."
+  fa: "معرفی هیدیفای‌منیجر ۱۴: پنل بازطراحی‌شده با راه‌اندازی مرحله‌به‌مرحله و نمودار مصرف، مدیریت کاربران و نمایندگی‌ها با ادمین‌های زیرمجموعه، چند سرور با یک پنل (نود)، پروکسی و خروجی سفارشی و وارپ، تست سلامت کانفیگ‌ها، SSH و لاگ از داخل پنل، و پروکسی تلگرام پشت CDN. معرفی است، نه آموزش قدم‌به‌قدم."
+  en: "Introducing Hiddify Manager 14, in Persian: the redesigned panel with step-by-step setup and usage charts, users and sub-admins, several servers under one panel (nodes), custom proxies and outbounds with WARP, config health checks, SSH and logs inside the panel, and a Telegram proxy behind a CDN. An overview, not a step-by-step guide."
   asks:
     - "هیدیفای‌منیجر ۱۴ چه چیزهای تازه‌ای دارد؟"
     - "به نسخهٔ ۱۴ ارتقا بدهم؟"
+    - "پنل هیدیفای چه امکاناتی دارد؟"
+    - "هیدیفای برای فروشنده و نماینده چه امکاناتی دارد؟"
 
 "OfvKL9CaOQU":
   offer: "no"
@@ -1004,8 +1007,9 @@
   pair: "aVrb1pjQbGU"
   article: "manager/configuration-and-advanced-settings/How-to-set-up-Telegram-proxy-on-Hiddify"
   fa: "نسخهٔ انگلیسی ساخت پروکسی تلگرام پشت کلادفلر."
-  en: "Telegram without filtering: a Telegram proxy behind Cloudflare with Hiddify Manager."
+  en: "Using Telegram without filtering through Cloudflare: a Telegram proxy with Hiddify Manager that sits behind the Cloudflare CDN, so the server's own IP stays hidden."
   asks:
+    - "How do I use Telegram when it is blocked?"
     - "How do I make a Telegram proxy?"
     - "My Telegram proxy gets blocked, what can I do?"
 
