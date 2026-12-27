@@ -99,7 +99,81 @@
     }, 700);
   }
 
-  function init() { badges(); arrows(); target(); }
+  // ---- "What will I learn?" on a video card: a window with the questions, chapters and guide ---
+  // The texts are in <script id="hg-vdata"> (tools/guide_page.py): t title, s summary, a questions,
+  // c chapters [seconds, "0:52", title], g written guide [url, title], o made for an earlier version.
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function ext(cls, id, sec) {
+    var a = el("a", cls);
+    a.href = "https://www.youtube.com/watch?v=" + id + (sec ? "&t=" + sec + "s" : "");
+    a.target = "_blank"; a.rel = "noopener";
+    return a;
+  }
+  function openVideo(id, from) {
+    var src = document.getElementById("hg-vdata");
+    if (!src) return;
+    var all = JSON.parse(src.textContent), T = all.text, d = all.videos[id];
+    if (!d) return;
+    var dlg = el("dialog", "hg-dlg md-typeset"), x = el("button", "hg-dx"), head = el("div", "hg-dhead"), body = el("div", "hg-dbody");
+    dlg.setAttribute("aria-labelledby", "hg-dt");
+    x.type = "button"; x.setAttribute("aria-label", T.close); x.title = T.close;
+    x.addEventListener("click", function () { dlg.close(); });
+    var pic = ext("hg-dpic", id), img = el("img");
+    pic.setAttribute("aria-label", T.watch); img.src = "/assets/youtube/" + id + ".jpg"; img.alt = "";
+    pic.append(img, el("span", "hg-play"));
+    var h = el("h2", "hg-dt", d.t); h.id = "hg-dt";
+    head.append(pic);
+    body.append(h);
+    if (d.o && d.g) body.append(el("p", "hg-dold", T.old));
+    body.append(el("p", "hg-dsum", d.s));
+    // the main thing to do comes first and is the coloured one: the video, or the new guide for an old video
+    var watch = ext("hg-dbtn hg-dwatch", id); watch.textContent = T.watch;
+    var acts = el("div", "hg-dacts"), guide;
+    if (d.g) { guide = el("a", "hg-dbtn hg-dguide", d.o ? T.guide_new : T.guide); guide.href = d.g[0]; guide.title = d.g[1]; }
+    (d.o && guide ? guide : watch).classList.add("hg-dmain");
+    if (d.o && guide) acts.append(guide, watch); else { acts.append(watch); if (guide) acts.append(guide); }
+    body.append(acts);
+    if (d.a) {
+      var ul = el("ul", "hg-dasks");
+      d.a.forEach(function (q) { ul.append(el("li", "", q)); });
+      body.append(el("h3", "hg-dh", T.asks), ul);
+    }
+    if (d.c) {
+      var det = el("details", "hg-dparts"), ol = el("ol");
+      det.append(el("summary", "", T.parts));
+      d.c.forEach(function (c) {
+        var li = el("li"), a = ext("", id, c[0]);
+        a.append(el("time", "", c[1]), el("span", "", c[2])); li.append(a); ol.append(li);
+      });
+      det.append(ol); body.append(det);
+    }
+    dlg.append(x, head, body);
+    // a click outside the window closes it, as Escape does
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () {
+      dlg.remove(); document.documentElement.classList.remove("hg-lock");
+      if (from) from.focus({ preventScroll: true });
+    });
+    document.body.append(dlg);
+    document.documentElement.classList.add("hg-lock");
+    dlg.showModal();
+  }
+  function cards() {
+    document.querySelectorAll(".hg-dlg").forEach(function (d) { d.remove(); });   // left open on the page before
+    document.documentElement.classList.remove("hg-lock");
+    document.querySelectorAll(".hg-vmore").forEach(function (b) {
+      if (b.dataset.ready) return;
+      b.dataset.ready = "1";
+      b.addEventListener("click", function () { openVideo(b.dataset.v, b); });
+    });
+  }
+
+  function init() { badges(); arrows(); cards(); target(); }
   window.addEventListener("hashchange", target);
   if (window.document$) document$.subscribe(init); else document.addEventListener("DOMContentLoaded", init);
 })();

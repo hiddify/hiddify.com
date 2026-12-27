@@ -4,8 +4,8 @@
 - Reads the channel's long videos (videos tab, newest first) with yt-dlp, or from --list FILE
   (lines "id|upload_date|duration|title"), or from the RSS feed (YT_SOURCE=rss, in the GitHub Action).
 - A video that is on neither guide page yet goes to the top of the first category of its page in
-  data/guides/app.yml or data/guides/manager.yml (app videos on both languages of the app page;
-  manager videos on the page of their title's language). Move it to another category if needed.
+  data/guides/app.yml or data/guides/manager.yml, only on the page of its title's language (a Persian
+  video on the Persian page, an English one on the English page). Move it to another category if needed.
 - Its title goes to data/guides/videos.yml and its 480x270 thumbnail to docs/assets/youtube/<id>.jpg.
 - Then the pages are rebuilt (tools/guide_page.py).
 """
@@ -110,11 +110,8 @@ def main():
     for v in reversed(channel(a.list)):           # oldest first, so the newest ends up on top
         if v['id'] in have:
             continue
-        if is_app(v):
-            prepend('app', 'fa', v['id']); prepend('app', 'en', v['id'])
-        else:
-            prepend('manager', 'fa' if re.search('[\u0600-\u06FF]', v['title']) else 'en', v['id'])
         product = 'app' if is_app(v) else 'manager'
+        prepend(product, 'fa' if re.search('[\u0600-\u06FF]', v['title']) else 'en', v['id'])
         add_title(v['id'], v['title']); add_meta(v['id'], v.get('date'), product, versions.major(vers.get(product, 0)))
         thumb(v['id']); new.append(v)
     for v in reversed(new):

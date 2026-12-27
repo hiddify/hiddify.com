@@ -5,6 +5,7 @@
 # tools/guide_links.py (make guides), and new videos by tools/youtube_sections.py.
 
 page: manager
+video_cards: true   # the videos show what they teach (data/guides/video_summaries.yml)
 start:
   - path: manager/installation-and-setup/guide
     icon: rocket-launch-outline

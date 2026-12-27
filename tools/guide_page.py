@@ -10,7 +10,7 @@ Edit data/guides/<page>.yml, not the generated HTML. An article with no title in
 gets the title of the article itself. Articles added in the last NEW_DAYS days (by git history)
 get a "new" badge.
 """
-import datetime, html, os, re, subprocess, urllib.parse
+import datetime, html, json, os, re, subprocess, urllib.parse
 import yaml
 from fa_spelling import fix as fa_spelling
 
@@ -181,6 +181,45 @@ def vinfo(vid, meta, lang):
     return "hg-v-old", V["old"], line, V["tip"].format(line)
 
 
+CARD = {   # texts of the video cards and of the window behind "What will I learn?" (guide.js)
+    "fa": {"more": "چه یاد می‌گیرم؟", "watch": "تماشای ویدیو در یوتیوب", "asks": "به این سؤال‌ها جواب می‌دهد",
+           "parts": "رفتن به یک قسمت ویدیو", "guide": "راهنمای نوشتاری", "guide_new": "راهنمای به‌روز", "close": "بستن",
+           "old": "این ویدیو برای نسخهٔ قدیمی‌تر است. اول راهنمای به‌روز را ببینید."},
+    "en": {"more": "What will I learn?", "watch": "Watch on YouTube", "asks": "It answers these questions",
+           "parts": "Go to a part of the video", "guide": "Written guide", "guide_new": "Up-to-date guide", "close": "Close",
+           "old": "This video is for an earlier version. See the up-to-date guide first."},
+}
+SUMMARIES = {}   # data/guides/video_summaries.yml (video id: what it teaches), for a page with "video_cards: true"
+
+
+def summary(vid, lang):
+    """The entry of a video that has a sentence for its card, else None (a draft is not shown)."""
+    e = SUMMARIES.get(vid)
+    return e if e and e.get("card_" + lang) and not e.get("draft") else None
+
+
+def video_data(ids, titles, lang, meta):
+    """What the window of each video shows, for guide.js. It is JSON in a <script>, which the site's search
+    leaves out: the questions and chapters would otherwise push the articles down in the results."""
+    out = {}
+    for vid in ids:
+        e = summary(vid, lang)
+        if not e:
+            continue
+        d = {"t": titles.get(vid, ""), "s": e.get(lang) or e["card_" + lang]}
+        if e.get("asks"):
+            d["a"] = e["asks"]
+        if e.get("chapters"):
+            d["c"] = [[sum(int(x) * 60 ** i for i, x in enumerate(reversed(t.split(":")))), num(t, lang), n]
+                      for t, n in e["chapters"].items()]
+        if e.get("article"):
+            d["g"] = [href(e["article"], lang), title_of(e["article"], lang)]
+        if "hg-v-old" in vinfo(vid, meta, lang)[0]:
+            d["o"] = 1
+        out[vid] = d
+    return out
+
+
 def video(vid, titles, lang, meta=None):
     t = titles.get(vid, "")
     cls, badge, line, tip = vinfo(vid, meta or {}, lang)
@@ -188,9 +227,22 @@ def video(vid, titles, lang, meta=None):
     b = f'<span class="hg-vbadge" data-label="{esc(badge)}"></span>' if badge else ""
     # "YouTube video" for screen readers and for the search, so searching "video" finds the videos
     sub = f'<span class="hg-sr">{VTEXT[lang]["kind_word"]}</span>' + (f'<span class="hg-vmeta">{esc(line)}</span>' if line else "")
-    return (f'<a class="hg-v {cls}" href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" title="{esc(tip or t)}">'
-            f'<span class="hg-thumb"><img src="/assets/youtube/{vid}.jpg" alt="" loading="lazy" decoding="async">'
+    link = f'href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" title="{esc(tip or t)}"'
+    body = (f'<span class="hg-thumb"><img src="/assets/youtube/{vid}.jpg" alt="" loading="lazy" decoding="async">'
             f'<span class="hg-play"></span>{b}</span><h4 class="hg-vt" id="video-{esc(vid)}">{esc(t)}</h4>{sub}</a>')
+    e = summary(vid, lang)
+    if not e:
+        return f'<a class="hg-v {cls}" {link}>' + body
+    # the button's text is drawn by CSS (data-label): the same words on every card are not for the search
+    C = CARD[lang]
+    return (f'<div class="hg-v hg-v-sum {cls}"><a class="hg-vlink" {link}>{body}<p class="hg-vsum">{esc(e["card_" + lang])}</p>'
+            f'<button type="button" class="hg-vmore" data-v="{vid}" aria-haspopup="dialog" aria-label="{esc(C["more"])} {esc(t)}" '
+            f'data-label="{esc(C["more"])}"></button></div>')
+
+
+def own(ids, titles, lang):
+    """Only the videos in the page's language: Persian videos on the Persian page, English ones on the English page."""
+    return [v for v in ids or [] if bool(re.search("[\u0600-\u06ff]", titles.get(v, ""))) == (lang == "fa")]
 
 
 def videos(ids, titles, lang, meta=None):
@@ -228,7 +280,7 @@ def build(data, titles, lang, vmeta=None):
     # categories
     for c in data["categories"]:
         n = sum(len(g["articles"]) for g in c["groups"])
-        vids = c.get("videos", {}).get(lang, [])
+        vids = own(c.get("videos", {}).get(lang), titles, lang)
         meta = f'{num(n, lang)} {T["articles"]}' + (f' · {num(len(vids), lang)} {T["videos"]}' if vids else "")
         out.append(f'<section class="hg-cat" id="{c["id"]}" style="--c:{c["color"]}">'
                    f'<header><img src="{c["image"]}" alt="" loading="lazy"><div>'
@@ -245,11 +297,17 @@ def build(data, titles, lang, vmeta=None):
         out.append("</div>")
         out.append(videos(vids, titles, lang, vmeta))
         out.append("</section>")
-    if data.get("legacy"):
-        L = data["legacy"]
+    L = data.get("legacy") or {}
+    old = own(L.get("videos"), titles, lang)
+    if old:
         out.append(f'<details class="hg-legacy"><summary><b>{esc(L[lang]["title"])}</b>'
-                   f'<small>{esc(L[lang]["text"])}</small></summary>{videos(L["videos"], titles, lang, vmeta)}</details>')
+                   f'<small>{esc(L[lang]["text"])}</small></summary>{videos(old, titles, lang, vmeta)}</details>')
     out.append("</div>")
+    ids = own([v for c in data["categories"] for v in c.get("videos", {}).get(lang) or []], titles, lang) + old
+    vdata = video_data(ids, titles, lang, vmeta)
+    if vdata:
+        js = json.dumps({"text": CARD[lang], "videos": vdata}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+        out.append(f'<script type="application/json" id="hg-vdata">{js}</script>')
     out.append('<script src="/assets/js/guide.js" defer></script>')
     out.append(END)
     return "\n".join(x for x in out if x)
@@ -299,7 +357,9 @@ def instagram(meta):
 
 
 def main():
-    global VERSIONS, PRODUCT
+    global VERSIONS, PRODUCT, SUMMARIES
+    vs = os.path.join(DATA, "video_summaries.yml")
+    summaries = (yaml.safe_load(open(vs, encoding="utf-8")) or {}) if os.path.exists(vs) else {}
     vf = os.path.join(DATA, "versions.yml")
     VERSIONS = (yaml.safe_load(open(vf, encoding="utf-8")) or {}) if os.path.exists(vf) else {}
     titles = yaml.safe_load(open(os.path.join(DATA, "videos.yml"), encoding="utf-8")) or {}
@@ -308,6 +368,7 @@ def main():
     for page in ("manager", "app"):
         PRODUCT = page
         data = yaml.safe_load(open(os.path.join(DATA, page + ".yml"), encoding="utf-8"))
+        SUMMARIES = summaries if data.get("video_cards") else {}
         check(data)
         for lang in ("en", "fa"):
             p = os.path.join(DOCS, page, "index.fa.md" if lang == "fa" else "index.md")

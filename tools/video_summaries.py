@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""data/guides/video_summaries.yml: what each video of the guide pages teaches (the support bot reads it).
+"""data/guides/video_summaries.yml: what each video of the guide pages teaches (the support bot reads it, and
+tools/guide_page.py shows it on the video cards).
 
 python3 tools/video_summaries.py          update the file: a draft for every guide-page video that has no entry yet,
                                           the description for a draft that got only its title (the feed was down), and
@@ -72,6 +73,7 @@ def entry(vid, e):
     if e.get('draft'): out.append('  draft: true')
     if e.get('pair'): out.append(f'  pair: {q(e["pair"])}')
     if e.get('article'): out.append(f'  article: {q(e["article"])}')
+    out += [f'  {k}: {q(e[k])}' for k in ('card_fa', 'card_en') if e.get(k)]
     out += [f'  fa: {q(e.get("fa", ""))}', f'  en: {q(e.get("en", ""))}']
     if e.get('asks'): out += ['  asks:'] + [f'    - {q(a)}' for a in e['asks']]
     if e.get('chapters'): out += ['  chapters:'] + [f'    {q(t)}: {q(n)}' for t, n in e['chapters'].items()]
