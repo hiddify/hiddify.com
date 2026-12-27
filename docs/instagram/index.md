@@ -47,6 +47,11 @@ headless: true
           <img src="/instagram/img/reel/p/473081290.webp" alt="تازه می‌خوای هیدیفای رو شروع کنی؟ فقط چهار قدم" loading="lazy" decoding="async">
         </figure>
       </a>
+      <a href="https://www.youtube.com/watch?v=uZhsyrMFBf4" target="_blank" class="post is-reel is-clip" title="دیروز رد شد… امروز «ایست!» 🚗 پارکینگ پروتکل‌ها">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/471509012.webp" alt="دیروز رد شد… امروز «ایست!» 🚗 پارکینگ پروتکل‌ها" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=PM1p44tT5S0" target="_blank" class="post is-reel is-clip" title="دستور نصب رو زدی؟ حالا فقط این ۴ قدم مونده">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/474532840.webp" alt="دستور نصب رو زدی؟ حالا فقط این ۴ قدم مونده" loading="lazy" decoding="async">
@@ -88,12 +93,17 @@ headless: true
         </figure>
       </a>
       <!-- /reels -->
+      <a href="https://www.youtube.com/watch?v=arSIA56uYEA" target="_blank" class="post" title="Hiddify protocols made simple 🚗 VLESS, Hysteria2, REALITY, WireGuard… which one to turn on?">
+        <figure markdown="span">
+          <img src="/instagram/img/yt/arSIA56uYEA.webp" alt="Hiddify protocols made simple 🚗 VLESS, Hysteria2, REALITY, WireGuard… which one to turn on?" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=uZhsyrMFBf4" target="_blank" class="post" title="پروتکل‌های هیدیفای به زبان ساده 🚗 VLESS، Hysteria2، REALITY، WireGuard… کدوم رو روشن کنم؟">
         <figure markdown="span">
           <img src="/instagram/img/yt/uZhsyrMFBf4.webp" alt="پروتکل‌های هیدیفای به زبان ساده 🚗 VLESS، Hysteria2، REALITY، WireGuard… کدوم رو روشن کنم؟" loading="lazy" decoding="async">
         </figure>
       </a>
-      <a href="https://www.youtube.com/watch?v=-kQFox1AN6s" target="_blank" class="post" title="OpenVPN in Hiddify Manager 14.5 🛜 From switch-on to connected with the Hiddify app (routers too!)">
+<a href="https://www.youtube.com/watch?v=-kQFox1AN6s" target="_blank" class="post" title="OpenVPN in Hiddify Manager 14.5 🛜 From switch-on to connected with the Hiddify app (routers too!)">
         <figure markdown="span">
           <img src="/instagram/img/yt/-kQFox1AN6s.webp" alt="OpenVPN in Hiddify Manager 14.5 🛜 From switch-on to connected with the Hiddify app (routers too!)" loading="lazy" decoding="async">
         </figure>

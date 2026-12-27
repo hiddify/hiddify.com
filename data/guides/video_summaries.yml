@@ -1469,3 +1469,20 @@
   en: "Adding a Hiddify subscription link to V2rayNG, another client app. It is not made by Hiddify; unless you need this very app, we suggest the Hiddify app."
   asks:
     - "How do I add my Hiddify link to V2rayNG?"
+
+"arSIA56uYEA":
+  offer: "yes"
+  lang: en
+  draft: true
+  fa: ""
+  en: "A protocol is the language your phone and your server use to talk. In this video we meet every protocol in Hiddify, with no hard jargon: the protocol is the car, the transport is the road, and TLS and REALITY are the car's body. From the famous cars (VLESS, VMess, Trojan, Shadowsocks) to cars for unstable networks (Hysteria2, TUIC), newer roads (XHTTP, mKCP, XDRIVE), new stealth cars (Mieru, Amnez"
+  chapters:
+    "0:00": "Intro"
+    "0:48": "Ch. 1 · What is a protocol?"
+    "2:33": "Ch. 2 · Car, road, body"
+    "5:09": "Ch. 3 · Unstable networks"
+    "6:00": "Ch. 4 · New stealth cars"
+    "7:21": "Ch. 5 · Underground routes"
+    "8:53": "Ch. 6 · Two myths"
+    "9:25": "Ch. 7 · Which to turn on?"
+    "9:58": "Summary"
