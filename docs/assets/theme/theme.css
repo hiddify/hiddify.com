@@ -371,3 +371,8 @@ html:is([data-page^="app/"],[data-page^="manager/"],[data-page^="core/"]) .md-co
 /* pictures side by side: the grid has its own gaps */
 .md-typeset .hi-grid>figure:not([class]){margin-top:0;margin-bottom:0}
 .md-typeset .hi-grid>figure:not([class])>figcaption{margin:.7rem auto .5rem}
+
+/* Commands and code read from left to right and start at the left, on Persian pages too. In Safari (every iPhone
+   browser) a code block inside a list took the right alignment of the list. */
+.md-typeset pre,.md-typeset pre>code,.md-typeset .highlight,.md-typeset .highlighttable{direction:ltr;text-align:left}
+.md-typeset :not(pre)>code{text-align:left}
