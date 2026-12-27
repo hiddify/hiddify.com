@@ -58,6 +58,21 @@ def _rank(docs):
         log.warning("data/search_words.yml: no such page: %s", ", ".join(missing))
 
 
+def _video_pages(docs):
+    """{(is Persian, video id): guide page}: a video that is on both guide pages is one search result, on the page of
+    the product it was made for (data/guides/video_meta.yml), else on the app page."""
+    with open(os.path.join(os.path.dirname(WORDS), "guides", "video_meta.yml"), encoding="utf-8") as f:
+        meta = yaml.safe_load(f) or {}
+    out = {}
+    for d in docs:
+        base, _, vid = (d.get("location") or "").partition("#video-")
+        if vid:
+            key, want = (base.startswith("fa/"), vid), (meta.get(vid) or {}).get("product") or "app"
+            if key not in out or base.rstrip("/").endswith(want):
+                out[key] = base
+    return out
+
+
 @event_priority(-1000)  # after the i18n plugin, which writes the index again for each language
 def on_post_build(config, **kwargs):
     path = os.path.join(config["site_dir"], "search", "search_index.json")
@@ -66,12 +81,15 @@ def on_post_build(config, **kwargs):
     with open(path, encoding="utf-8") as f:
         data = json.load(f)
     seen, docs = set(), []
+    home = _video_pages(data.get("docs", []))
     for d in data.get("docs", []):
         # a video card on a guide page (<h4 id="video-ID">): make it a result of its own, not one of
         # "N more on this page" under the guide page. guide.js opens ?v=ID at that video.
         loc = d.get("location") or ""
         if "#video-" in loc:
             base, vid = loc.split("#video-", 1)
+            if home[(base.startswith("fa/"), vid)] != base:
+                continue
             d = dict(d, location=f"{base}?v={vid}")
         key = (d.get("location"), d.get("title"), d.get("text"))
         if key not in seen:

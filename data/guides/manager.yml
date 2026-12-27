@@ -39,6 +39,9 @@ categories:
           - path: manager/installation-and-setup/guide
             fa: راهنمای نصب اصلی
             en: Main installation guide
+          - path: manager/installation-and-setup/Guide-for-setting-up-the-domain-and-finalizing-the-installation
+            fa: ثبت دامنه و تنظیمات اولیه
+            en: Set up the domain and first settings
       - fa: روش‌های دیگر نصب
         en: Other ways to install
         articles:
@@ -76,19 +79,15 @@ categories:
           - path: manager/installation-and-setup/Quick-Installation-on-Microsoft-Azure
             fa: Microsoft Azure
             en: Microsoft Azure
-      - fa: تازه‌ها
-        en: New
-        articles:
-          - path: manager/installation-and-setup/Guide-for-setting-up-the-domain-and-finalizing-the-installation
     videos:
-      fa: [uZhsyrMFBf4, lx-INeaQ7gs, GgEy60H3p6o, PM1p44tT5S0, xNzgSsBVZAs, iJPj30yc2ag, tRrulSA8rZU, GVEHJUOojUY, sZzXI7BGClI, DunP8wfctyA, pydED363X-o, h0yk3Vm3hcI, _LYFqrXVupI, -a4tfRUsrNY, s1QZD1Ujdds, hRRg10BURJI, 06fMizOb-DE, l-KKRus2KS0, tcd1wBUR3cY]
-      en: [-kQFox1AN6s, iQDRBul41V0, b4mufh-YGZw, KF9Hn9HSaeU, pt3gOIRgfoo, LEgkCj-FYoE, PcCfSkMjx4w, XSwCE35lqmU]
+      fa: [PM1p44tT5S0, aVrb1pjQbGU, x5Tb6GUVvI0, iJPj30yc2ag, tRrulSA8rZU, GVEHJUOojUY, sZzXI7BGClI, MRI3HYfayb4, pydED363X-o, h0yk3Vm3hcI, _LYFqrXVupI, s1QZD1Ujdds, hRRg10BURJI, 06fMizOb-DE, tcd1wBUR3cY]
+      en: [b4mufh-YGZw, LEgkCj-FYoE, XSwCE35lqmU]
 
   - id: config
     color: "#a855f7"
     image: /assets/guide/config.svg
-    fa: {title: پیکربندی و تنظیمات, text: پنل، ریالتی، تلگرام، وارپ و نگهداری سرور}
-    en: {title: Configuration and settings, text: "The panel, Reality, Telegram, WARP and upkeep"}
+    fa: {title: "پیکربندی و نگهداری پنل", text: "تنظیمات، کاربران، چندسروره و به‌روزرسانی"}
+    en: {title: "Panel settings and upkeep", text: "Settings, users, multi-server and updates"}
     groups:
       - fa: پنل
         en: The panel
@@ -102,30 +101,30 @@ categories:
           - path: manager/configuration-and-advanced-settings/How-to-connect-and-troubleshoot-via-SSH
             fa: منوی هیدیفای‌منیجر در SSH
             en: The Hiddify Manager menu over SSH
-          - path: manager/configuration-and-advanced-settings/Which-protocol-to-turn-on-in-HiddifyManager
-            fa: کدام پروتکل را روشن کنم؟
-            en: Which protocol should I turn on?
+          - path: manager/configuration-and-advanced-settings/Domain-certificates-on-HiddifyManager
+            fa: گواهی دامنه و رفع خطاهای آن
+            en: Domain certificates and their errors
+          - path: manager/domain-worker-cdn-and-tunneling/The-correct-format-of-admin-link
+            fa: لینک ادمین و فرمت آن
+            en: The admin link and its format
+          - path: manager/configuration-and-advanced-settings/My-account-and-admin-security-in-HiddifyManager
+            fa: حساب من و امنیت ادمین
+            en: My account and admin security
+      - fa: کاربران
+        en: Users
+        articles:
           - path: manager/configuration-and-advanced-settings/The-user-page-on-HiddifyManager
             fa: صفحهٔ کاربر
             en: The user page
           - path: manager/configuration-and-advanced-settings/Manage-many-users-on-HiddifyManager
             fa: مدیریت تعداد زیاد کاربر
             en: Manage many users
-          - path: manager/configuration-and-advanced-settings/Domain-certificates-on-HiddifyManager
-            fa: گواهی دامنه و رفع خطاهای آن
-            en: Domain certificates and their errors
           - path: manager/configuration-and-advanced-settings/how-to-import-xui-to-hiddifymanager
             fa: انتقال کاربران از پنل X-UI
             en: Import users from X-UI
-          - path: manager/domain-worker-cdn-and-tunneling/The-correct-format-of-admin-link
-            fa: لینک ادمین و فرمت آن
-            en: The admin link and its format
           - path: manager/configuration-and-advanced-settings/Inbox-free-test-and-messages-on-HiddifyManager
             fa: صندوق پیام، تست رایگان و پیام به کاربران
             en: "Inbox, free test and messages"
-          - path: manager/configuration-and-advanced-settings/Automatic-config-health-checks-on-HiddifyManager
-            fa: بررسی خودکار سلامت کانفیگ‌ها
-            en: Automatic config health checks
       - fa: چندسروره و خروجی‌ها
         en: Multi-server and outbounds
         articles:
@@ -135,53 +134,21 @@ categories:
           - path: manager/configuration-and-advanced-settings/How-to-use-Outbounds-on-HiddifyManager
             fa: خروجی‌ها (WARP، Socks، Tor و …)
             en: "Outbounds (WARP, Socks, Tor…)"
-      - fa: ابزارها و پیشرفته
-        en: Tools and advanced
+          - path: manager/configuration-and-advanced-settings/How-to-activate-WARP-on-the-Hiddify-panel
+            fa: فعال‌سازی وارپ
+            en: Turn on WARP
+      - fa: ابزارها و نگهداری
+        en: Tools and upkeep
         articles:
           - path: manager/configuration-and-advanced-settings/How-to-use-the-panel-tools-in-HiddifyManager
             fa: ابزارهای پنل (تست کانفیگ، اسکنر، SSH و …)
             en: Panel tools (Config Tester, Scanner, SSH…)
+          - path: manager/configuration-and-advanced-settings/Automatic-config-health-checks-on-HiddifyManager
+            fa: بررسی خودکار سلامت کانفیگ‌ها
+            en: Automatic config health checks
           - path: manager/configuration-and-advanced-settings/How-to-use-the-Proxy-Editor-in-HiddifyManager
             fa: ویرایشگر پروکسی
             en: The Proxy Editor
-          - path: manager/configuration-and-advanced-settings/My-account-and-admin-security-in-HiddifyManager
-            fa: حساب من و امنیت ادمین
-            en: My account and admin security
-      - fa: ریالتی
-        en: Reality
-        articles:
-          - path: manager/configuration-and-advanced-settings/How-to-use-Reality-on-Hiddify
-            fa: تنظیم ریالتی
-            en: Set up Reality
-          - path: manager/configuration-and-advanced-settings/How-to-use-Hiddify-Reality-Scanner
-            fa: اسکنر ریالتی هیدیفای
-            en: Hiddify Reality Scanner
-            old: true
-          - path: manager/configuration-and-advanced-settings/How-to-use-subdomains-of-a-website-in-Reality
-            fa: چند زیردامنهٔ یک سایت در ریالتی
-            en: Several subdomains of a site in Reality
-      - fa: تلگرام و وارپ
-        en: Telegram and WARP
-        articles:
-          - path: manager/configuration-and-advanced-settings/How-to-set-up-Telegram-proxy-on-Hiddify
-            fa: پروکسی تلگرام
-            en: Telegram proxy
-          - path: manager/configuration-and-advanced-settings/How-to-set-up-and-use-Telegram-bot-on-Hiddify-panel
-            fa: بات تلگرام پنل
-            en: The panel's Telegram bot
-          - path: manager/configuration-and-advanced-settings/How-to-activate-WARP-on-the-Hiddify-panel
-            fa: فعال‌سازی وارپ
-            en: Turn on WARP
-          - path: manager/configuration-and-advanced-settings/How-to-use-WireGuard-on-HiddifyManager
-            fa: فعال‌سازی و تنظیم وایرگارد
-            en: Turn on and set up WireGuard
-            ver: 14
-          - path: manager/configuration-and-advanced-settings/IPv6-usage-guide
-            fa: استفاده از IPv6
-            en: Using IPv6
-      - fa: نگهداری
-        en: Upkeep
-        articles:
           - path: manager/configuration-and-advanced-settings/How-to-update-Hiddify-panel
             fa: به‌روزرسانی
             en: Update
@@ -191,12 +158,57 @@ categories:
           - path: manager/configuration-and-advanced-settings/How-to-Reset-Hiddify-panel-to-default
             fa: برگرداندن تنظیمات به حالت اولیه
             en: Reset to default settings
+    videos:
+      fa: [GgEy60H3p6o, xNzgSsBVZAs, x5Tb6GUVvI0, aZEkJ54LIao, ui0PCRfF9v4, DunP8wfctyA, Pzk2Y9Q4n_s, 4o4lDfOtpRw, OfvKL9CaOQU, -a4tfRUsrNY]
+      en: [iQDRBul41V0, KF9Hn9HSaeU, pt3gOIRgfoo, eFNPBSy8_to, PcCfSkMjx4w, XM9l-WCjNuo]
+
+  - id: protocols
+    color: "#db2777"
+    image: /assets/guide/protocols.svg
+    fa: {title: "پروتکل‌ها، ریالتی و تلگرام", text: "کدام پروتکل را روشن کنید و چطور تنظیمش کنید"}
+    en: {title: "Protocols, Reality and Telegram", text: "Which protocol to turn on, and how to set it up"}
+    groups:
+      - fa: پروتکل‌ها
+        en: Protocols
+        articles:
+          - path: manager/configuration-and-advanced-settings/Which-protocol-to-turn-on-in-HiddifyManager
+            fa: کدام پروتکل را روشن کنم؟
+            en: Which protocol should I turn on?
+          - path: manager/configuration-and-advanced-settings/How-to-use-WireGuard-on-HiddifyManager
+            fa: فعال‌سازی و تنظیم وایرگارد
+            en: Turn on and set up WireGuard
+            ver: 14
           - path: manager/configuration-and-advanced-settings/SSH-proxy-setting-on-Hiddify-panel
             fa: پروکسی SSH
             en: SSH proxy
+          - path: manager/configuration-and-advanced-settings/IPv6-usage-guide
+            fa: استفاده از IPv6
+            en: Using IPv6
+      - fa: ریالتی
+        en: Reality
+        articles:
+          - path: manager/configuration-and-advanced-settings/How-to-use-Reality-on-Hiddify
+            fa: تنظیم ریالتی
+            en: Set up Reality
+          - path: manager/configuration-and-advanced-settings/How-to-use-subdomains-of-a-website-in-Reality
+            fa: چند زیردامنهٔ یک سایت در ریالتی
+            en: Several subdomains of a site in Reality
+          - path: manager/configuration-and-advanced-settings/How-to-use-Hiddify-Reality-Scanner
+            fa: اسکنر ریالتی هیدیفای
+            en: Hiddify Reality Scanner
+            old: true
+      - fa: تلگرام
+        en: Telegram
+        articles:
+          - path: manager/configuration-and-advanced-settings/How-to-set-up-Telegram-proxy-on-Hiddify
+            fa: پروکسی تلگرام
+            en: Telegram proxy
+          - path: manager/configuration-and-advanced-settings/How-to-set-up-and-use-Telegram-bot-on-Hiddify-panel
+            fa: بات تلگرام پنل
+            en: The panel's Telegram bot
     videos:
-      fa: [aVrb1pjQbGU, x5Tb6GUVvI0, OfvKL9CaOQU, aZEkJ54LIao, ui0PCRfF9v4, T1SKHk6HDks, QtS7595cH30, N819QPAtkrk, Pzk2Y9Q4n_s, 4o4lDfOtpRw]
-      en: [5ude_1SnwtI, eFNPBSy8_to, XM9l-WCjNuo, nOe7FhajX3g]
+      fa: [uZhsyrMFBf4, lx-INeaQ7gs, aVrb1pjQbGU, xNzgSsBVZAs, ui0PCRfF9v4, T1SKHk6HDks, QtS7595cH30, N819QPAtkrk, 4o4lDfOtpRw]
+      en: [-kQFox1AN6s, 5ude_1SnwtI, KF9Hn9HSaeU, nOe7FhajX3g, XM9l-WCjNuo]
 
   - id: domain
     color: "#0ea5e9"
@@ -312,8 +324,8 @@ categories:
             en: 4to6 tunnel
             old: true
     videos:
-      fa: [vBrD9iYeIrM, zq2sq43R1i0, G7uB_xSQc3Y, x44qGcnpBSE, kz_Ih__jS9c, HHq4EQoUHXY, 147nyGlTuuA, rdzYoOK6j2U, Xn9qwxpWmWQ, YPDMFU2nJK0, r2dlt19OybM, T3yfTqqQqJQ, MiD8FYWwHIc]
-      en: [gAyfCJt0jXw, ea5C93ynkUs]
+      fa: [aVrb1pjQbGU, xNzgSsBVZAs, vBrD9iYeIrM, zq2sq43R1i0, G7uB_xSQc3Y, x44qGcnpBSE, kz_Ih__jS9c, HHq4EQoUHXY, 147nyGlTuuA, rdzYoOK6j2U, Xn9qwxpWmWQ, YPDMFU2nJK0, r2dlt19OybM, T3yfTqqQqJQ, MiD8FYWwHIc, sZzXI7BGClI, l-KKRus2KS0]
+      en: [5ude_1SnwtI, KF9Hn9HSaeU, gAyfCJt0jXw, ea5C93ynkUs]
 
   - id: troubleshoot
     color: "#f97316"
@@ -388,8 +400,8 @@ categories:
             fa: انتقال فایل بین سرور و کامپیوتر
             en: Copy files between server and computer
     videos:
-      fa: [UujtFy8YuB4, vN5sInIIOpU, MRI3HYfayb4]
-      en: []
+      fa: [xNzgSsBVZAs, UujtFy8YuB4, vN5sInIIOpU, MRI3HYfayb4]
+      en: [KF9Hn9HSaeU]
 
   - id: clients
     color: "#10b981"
@@ -461,8 +473,8 @@ categories:
             en: Qv2ray
             old: true
     videos:
-      fa: [F2bC_mtbYmQ, D0Xv54nRSY8, knOxCtgvaDA, jaMkZTLH2QY, 01m7w-I4JXE, qFKv4I-MNQc, 6HncctDHXVs, 7kqprO7M4eM, ORMdAzPNrCA, qDbI72J-INM, Pqactnz_PdU, 7B0PO3HM6Vg, 8P887E-KMls, omGIz97mbzM, o9L2sI2T53Q]
-      en: [qT43zDPev6o, hVcWJ8Qg1GQ, mUTfYd1_UCM, Ml7XeYp70mM, 5AQgbCwHujk, L1VxAcG_7jg, Jnnx1VWMlEs]
+      fa: [UsOrJ9wMUMo, HOF6NJa55SI, aZEkJ54LIao, F2bC_mtbYmQ, D0Xv54nRSY8, knOxCtgvaDA, jaMkZTLH2QY, 01m7w-I4JXE, qFKv4I-MNQc, 6HncctDHXVs, 7kqprO7M4eM, ORMdAzPNrCA, qDbI72J-INM, Pqactnz_PdU, 7B0PO3HM6Vg, 8P887E-KMls, omGIz97mbzM, o9L2sI2T53Q]
+      en: [NGP_uC8edJI, ocntmajZ_oI, qT43zDPev6o, hVcWJ8Qg1GQ, mUTfYd1_UCM, Ml7XeYp70mM, 5AQgbCwHujk, L1VxAcG_7jg, Jnnx1VWMlEs]
 
   - id: developers
     color: "#6366f1"

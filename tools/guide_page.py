@@ -220,7 +220,9 @@ def video_data(ids, titles, lang, meta):
     return out
 
 
-def video(vid, titles, lang, meta=None):
+def video(vid, titles, lang, meta=None, again=False):
+    """A video card. again: the video is in an earlier category of the page too. Then the card has no id (an id is there
+    once) and the search leaves it out, so it finds each video once."""
     t = titles.get(vid, "")
     cls, badge, line, tip = vinfo(vid, meta or {}, lang)
     # the badge text is drawn by CSS (data-label), so it stays out of the search text
@@ -230,12 +232,15 @@ def video(vid, titles, lang, meta=None):
     link = f'href="https://www.youtube.com/watch?v={vid}" target="_blank" rel="noopener" title="{esc(tip or t)}"'
     body = (f'<span class="hg-thumb"><img src="/assets/youtube/{vid}.jpg" alt="" loading="lazy" decoding="async">'
             f'<span class="hg-play"></span>{b}</span><h4 class="hg-vt" id="video-{esc(vid)}">{esc(t)}</h4>{sub}</a>')
+    x = ""
+    if again:
+        body, x = body.replace(f'<h4 class="hg-vt" id="video-{esc(vid)}">', '<div class="hg-vt" role="heading" aria-level="4">').replace("</h4>", "</div>"), " data-search-exclude"
     e = summary(vid, lang)
     if not e:
-        return f'<a class="hg-v {cls}" {link}>' + body
+        return f'<a class="hg-v {cls}"{x} {link}>' + body
     # the button's text is drawn by CSS (data-label): the same words on every card are not for the search
     C = CARD[lang]
-    return (f'<div class="hg-v hg-v-sum {cls}"><a class="hg-vlink" {link}>{body}<p class="hg-vsum">{esc(e["card_" + lang])}</p>'
+    return (f'<div class="hg-v hg-v-sum {cls}"{x}><a class="hg-vlink" {link}>{body}<p class="hg-vsum">{esc(e["card_" + lang])}</p>'
             f'<button type="button" class="hg-vmore" data-v="{vid}" aria-haspopup="dialog" aria-label="{esc(C["more"])} {esc(t)}" '
             f'data-label="{esc(C["more"])}"></button></div>')
 
@@ -245,7 +250,7 @@ def own(ids, titles, lang):
     return [v for v in ids or [] if bool(re.search("[\u0600-\u06ff]", titles.get(v, ""))) == (lang == "fa")]
 
 
-def videos(ids, titles, lang, meta=None):
+def videos(ids, titles, lang, meta=None, seen=()):
     if not ids:
         return ""
     meta = meta or {}
@@ -257,7 +262,7 @@ def videos(ids, titles, lang, meta=None):
             f'<span class="hg-count">{num(len(ids), lang)}</span></h3>'
             f'<span class="hg-arrows"><button type="button" class="hg-prev" aria-label="{T["prev"]}">{icon("chevron-left")}</button>'
             f'<button type="button" class="hg-next" aria-label="{T["next"]}">{icon("chevron-right")}</button></span></div>'
-            f'<div class="hg-vrow">' + "".join(video(v, titles, lang, meta) for v in ids) + "</div></div>")
+            f'<div class="hg-vrow">' + "".join(video(v, titles, lang, meta, v in seen) for v in ids) + "</div></div>")
 
 
 def build(data, titles, lang, vmeta=None):
@@ -277,7 +282,8 @@ def build(data, titles, lang, vmeta=None):
         out.append(f'<a href="#{c["id"]}" style="--c:{c["color"]}"><img src="{c["image"]}" alt="">'
                    f'<span>{esc(c[lang]["title"])}</span><small>{num(n, lang)}</small></a>')
     out.append("</nav>")
-    # categories
+    # categories (a video can be in several of them)
+    seen = set()
     for c in data["categories"]:
         n = sum(len(g["articles"]) for g in c["groups"])
         vids = own(c.get("videos", {}).get(lang), titles, lang)
@@ -295,13 +301,14 @@ def build(data, titles, lang, vmeta=None):
             out.append(f'<div class="hg-g"><h3>{esc(g[lang])}</h3><ul>'
                        + "".join(article(a, lang) for a in g["articles"]) + "</ul></div>")
         out.append("</div>")
-        out.append(videos(vids, titles, lang, vmeta))
+        out.append(videos(vids, titles, lang, vmeta, seen))
+        seen.update(vids)
         out.append("</section>")
     L = data.get("legacy") or {}
     old = own(L.get("videos"), titles, lang)
     if old:
         out.append(f'<details class="hg-legacy"><summary><b>{esc(L[lang]["title"])}</b>'
-                   f'<small>{esc(L[lang]["text"])}</small></summary>{videos(old, titles, lang, vmeta)}</details>')
+                   f'<small>{esc(L[lang]["text"])}</small></summary>{videos(old, titles, lang, vmeta, seen)}</details>')
     out.append("</div>")
     ids = own([v for c in data["categories"] for v in c.get("videos", {}).get(lang) or []], titles, lang) + old
     vdata = video_data(ids, titles, lang, vmeta)

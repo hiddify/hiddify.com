@@ -26,8 +26,8 @@ categories:
   - id: app
     color: "#455fe9"
     image: /assets/guide/app.svg
-    fa: {title: اپ هیدیفای, text: نصب، اتصال و قابلیت‌های اپ}
-    en: {title: The Hiddify app, text: "Installing, connecting and the app's features"}
+    fa: {title: "نصب و شروع", text: "نصب روی هر دستگاه، اولین اتصال و رفع مشکل"}
+    en: {title: "Install and get started", text: "Install on any device, connect, and fix problems"}
     groups:
       - fa: شروع
         en: Getting started
@@ -44,60 +44,8 @@ categories:
           - path: app/Does-Hiddify-sell-VPN
             fa: هیدیفای VPN یا حجم می‌فروشد؟
             en: Does Hiddify sell VPN subscriptions?
-      - fa: قابلیت‌ها
-        en: Features
-        articles:
-          - path: app/How-to-use-WARP-on-Hiddify-App
-            fa: وارپ در اپ هیدیفای
-            en: WARP in the Hiddify app
-          - path: app/How-to-use-UDP-Turn-Relay
-            fa: UDP Turn Relay
-            en: UDP Turn Relay
-            upto: 2
-          - path: app/Kill-switch-in-Hiddify-app
-            fa: کیل‌سوییچ
-            en: Kill switch
-          - path: app/Leak-test-in-Hiddify-app
-            fa: آزمون نشتی و بررسی سرویس‌ها
-            en: Leak test and service check
-          - path: app/Server-flags-in-Hiddify-app
-            fa: پرچم‌ها و نشانه‌های سرورها
-            en: Server flags and badges
-          - path: app/Chain-Extra-security-and-Proxy-unblocker
-            fa: زنجیره، امنیت بیشتر و رفع فیلتر
-            en: Chain, Extra security and unblocker
-          - path: app/Routing-in-Hiddify-app
-            fa: مسیریابی در اپ
-            en: Routing
-          - path: app/Share-your-connection
-            fa: اشتراک‌گذاری اتصال
-            en: Share your connection
-          - path: app/DNS-and-TLS-tricks-in-Hiddify-app
-            fa: DNS و ترفندهای TLS
-            en: DNS and TLS tricks
-          - path: app/Edit-a-profile-in-Hiddify-app
-            fa: ویرایش پروفایل و پروکسی‌ها
-            en: Edit a profile and its proxies
-          - path: app/Lock-and-disguise-configs-in-Hiddify-app
-            fa: قفل و پنهان کردن کانفیگ
-            en: Lock and disguise configs
-          - path: app/Settings-of-Hiddify-app
-            fa: همهٔ تنظیمات اپ
-            en: All settings of the app
-          - path: app/Home-widget-and-shortcuts-in-Hiddify-app
-            fa: ویجت و میان‌برهای گوشی
-            en: Home widget and shortcuts
-          - path: app/Test-your-network-in-Hiddify-app
-            fa: بررسی شبکه و فیلترینگ
-            en: Test your network
-          - path: app/Import-export-settings-and-edit-profile
-            fa: ورود و خروج تنظیمات و ویرایش پروفایل
-            en: "Import, export settings and edit a profile"
-          - path: app/Logs-and-reporting-a-problem
-            fa: لاگ‌ها و گزارش مشکل
-            en: Logs and reporting a problem
-      - fa: پلتفرم‌ها
-        en: Platforms
+      - fa: کامپیوتر و تلویزیون
+        en: Computer and TV
         articles:
           - path: app/Hiddify-app-on-desktop
             fa: اپ روی کامپیوتر (ویندوز، مک، لینوکس)
@@ -105,17 +53,98 @@ categories:
           - path: app/Hiddify-on-Android-TV
             fa: اپ روی اندروید تی‌وی
             en: On Android TV
-      - fa: تازه‌ها
-        en: New
+      - fa: رفع مشکل
+        en: Fixing problems
         articles:
-          - path: app/DNS-tunnels-in-Hiddify-app
-          - path: app/Default-proxy-and-Balancer-in-Hiddify-app
-          - path: app/Per-app-routing-in-Hiddify-app
-          - path: app/Big-subscriptions-in-Hiddify-app
           - path: app/Troubleshooting-in-Hiddify-app
+            fa: وقتی اپ وصل نمی‌شود
+            en: When the app doesn't connect
+          - path: app/Test-your-network-in-Hiddify-app
+            fa: بررسی شبکه و فیلترینگ
+            en: Test your network
+          - path: app/Logs-and-reporting-a-problem
+            fa: لاگ‌ها و گزارش مشکل
+            en: Logs and reporting a problem
     videos:
-      fa: [sm0dihcOuT8, 7uBMQ9tx334, ECYZs4vxHWs, HOF6NJa55SI, UsOrJ9wMUMo, ywxx5AzQl-s, Br3lIHIaUVc, Xv_7TDo80k4, NtQ0bQlIRrY, EjHjLQbC40E, vUaA1AEUy1s]
-      en: [QGTfAsosVeo, xgbRr1Ks9RY, 7L-qrI77fNg, ocntmajZ_oI, NGP_uC8edJI]
+      fa: [UsOrJ9wMUMo, sm0dihcOuT8, HOF6NJa55SI, ywxx5AzQl-s, Xv_7TDo80k4, EjHjLQbC40E, vUaA1AEUy1s]
+      en: [NGP_uC8edJI, QGTfAsosVeo, ocntmajZ_oI]
+
+  - id: features
+    color: "#9333ea"
+    image: /assets/guide/features.svg
+    fa: {title: "قابلیت‌ها و تنظیمات", text: "مسیریابی، عبور از فیلتر، امنیت و پروفایل‌ها"}
+    en: {title: "Features and settings", text: "Routing, unblocking, security and profiles"}
+    groups:
+      - fa: عبور از فیلتر
+        en: Unblocking
+        articles:
+          - path: app/Chain-Extra-security-and-Proxy-unblocker
+            fa: زنجیره، امنیت بیشتر و رفع فیلتر
+            en: Chain, Extra security and unblocker
+          - path: app/How-to-use-WARP-on-Hiddify-App
+            fa: وارپ در اپ هیدیفای
+            en: WARP in the Hiddify app
+          - path: app/DNS-tunnels-in-Hiddify-app
+            fa: تونل‌های DNS
+            en: DNS tunnels
+          - path: app/DNS-and-TLS-tricks-in-Hiddify-app
+            fa: DNS و ترفندهای TLS
+            en: DNS and TLS tricks
+          - path: app/How-to-use-UDP-Turn-Relay
+            fa: UDP Turn Relay
+            en: UDP Turn Relay
+            upto: 2
+      - fa: مسیریابی و امنیت
+        en: Routing and security
+        articles:
+          - path: app/Routing-in-Hiddify-app
+            fa: مسیریابی در اپ
+            en: Routing
+          - path: app/Per-app-routing-in-Hiddify-app
+            fa: کدام برنامه‌ها از VPN بروند
+            en: Choose which apps use the VPN
+          - path: app/Kill-switch-in-Hiddify-app
+            fa: کیل‌سوییچ
+            en: Kill switch
+          - path: app/Leak-test-in-Hiddify-app
+            fa: آزمون نشتی و بررسی سرویس‌ها
+            en: Leak test and service check
+          - path: app/Lock-and-disguise-configs-in-Hiddify-app
+            fa: قفل و پنهان کردن کانفیگ
+            en: Lock and disguise configs
+      - fa: سرورها و پروفایل‌ها
+        en: Servers and profiles
+        articles:
+          - path: app/Default-proxy-and-Balancer-in-Hiddify-app
+            fa: انتخاب خودکار سرور و Balancer
+            en: Auto select, default proxy and Balancer
+          - path: app/Big-subscriptions-in-Hiddify-app
+            fa: اشتراک‌های بزرگ
+            en: Big subscriptions
+          - path: app/Server-flags-in-Hiddify-app
+            fa: پرچم‌ها و نشانه‌های سرورها
+            en: Server flags and badges
+          - path: app/Edit-a-profile-in-Hiddify-app
+            fa: ویرایش پروفایل و پروکسی‌ها
+            en: Edit a profile and its proxies
+      - fa: تنظیمات و امکانات دیگر
+        en: Settings and more
+        articles:
+          - path: app/Settings-of-Hiddify-app
+            fa: همهٔ تنظیمات اپ
+            en: All settings of the app
+          - path: app/Import-export-settings-and-edit-profile
+            fa: ورود و خروج تنظیمات و ویرایش پروفایل
+            en: "Import, export settings and edit a profile"
+          - path: app/Share-your-connection
+            fa: اشتراک‌گذاری اتصال
+            en: Share your connection
+          - path: app/Home-widget-and-shortcuts-in-Hiddify-app
+            fa: ویجت و میان‌برهای گوشی
+            en: Home widget and shortcuts
+    videos:
+      fa: [sm0dihcOuT8, 7uBMQ9tx334, ECYZs4vxHWs, uZhsyrMFBf4, lx-INeaQ7gs, Br3lIHIaUVc, NtQ0bQlIRrY]
+      en: [QGTfAsosVeo, xgbRr1Ks9RY, 7L-qrI77fNg, -kQFox1AN6s]
 
   - id: core
     color: "#0d9488"

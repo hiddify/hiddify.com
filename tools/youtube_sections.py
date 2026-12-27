@@ -4,9 +4,10 @@
 - Reads the channel's long videos (videos tab, newest first) with yt-dlp, or from --list FILE
   (lines "id|upload_date|duration|title"), or from the RSS feed (YT_SOURCE=rss, in the GitHub Action).
 - Only long videos: Shorts never go on the guide pages.
-- A video that is on neither guide page yet goes to the top of the first category of its page in
-  data/guides/app.yml or data/guides/manager.yml, only on the page of its title's language (a Persian
-  video on the Persian page, an English one on the English page). Move it to another category if needed.
+- A video that is on neither guide page yet goes to the top of every category it is about (TOPICS, by the words of its
+  title) in data/guides/app.yml and data/guides/manager.yml, also on both pages when it fits both, only on the page of its title's language (a Persian
+  video on the Persian page, an English one on the English page). Check the categories of a new video by hand
+  (the run prints them): a title does not say everything.
 - Its title goes to data/guides/videos.yml and its 480x270 thumbnail to docs/assets/youtube/<id>.jpg.
 - Then the pages are rebuilt (tools/guide_page.py).
 """
@@ -21,6 +22,32 @@ APP_RE = re.compile(r'(اپ هیدیفای|هیدیفای‌اپ|HiddifyApp|Hidd
 APP_HINT = re.compile(r'(مسیریابی|روتینگ|Routing|امنیت بیشتر|رفع فیلتر پروکسی|Extra security|Proxy unblocker|'
                       r'آیفون|iPhone|\biOS\b|Android TV|اندروید تی‌?وی|اندروید، آیفون|Android, iPhone)', re.I)
 APP_EXCLUDE = re.compile(r'(منیجر|Manager|پنل هیدیفای در نسخه دسکتاپ برنامه نکوری)', re.I)
+
+# (page, category, words in the title): a video goes to every category that matches. page "both" = also when the title is
+# about the other product. Without a match: "app" on the app page, "config" on the manager page.
+TOPICS = [(page, cat, re.compile(words, re.I)) for page, cat, words in (
+    ('app', 'app', r'آموزش کامل اپ|full tutorial on every device|نصب (برنامه|اپ)|install (the )?(hiddify )?app|تلویزیون|Android TV|چه تغییراتی|what.?s new|رایگان|free'),
+    ('app', 'features', r'مسیریابی|روتینگ|routing|امنیت بیشتر|رفع فیلتر|extra security|unblocker|وارپ|WARP|تنظیمات|settings|چه تغییراتی|what.?s new|kill ?switch|کیل.?سوییچ|ویجت|widget'),
+    ('app', 'core', r'HiddifyCli|hiddify.?core|هسته|OpenWrt|خط فرمان|command line'),
+    ('both', 'features', r'پروتکل|protocols|OpenVPN'),
+    ('both', 'protocols', r'پروتکل|protocols|OpenVPN|WireGuard|وایرگارد|Hysteria|ریال[ی]?تی|REALITY|تلگرام|Telegram'),
+    ('both', 'clients', r'آموزش کامل اپ|full tutorial on every device|روی تلویزیون|on Android TV'),
+    ('manager', 'install', r'نصب|install|خرید سرور|buy.*server|داکر|docker|صفر تا صد|از صفر|from scratch|SSH'),
+    ('manager', 'config', r'نود|nodes?\b|چندسروره|multi.?server|قابلیت|features?|تنظیمات|settings|پیکربندی|configur|بکاپ|پشتیبان|backup|صفحه.? کاربر|user page|بات تلگرام|telegram bot|آپدیت|update|ابزار|tools'),
+    ('manager', 'domain', r'دامنه|دامین|domain|CDN|کلادفلر|کلودفلر|cloudflare|worker|ورکر|تانل|تونل|tunnel|relay|سرور میانی|ساب ?سکریپشن|subscription|آی.?پی|clean IP|IP &'),
+    ('manager', 'troubleshoot', r'رفع مشکل|عیب|troubleshoot|سلامت|health|تست|test|پورت SSH|SSH port|امنیت سرور|تمیز بودن'),
+)]
+
+
+def topics(title, app):
+    """[(page, category)] of a new video."""
+    home = 'app' if app else 'manager'
+    page_of = {'features': 'app', 'protocols': 'manager', 'clients': 'manager'}
+    out = [(page_of[c] if p == 'both' else p, c) for p, c, words in TOPICS if p in ('both', home) and words.search(title)]
+    if home not in [p for p, _ in out]:
+        out.append((home, 'app' if app else 'config'))
+    return sorted(set(out))
+
 
 def channel(listfile=None):
     if listfile:
@@ -64,10 +91,12 @@ def skipped():
     return set(yaml.safe_load(open(p, encoding='utf-8')) or []) if os.path.exists(p) else set()
 
 
-def prepend(page, lang, vid):
-    """Put vid first in the videos of the first category of data/guides/<page>.yml (language lang)."""
+def prepend(page, cat, lang, vid):
+    """Put vid first in the videos of a category of data/guides/<page>.yml (language lang)."""
     p = os.path.join(DATA, page + '.yml'); s = open(p, encoding='utf-8').read()
-    m = re.search(rf'(?m)^      {lang}: \[(.*)\]$', s)          # the first category's list
+    at = re.search(rf'(?m)^  - id: {cat}$', s).end()
+    m = re.compile(rf'(?m)^      {lang}: \[(.*)\]$').search(s, at)      # the first list after the category's id
+    assert '\n  - id: ' not in s[at:m.start()], f'{page}/{cat} has no {lang} list of videos'
     ids = [x.strip() for x in m.group(1).split(',') if x.strip()]
     s = s[:m.start()] + f'      {lang}: [' + ', '.join([vid] + ids) + ']' + s[m.end():]
     open(p, 'w', encoding='utf-8').write(s)
@@ -112,11 +141,13 @@ def main():
         if v['id'] in have or yt_channel.is_short(v['id']) is not False:   # long videos only: no Shorts (nor when YouTube gives no answer)
             continue
         product = 'app' if is_app(v) else 'manager'
-        prepend(product, 'fa' if re.search('[\u0600-\u06FF]', v['title']) else 'en', v['id'])
+        v['on'] = topics(v['title'], product == 'app')
+        for page, cat in v['on']:
+            prepend(page, cat, 'fa' if re.search('[\u0600-\u06FF]', v['title']) else 'en', v['id'])
         add_title(v['id'], v['title']); add_meta(v['id'], v.get('date'), product, versions.major(vers.get(product, 0)))
         thumb(v['id']); new.append(v)
     for v in reversed(new):
-        print(f"new {'app' if is_app(v) else 'manager'} video: {v['title']} ({v['id']})")
+        print(f"new {'app' if is_app(v) else 'manager'} video: {v['title']} ({v['id']}) -> {', '.join('/'.join(x) for x in v['on'])}")
     print(len(new), 'new videos')
     subprocess.run([sys.executable, os.path.join(ROOT, 'tools', 'guide_page.py')], check=True)
 

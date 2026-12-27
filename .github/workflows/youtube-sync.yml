@@ -6,14 +6,14 @@
 #    rebuilt too, which refreshes the "added" and "updated" dates behind the New / Updated badges.
 #    Runs when articles or the data files are pushed to main.
 # 2. New videos: once a day at 18:00 Tehran (and on demand from the Actions tab) it reads youtube.com/@hiddify's
-#    RSS feed and adds new long videos (Shorts are skipped) to the guide pages (first category of
-#    their page; move them if needed) and to docs/instagram + docs/tiktok index*.md (a tile per video; reel cover when there is one).
+#    RSS feed and adds new long videos (Shorts are skipped) to the guide pages (every category
+#    their title is about, on both pages when they fit both: TOPICS in tools/youtube_sections.py) and to docs/instagram + docs/tiktok index*.md (a tile per video; reel cover when there is one).
 # 3. Video summaries: data/guides/video_summaries.yml, which the support bot reads to suggest videos, gets a
 #    draft for each new video (first lines and chapters of its YouTube description).
 # The changes are committed straight to main, and the "ci" workflow is started to deploy the site (a
 # push made with the workflow's own token does not start other workflows by itself, and does not start
-# this one again). A new manager video goes to the top of the first category of the manager guide; move
-# it in data/guides/manager.yml if it belongs elsewhere.
+# this one again). The run's log lists the categories each new video went to; correct them in
+# data/guides/app.yml or manager.yml if the title was misleading.
 #
 # Repo settings needed: Settings > Actions > General > Workflow permissions:
 #   "Read and write permissions" and "Allow GitHub Actions to create and approve pull requests".
