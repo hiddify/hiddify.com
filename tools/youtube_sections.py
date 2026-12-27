@@ -3,6 +3,7 @@
 
 - Reads the channel's long videos (videos tab, newest first) with yt-dlp, or from --list FILE
   (lines "id|upload_date|duration|title"), or from the RSS feed (YT_SOURCE=rss, in the GitHub Action).
+- Only long videos: Shorts never go on the guide pages.
 - A video that is on neither guide page yet goes to the top of the first category of its page in
   data/guides/app.yml or data/guides/manager.yml, only on the page of its title's language (a Persian
   video on the Persian page, an English one on the English page). Move it to another category if needed.
@@ -104,11 +105,11 @@ def thumb(vid):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('--list'); a = ap.parse_args()
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-    import versions
+    import versions, yt_channel
     vers = versions.update()                    # a new major release turns older videos into "Earlier version"
     have = on_pages(); new = []
     for v in reversed(channel(a.list)):           # oldest first, so the newest ends up on top
-        if v['id'] in have:
+        if v['id'] in have or yt_channel.is_short(v['id']) is not False:   # long videos only: no Shorts (nor when YouTube gives no answer)
             continue
         product = 'app' if is_app(v) else 'manager'
         prepend(product, 'fa' if re.search('[\u0600-\u06FF]', v['title']) else 'en', v['id'])

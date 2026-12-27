@@ -195,34 +195,6 @@
     "7:09": "Troubleshooting"
     "7:43": "Wrap-up"
 
-"Ry-KWY2R4bU":
-  offer: "no"
-  lang: fa
-  article: "app/How-to-install-Hiddify-app"
-  card_fa: "معرفی ۴۵ ثانیه‌ای اپ هیدیفای."
-  card_en: "Meet the Hiddify app in 45 seconds."
-  fa: "ویدیوی معرفی ۴۵ ثانیه‌ای اپ هیدیفای. آموزشی نیست."
-  en: "A 45-second promo of the Hiddify app; not a tutorial."
-
-"nuNEVziq4_I":
-  offer: "no"
-  lang: en
-  article: "app/How-to-install-Hiddify-app"
-  card_fa: "معرفی ۳۰ ثانیه‌ای اپ هیدیفای."
-  card_en: "Meet the Hiddify app in 30 seconds."
-  fa: "ویدیوی معرفی ۳۰ ثانیه‌ای اپ هیدیفای به انگلیسی. آموزشی نیست."
-  en: "A 30-second promo of the Hiddify app; not a tutorial."
-
-"Edqx3iI0NpY":
-  offer: "no"
-  lang: fa
-  pair: "jrvQD5xo6PU"
-  article: "app/HiddifyCli-guide"
-  card_fa: "معرفی کوتاه HiddifyCli؛ آموزش کاملش ویدیوی جداگانه‌ای دارد."
-  card_en: "A short look at HiddifyCli; the full tutorial is a separate video."
-  fa: "معرفی کوتاه HiddifyCli، نسخهٔ خط فرمان هیدیفای. آموزش کاملش ویدیوی جداگانه‌ای دارد."
-  en: "Short teaser of the HiddifyCli video; the tutorial itself is a separate video."
-
 "HOF6NJa55SI":
   offer: "yes"
   lang: fa
@@ -643,15 +615,6 @@
     "8:05": "۵. نگهداری: دستورها، بکاپ و رفع مشکل"
     "9:21": "قدم بعدی و جمع‌بندی"
 
-"xWkBmzgiuns":
-  offer: "no"
-  lang: fa
-  pair: "aVrb1pjQbGU"
-  article: "manager/configuration-and-advanced-settings/How-to-set-up-Telegram-proxy-on-Hiddify"
-  card_fa: "معرفی ۳۰ ثانیه‌ای پروکسی تلگرام پشت کلادفلر."
-  fa: "شورت ۳۰ ثانیه‌ای وب‌پروکسی تلگرام؛ آموزش کاملش ویدیوی جداگانه‌ای دارد."
-  en: "A 30-second Short; the full tutorial is a separate video."
-
 "xNzgSsBVZAs":
   offer: "yes"
   lang: fa
@@ -905,15 +868,6 @@
     "6:24": "5. Decoy Site and Block Domestic Sites"
     "7:22": "Install Hiddify Manager 14.5"
     "7:34": "Wrap-up"
-
-"tbkb20ci-5o":
-  offer: "no"
-  lang: en
-  pair: "5ude_1SnwtI"
-  article: "manager/configuration-and-advanced-settings/How-to-set-up-Telegram-proxy-on-Hiddify"
-  card_en: "A 30-second look at the Telegram proxy behind Cloudflare."
-  fa: "شورت انگلیسی وب‌پروکسی تلگرام؛ آموزش کاملش ویدیوی جداگانه‌ای دارد."
-  en: "A 30-second Short; the full tutorial is a separate video."
 
 "pt3gOIRgfoo":
   offer: "no"

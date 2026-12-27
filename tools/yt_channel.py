@@ -19,6 +19,8 @@ def is_short(vid):
         return op.open(urllib.request.Request(f'https://www.youtube.com/shorts/{vid}', headers=UA), timeout=30).status == 200
     except urllib.error.HTTPError as e:
         return False if e.code in (301, 302, 303, 307, 308) else None
+    except (urllib.error.URLError, TimeoutError):
+        return None
 
 def _feed(tries=4, wait=30):
     """The feed's XML. YouTube's feed answers 404 or 5xx now and then for a while: try again."""

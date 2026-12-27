@@ -135,6 +135,9 @@ def retire():
 def problems():
     have, on, out = load('video_summaries.yml'), guide_videos(), []
     out += [f'no entry: {v}' for v in on if v not in have]
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import yt_channel
+    out += [f'a Short, take it off the guide page: {v}' for v in on if yt_channel.is_short(v)]
     for v, e in have.items():
         if v not in on: out.append(f'not on a guide page: {v}')
         if e.get('draft'): out.append(f'draft, write it: {v}')
