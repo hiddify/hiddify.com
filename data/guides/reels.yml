@@ -211,38 +211,10 @@
   doc: app/Routing-in-Hiddify-app/
 - id: 483911123
   platform: instagram
-  date: 2026-12-30T15:30Z
+  date: 2027-01-02T15:30Z
   lang: fa
   title: سرور خودت، فیلترشکن خودت؛ نصب روی اوبونتو با یه دستور 🚀
   doc: manager/installation-and-setup/guide/
-- id: 471614019
-  platform: tiktok
-  date: 2026-12-30T15:30Z
-  lang: en
-  title: Got through yesterday… "STOP!" today 🚗 a garage of protocols
-  video: arSIA56uYEA
-  doc: core/features/
-- id: 471745638
-  platform: tiktok
-  date: 2026-12-31T15:30Z
-  lang: fa
-  title: شرط بستن که تا چایی سرد بشه، نمی‌تونه فیلترشکن شخصی بسازه ☕
-  video: PM1p44tT5S0
-  doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
-- id: 472209056
-  platform: instagram
-  date: 2026-12-31T15:30Z
-  lang: fa
-  title: شرط بستن که تا چایی سرد بشه، نمی‌تونه فیلترشکن شخصی بسازه ☕
-  video: PM1p44tT5S0
-  doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
-- id: 471745693
-  platform: tiktok
-  date: 2027-01-01T15:30Z
-  lang: en
-  title: He bet his brother couldn't build a VPN before the tea got cold ☕
-  video: b4mufh-YGZw
-  doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
 - id: 476594675
   platform: tiktok
   date: 2027-01-02T15:30Z
@@ -271,6 +243,20 @@
   title: رو گوشی که درسته… پس تلویزیون چرا نه؟ 📺 وایرگارد روی روتر
   video: 8-1Gz88que4
   doc: core/features/protocols/wireguard-hiddify/
+- id: 471614019
+  platform: tiktok
+  date: 2027-01-05T15:30Z
+  lang: en
+  title: Got through yesterday… "STOP!" today 🚗 a garage of protocols
+  video: arSIA56uYEA
+  doc: core/features/
+- id: 472209056
+  platform: instagram
+  date: 2027-01-05T15:30Z
+  lang: fa
+  title: شرط بستن که تا چایی سرد بشه، نمی‌تونه فیلترشکن شخصی بسازه ☕
+  video: PM1p44tT5S0
+  doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
 - id: 472209455
   platform: instagram
   date: 2027-01-06T15:30Z
@@ -292,6 +278,13 @@
   title: فیلترشکن رایگان؟ 🎁 صاحبش چی می‌بینه؟ 👀
   video: GWFOS7Chl7I
   doc: app/Chain-Extra-security-and-Proxy-unblocker/
+- id: 471745638
+  platform: tiktok
+  date: 2027-01-08T15:30Z
+  lang: fa
+  title: شرط بستن که تا چایی سرد بشه، نمی‌تونه فیلترشکن شخصی بسازه ☕
+  video: PM1p44tT5S0
+  doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
 - id: 471746239
   platform: tiktok
   date: 2027-01-09T15:30Z
@@ -313,6 +306,13 @@
   title: وصل نمی‌شه؟ 😤 قبل از پاک کردن اپ، این ۴ ایستگاه رو چک کن
   video: VoUMiqrZyW4
   doc: app/Troubleshooting-in-Hiddify-app/
+- id: 471745693
+  platform: tiktok
+  date: 2027-01-11T15:30Z
+  lang: en
+  title: He bet his brother couldn't build a VPN before the tea got cold ☕
+  video: b4mufh-YGZw
+  doc: manager/installation-and-setup/Install-Hiddify-using-Docker/
 - id: 471746389
   platform: tiktok
   date: 2027-01-12T15:30Z
