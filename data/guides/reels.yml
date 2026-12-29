@@ -201,9 +201,16 @@
   title: دیروز رد شد… امروز «ایست!» 🚗 پارکینگ پروتکل‌ها
   video: uZhsyrMFBf4
   doc: core/features/
-- id: 483911123
+- id: 492070620
   platform: instagram
   date: 2026-12-29T15:30Z
+  lang: fa
+  title: وای‌فای و دیتا با هم، توی هیدیفای ۶ 📶📱
+  video: gXYFAlIbNG0
+  doc: app/Routing-in-Hiddify-app/
+- id: 483911123
+  platform: instagram
+  date: 2026-12-30T15:30Z
   lang: fa
   title: سرور خودت، فیلترشکن خودت؛ نصب روی اوبونتو با یه دستور 🚀
   doc: manager/installation-and-setup/guide/
