@@ -1,5 +1,6 @@
 ---
 title: Logs and reporting a problem in the Hiddify app
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
@@ -8,8 +9,8 @@ title: Logs and reporting a problem in the Hiddify app
 
 When something does not work, the logs say why. This page shows where they are, how to save them, and how to send a report to the Hiddify developers without your servers or passwords in it.
 
-!!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.15). The screenshots come from Android. On computers the Logs page is in the sidebar.
+!!! note "Checked with Hiddify app {{ checked }}"
+    The screenshots come from Android. On computers the Logs page is in the sidebar.
 
 ## The Logs page
 
@@ -52,7 +53,7 @@ First the app offers to record the problem while it happens. The normal log keep
 <img width=260 alt="Catch the problem in the act" src="/assets/app/Logs-and-reporting-a-problem/en-report-trace.webp" style="display:block;margin:0 auto">
 
 1. Tap **Start detailed logging**. It turns on for **10 minutes** and then turns itself off.
-2. Connect again and make the problem happen once more: do exactly what you did when it went wrong.
+2. If you are not connected, connect (if you are, the app reconnects by itself), and make the problem happen once more: do exactly what you did when it went wrong.
 3. Come back to **Report a problem** and send the report.
 
 If the problem can't be repeated, or you are in a hurry, tap **Skip**.

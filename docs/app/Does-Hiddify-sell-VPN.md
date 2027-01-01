@@ -28,7 +28,7 @@ You pay the server company, not us, and you are in control of everything.
 
 [Install the Hiddify app](/app/How-to-install-Hiddify-app/), tap **+** on the Home page and turn on **Free**:
 
-<img width=260 alt="The free profiles in the Hiddify app" src="/assets/app/Free-profiles-in-Hiddify-app/en-free-list.webp" style="display:block;margin:0 auto">
+<img width=260 alt="The free profiles in the Hiddify app" src="/assets/app/Free-profiles-in-Hiddify-app/en-free-64.webp" style="display:block;margin:0 auto">
 
 Many people use these profiles at the same time, so they can be slow or fail to connect at times. More: [Free profiles in the Hiddify app](/app/Free-profiles-in-Hiddify-app/).
 

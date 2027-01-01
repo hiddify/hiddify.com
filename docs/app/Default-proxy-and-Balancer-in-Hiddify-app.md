@@ -91,6 +91,8 @@ The app scores servers by "ping + jitter" and moves only when another server is 
 
 *From version 6.1.* Some servers answer the ping but don't carry real traffic. When this switch is on, the fastest servers must also pass a small upload and download, and one that fails is used only when nothing else works. You choose the **Upload size** and **Download size**. It is off by default because it also uses a lot of data.
 
+*From version 6.3* the servers checked this way, and with the **Highest speed** goal, have a small speedometer on the Proxies page: green means it passed, red means it failed. Hold a server to see how long its transfer took, under **Automatic speed check**.
+
 ### How often the servers are tested { #test-interval }
 
 On the same page, set **Test servers every** from 1 to 60 minutes. The default is 10 minutes, and 1 minute for **Gaming**. More tests mean a quicker reaction when a server slows down, but a little more battery and data.

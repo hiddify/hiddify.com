@@ -1,13 +1,14 @@
 ---
 title: لینک‌ها و فرمت سابسکریپشن اپ هیدیفای
+checked: "6.4.0"
 ---
 
 # لینک‌ها و فرمت سابسکریپشن اپ هیدیفای
 
 این صفحه برای کسانی است که برای اپ هیدیفای لینک سابسکریپشن، پنل یا بات می‌سازند: لینک‌هایی که اپ را باز می‌کنند، این‌که یک سابسکریپشن چه چیزهایی می‌تواند داشته باشد، و هدرها و پارامترهای لینک که اپ می‌خواند.
 
-!!! info "نوشته‌شده برای اپ هیدیفای ۵.۹"
-    همهٔ مطالب این صفحه با کد اپ هیدیفای نسخهٔ ۵.۹.۲ و هستهٔ هیدیفای همراه آن بررسی شده‌اند.
+!!! info "بررسی‌شده با اپ هیدیفای {{ checked }}"
+    همهٔ مطالب این صفحه با کد اپ و هستهٔ هیدیفای همراه آن بررسی شده‌اند.
 
 ## لینک‌هایی که اپ را باز می‌کنند { #download-configuration }
 
@@ -37,10 +38,10 @@ hiddify://install-config?url=<URL-encoded link>#<name>
 hiddify://install-proxy?url=<URL-encoded link>#<name>
 v2ray://install-config?url=<URL-encoded link>&name=<name>
 clash://install-config?url=<URL-encoded link>&name=<name>
-sing-box://import-remote-profile?url=<URL-encoded link>#<name>
+sing-box://import-remote-profile?url=<URL-encoded link>&name=<name>
 ```
 
-اسکیم‌های `hiddify`، `v2ray`، `v2rayn`، `v2rayng`، `clash`، `clashmeta` و `sing-box` همه با پارامتر `url=` کار می‌کنند. اگر پارامتر `name=` داده شود، به جای بخش `#name` استفاده می‌شود. یک لینک ساده‌ی `https://…` هم می‌تواند `?name=…` داشته باشد.
+اسکیم‌های `hiddify`، `v2ray`، `v2rayn`، `v2rayng`، `clash`، `clashmeta` و `sing-box` همه با پارامتر `url=` کار می‌کنند. نام را در `name=` بنویسید؛ فقط لینک‌های `hiddify://` آن را از بخش `#name` هم می‌خوانند. یک لینک ساده‌ی `https://…` هم می‌تواند `?name=…` داشته باشد.
 
 ### اشتراک‌گذاری قانون‌های مسیریابی { #routing-rules }
 
@@ -99,7 +100,7 @@ tuic://11111111-2222-3333-4444-555555555555:password@example.com:443?alpn=h3&con
 | `profile-title` | متن، یا `base64:` و بعد متن UTF-8 به شکل base64 | نام پروفایل. برای ایموجی یا نام فارسی از base64 استفاده کنید: `base64:SSDinaTvuI8gSGlkZGlmeQ==` نام «I ❤️ Hiddify» را نشان می‌دهد. |
 | `content-disposition` | `attachment; filename="name.txt"` یا `filename*=UTF-8''<percent-encoded>` | نام پروفایل، وقتی `profile-title` نباشد. |
 | `profile-update-interval` | ساعت، یک عدد صحیح بزرگ‌تر از صفر | هر چند ساعت یک بار اپ پروفایل را به‌روز کند، مگر این‌که کاربر خودش آن را عوض کرده باشد. |
-| `subscription-userinfo` | `upload=…; download=…; total=…; expire=…` | حجم مصرف‌شده و کل (به بایت) و روزهای باقی‌مانده را نشان می‌دهد (`expire` زمان یونیکس به ثانیه است). `total=0` یا نبود `total` یعنی نامحدود؛ `expire=0` یا نبود `expire` یعنی بدون تاریخ انقضا. |
+| `subscription-userinfo` | `upload=…; download=…; total=…; expire=…` | حجم مصرف‌شده و کل (به بایت) و روزهای باقی‌مانده را نشان می‌دهد (`expire` زمان یونیکس به ثانیه است). `upload` و `download` لازم‌اند. `total=0` یا نبود `total` یعنی نامحدود؛ `expire=0` یا نبود `expire` یعنی بدون تاریخ انقضا. |
 | `profile-web-page-url` | یک آدرس | دکمه‌ای نشان می‌دهد که صفحه‌ی وب شما (مثلاً صفحه‌ی کاربر) را باز می‌کند. |
 | `support-url` | یک آدرس | دکمه‌ی پشتیبانی نشان می‌دهد. |
 | `ipinfo-url` | یک آدرس | آدرسی که اپ برای نشان دادن آی‌پی خروجی و کشور آن استفاده می‌کند. |

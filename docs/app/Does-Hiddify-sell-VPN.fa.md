@@ -28,7 +28,7 @@ description: "نه. هیدیفای فروشندهٔ VPN، حجم یا اشترا
 
 [اپ هیدیفای را نصب کنید](/fa/app/How-to-install-Hiddify-app/)، در صفحهٔ خانه **+** را بزنید و کلید **رایگان** را روشن کنید:
 
-<img width=260 alt="پروفایل‌های رایگان در اپ هیدیفای" src="/assets/app/Free-profiles-in-Hiddify-app/fa-free-list.webp" style="display:block;margin:0 auto">
+<img width=260 alt="پروفایل‌های رایگان در اپ هیدیفای" src="/assets/app/Free-profiles-in-Hiddify-app/fa-free-64.webp" style="display:block;margin:0 auto">
 
 این پروفایل‌ها را افراد زیادی هم‌زمان استفاده می‌کنند؛ ممکن است کند باشند یا گاهی وصل نشوند. بیشتر: [پروفایل‌های رایگان اپ هیدیفای](/fa/app/Free-profiles-in-Hiddify-app/).
 

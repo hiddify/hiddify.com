@@ -21,7 +21,7 @@
 # Check the file: python3 tools/video_summaries.py --check
 
 "QGTfAsosVeo":
-  offer: "last"
+  offer: "yes"
   lang: en
   pair: "sm0dihcOuT8"
   article: "app/How-to-use-Hiddify-app"
@@ -49,7 +49,7 @@
     "8:43": "Wrap-up"
 
 "sm0dihcOuT8":
-  offer: "last"
+  offer: "yes"
   lang: fa
   pair: "QGTfAsosVeo"
   article: "app/How-to-use-Hiddify-app"
@@ -79,7 +79,7 @@
     "9:14": "جمع‌بندی"
 
 "xgbRr1Ks9RY":
-  offer: "last"
+  offer: "yes"
   lang: en
   pair: "7uBMQ9tx334"
   article: "app/Routing-in-Hiddify-app"
@@ -102,7 +102,7 @@
     "7:41": "Wrap-up"
 
 "7uBMQ9tx334":
-  offer: "last"
+  offer: "yes"
   lang: fa
   pair: "xgbRr1Ks9RY"
   article: "app/Routing-in-Hiddify-app"
@@ -126,7 +126,7 @@
     "9:21": "جمع‌بندی"
 
 "7L-qrI77fNg":
-  offer: "last"
+  offer: "yes"
   lang: en
   pair: "ECYZs4vxHWs"
   article: "app/Chain-Extra-security-and-Proxy-unblocker"
@@ -149,7 +149,7 @@
     "7:41": "Wrap-up"
 
 "ECYZs4vxHWs":
-  offer: "last"
+  offer: "yes"
   lang: fa
   pair: "7L-qrI77fNg"
   article: "app/Chain-Extra-security-and-Proxy-unblocker"
@@ -173,7 +173,7 @@
     "8:27": "جمع‌بندی"
 
 "ocntmajZ_oI":
-  offer: "last"
+  offer: "yes"
   lang: en
   pair: "HOF6NJa55SI"
   article: "app/Hiddify-on-Android-TV"
@@ -196,7 +196,7 @@
     "7:43": "Wrap-up"
 
 "HOF6NJa55SI":
-  offer: "last"
+  offer: "yes"
   lang: fa
   pair: "ocntmajZ_oI"
   article: "app/Hiddify-on-Android-TV"
@@ -219,7 +219,7 @@
     "9:43": "جمع‌بندی"
 
 "UsOrJ9wMUMo":
-  offer: "last"
+  offer: "yes"
   lang: fa
   pair: "NGP_uC8edJI"
   article: "app/How-to-use-Hiddify-app"
@@ -249,7 +249,7 @@
     "15:16": "جمع‌بندی"
 
 "NGP_uC8edJI":
-  offer: "last"
+  offer: "yes"
   lang: en
   pair: "UsOrJ9wMUMo"
   article: "app/How-to-use-Hiddify-app"
@@ -522,6 +522,7 @@
 "uZhsyrMFBf4":
   offer: "yes"
   lang: fa
+  pair: "arSIA56uYEA"
   article: "manager/configuration-and-advanced-settings/Which-protocol-to-turn-on-in-HiddifyManager"
   card_fa: "فرق پروتکل‌ها به زبان ساده، و این‌که کدام‌ها را در پنل روشن کنید."
   fa: "همهٔ پروتکل‌های هیدیفای به زبان ساده: پروتکل، ترنسپورت و TLS چه فرقی دارند، VLESS، Hysteria2، ریالتی، وایرگارد، OpenVPN، تونل DNS، وارپ و سایفون به چه درد می‌خورند، و کدام‌ها را در پنل روشن کنید."
@@ -1473,9 +1474,15 @@
 "arSIA56uYEA":
   offer: "yes"
   lang: en
-  draft: true
-  fa: ""
-  en: "A protocol is the language your phone and your server use to talk. In this video we meet every protocol in Hiddify, with no hard jargon: the protocol is the car, the transport is the road, and TLS and REALITY are the car's body. From the famous cars (VLESS, VMess, Trojan, Shadowsocks) to cars for unstable networks (Hysteria2, TUIC), newer roads (XHTTP, mKCP, XDRIVE), new stealth cars (Mieru, Amnez"
+  pair: "uZhsyrMFBf4"
+  article: "manager/configuration-and-advanced-settings/Which-protocol-to-turn-on-in-HiddifyManager"
+  card_en: "Which protocol is for what, in simple words, and which ones to turn on in the panel."
+  fa: "نسخهٔ انگلیسی ویدیوی پروتکل‌های هیدیفای به زبان ساده."
+  en: "All the protocols of Hiddify in simple words: how a protocol, a transport and TLS differ, what VLESS, Hysteria2, REALITY, WireGuard, DNS tunnels and the others are good for, and which ones to turn on in the panel."
+  asks:
+    - "Which protocol is the best?"
+    - "Which protocols should I turn on in the panel?"
+    - "What is the difference between VLESS and Hysteria2?"
   chapters:
     "0:00": "Intro"
     "0:48": "Ch. 1 · What is a protocol?"

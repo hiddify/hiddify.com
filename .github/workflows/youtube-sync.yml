@@ -84,6 +84,14 @@ jobs:
             echo "::warning title=Video summaries to write::$(echo "$drafts" | sed 's/.*: //' | paste -sd' ')"
           fi
 
+      - name: App articles after a patch release of the app
+        # "Checked with Hiddify app 6.4.1" in the articles in which no label changed (tools/app_release.py). The latest
+        # stable version in the texts comes from data/guides/versions.yml, which the steps above refreshed.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/app_release.py --bump
+
       - name: Publish (commit to main and deploy)
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -1,15 +1,16 @@
 ---
 title: The Hiddify app on Android TV
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
 
 # The Hiddify app on Android TV: add a profile from your phone
 
-Typing a long subscription link with a TV remote is slow. Since version 5.9, the Hiddify app on Android TV can take the link from your phone instead: scan a code on the TV, paste the link on your phone, and import it on the TV.
+Typing a long subscription link with a TV remote is slow. The Hiddify app on Android TV can take the link from your phone instead: scan a code on the TV, paste the link on your phone, and import it on the TV.
 
-!!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.15) on Android TV and Google TV. The TV uses the Android app: see [How to install the Hiddify app](How-to-install-Hiddify-app.md). On the TV the menu is a sidebar on the left: **Home**, **Settings**, **Logs**, **About** (and **Profiles** once you have added a profile).
+!!! note "Checked with Hiddify app {{ checked }}"
+    This page is about Android TV and Google TV. The TV uses the Android app: see [How to install the Hiddify app](How-to-install-Hiddify-app.md). On the TV the menu is a sidebar on the left: **Home**, **Profiles** (once you have added one), **Connections** (from version 6.1), **Settings**, **Logs** and **About**.
 
 ## Add a profile from your phone
 
@@ -26,7 +27,7 @@ You need: the TV and your phone on the **same Wi-Fi network**, and your subscrip
 4. On the phone, copy your subscription link (or any proxy link or config), tap the box on that page, paste the link, and tap **Send to TV**.
     <img width=300 alt="Link pasted, ready to send" src="/assets/app/Hiddify-on-Android-TV/en-phone-pasted.webp" style="display:block;margin:0 auto">
 
-    Then a green **Sent to your TV** box appears at the top and all four steps get a tick. The page stays open, so you can send another link if you want.
+    Then a green **Sent to your TV** box appears at the top and the first three steps get a tick. The fourth, on the TV, is left. The page stays open, so you can send another link if you want.
 
     <img width=300 alt="The green Sent to your TV box" src="/assets/app/Hiddify-on-Android-TV/en-phone-sent.webp" style="display:block;margin:0 auto">
 
@@ -50,12 +51,12 @@ The panel closes after each import. To send another link, open **+** (**Add prof
 If the profile is already in the Hiddify app on your phone, you don't need to copy the link:
 
 1. On the TV, open **+** (**Add profile**) so that the code shows.
-2. On the phone, open the profile's **⋮** menu and choose **Share**. The share window has a **Send to TV** button: tap it and scan the code on the TV.
+2. On the phone, open the profile's **⋮** menu and choose **Share**. The share window has a **Send to another device** button (**Send to TV** in version 5): tap it and scan the code on the TV.
     <img width=300 alt="The profile menu on the phone" src="/assets/app/Hiddify-on-Android-TV/en-phone-profile-menu.webp" style="display:block;margin:0 auto">
 
     <img width=300 alt="Send to TV in the share window" src="/assets/app/Hiddify-on-Android-TV/en-phone-send-to-tv.webp" style="display:block;margin:0 auto">
 
-    **Send to TV** is there only for profiles that have a subscription link. For a profile you made from a single config, copy its link and use the page above instead.
+    This button is there only for profiles that have a subscription link. For a profile you made from a single config, copy its link and use the page above instead.
 
 3. Press **Import** on the TV.
 

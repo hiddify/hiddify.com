@@ -1,6 +1,7 @@
 ---
 title: آموزش نصب اپ هیدیفای
 description: "دانلود و نصب اپ هیدیفای، فیلترشکن (VPN) رایگان و متن‌باز، روی اندروید، آیفون، ویندوز، مک و لینوکس؛ و این‌که کدام فایل برای دستگاه شماست."
+checked: "6.4.0"
 ---
 
 <div markdown="1" dir="rtl">
@@ -11,8 +12,8 @@ description: "دانلود و نصب اپ هیدیفای، فیلترشکن (VPN
 
 اپ هیدیفای بر پایهٔ **sing-box** (موتوری که اتصال‌ها را برقرار می‌کند) ساخته شده است. از پروتکل‌های زیادی پشتیبانی می‌کند، از جمله VLESS، VMess، Trojan، Reality، TUIC، Hysteria، WireGuard، AmneziaWG، Naive و SSH، و لینک‌های سابسکریپشن sing-box، V2ray، Clash و Clash Meta را می‌پذیرد. [فهرست کامل امکانات](https://github.com/hiddify/hiddify-app/blob/main/README_fa.md) را در GitHub ببینید.
 
-!!! note "نوشته‌شده برای اپ هیدیفای نسخهٔ 5.9"
-    این صفحه برای اپ هیدیفای نسخهٔ **5.9** (5.9.15) است، نسخهٔ پایدار فعلی. لینک‌های دانلود زیر همیشه آخرین نسخه را می‌دهند. نسخهٔ فروشگاه‌ها (Google Play، App Store و Microsoft Store) ممکن است چند روز دیرتر به‌روز شود.
+!!! note "بررسی‌شده با اپ هیدیفای {{ checked }}"
+    نسخهٔ پایدار فعلی **{{ app_version }}** است. لینک‌های دانلود زیر همیشه آخرین نسخه را می‌دهند.
 
 ## پیش از شروع
 
@@ -130,7 +131,7 @@ winget install Hiddify.Next
 
     <img width=50% alt="پیغام User Account Control ویندوز" src="/assets/app-install/win-uac.webp" style="display:block;margin:0 auto">
 
-5. زبان برنامهٔ نصب را انتخاب کنید و `OK` را بزنید. (برنامهٔ نصب فارسی ندارد، ولی خود اپ فارسی دارد و زبان آن را در اولین اجرا انتخاب می‌کنید.)
+5. زبان برنامهٔ نصب را انتخاب کنید و `OK` را بزنید. (فارسی هم دارد. زبان خود اپ را در اولین اجرا انتخاب می‌کنید.)
 
     <img width=45% alt="انتخاب زبان برنامهٔ نصب" src="/assets/app-install/win-setup-language.webp" style="display:block;margin:0 auto">
 

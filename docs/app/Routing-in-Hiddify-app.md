@@ -1,6 +1,7 @@
 ---
 title: Routing in the Hiddify app
 description: "Which sites and apps use the VPN, which open directly (such as local sites) and which are blocked (such as ads): every routing and split tunneling option of the Hiddify app."
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
@@ -14,19 +15,19 @@ Routing decides which traffic goes through the proxy, which goes straight to the
 <picture><source media="(max-width: 700px)" srcset="/assets/app/Routing-in-Hiddify-app/en-diagram-ways-m-dark.webp"><img alt="Routing: each connection goes through the VPN, direct, or is blocked" src="/assets/app/Routing-in-Hiddify-app/en-diagram-ways-dark.webp#only-dark" loading="lazy"></picture>
 </figure>
 
-!!! note "Written for Hiddify app 5.9"
-    This page was written for Hiddify app **5.9** (5.9.15), and the new options up to **version 6.2** were added. The screenshots come from Android. Everything on this page is the same on every platform.
+!!! note "Checked with Hiddify app {{ checked }}"
+    What is new in version 6 is marked with its version, and so is what only version 5 has. The screenshots come from Android. Everything on this page is the same on every platform.
 
 ## Open the routing settings
 
 Open **Settings** and tap **Routing**. At the top are the options, below them the list of rules.
 
-<img width=260 alt="The Routing page" src="/assets/app/Routing-in-Hiddify-app/en-routing.webp" style="display:block;margin:0 auto">
+<img width=260 alt="The Routing page" src="/assets/app/Routing-in-Hiddify-app/en-routing-64.webp" style="display:block;margin:0 auto">
 
 <div class="hi-grid c2">
 <div class="hi-opt"><span class="hi-ic amber"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2Z"/></svg></span><div class="tx"><b>Region</b><span>The chip with a flag at the top of the page. The country you are in: Iran, China, Russia, Afghanistan, Indonesia, Türkiye, Brazil or Other. It decides which sites go direct (the built-in rule <b>Sites in …</b>) and which apps the ready list for Android picks.</span></div></div>
 <div class="hi-opt"><span class="hi-ic green"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 20h4v-4h-4m0-2h4v-4h-4m-6-2h4V4h-4m6 4h4V4h-4m-6 10h4v-4h-4m-6 4h4v-4H4m0 10h4v-4H4m6 4h4v-4h-4M4 8h4V4H4v4Z"/></svg></span><div class="tx"><b>App-based routing</b><span>Android: apps that skip the VPN, or the only apps that use it. See <a href="../Per-app-routing-in-Hiddify-app/">Choose which apps use the VPN</a>.</span></div></div>
-<div class="hi-opt"><span class="hi-ic "><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3c-1.27 0-2.4.8-2.82 2H3v2h1.95L2 14c-.47 2 1 3 3.5 3s4.06-1 3.5-3L6.05 7h3.12c.33.85.98 1.5 1.83 1.83V20H2v2h20v-2h-9V8.82c.85-.32 1.5-.97 1.82-1.82h3.13L15 14c-.47 2 1 3 3.5 3s4.06-1 3.5-3l-2.95-7H21V5h-6.17C14.4 3.8 13.27 3 12 3m0 2a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1m-6.5 5.25L7 14H4l1.5-3.75m13 0L20 14h-3l1.5-3.75Z"/></svg></span><div class="tx"><b>Balancer strategy and Default proxy</b><span>Which server your traffic uses when the profile has several. See <a href="../Default-proxy-and-Balancer-in-Hiddify-app/">How the Hiddify app picks a server</a>.</span></div></div>
+<div class="hi-opt"><span class="hi-ic "><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3c-1.27 0-2.4.8-2.82 2H3v2h1.95L2 14c-.47 2 1 3 3.5 3s4.06-1 3.5-3L6.05 7h3.12c.33.85.98 1.5 1.83 1.83V20H2v2h20v-2h-9V8.82c.85-.32 1.5-.97 1.82-1.82h3.13L15 14c-.47 2 1 3 3.5 3s4.06-1 3.5-3l-2.95-7H21V5h-6.17C14.4 3.8 13.27 3 12 3m0 2a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1m-6.5 5.25L7 14H4l1.5-3.75m13 0L20 14h-3l1.5-3.75Z"/></svg></span><div class="tx"><b>Balancer strategy and Default proxy</b> · version 5<span>Which server your traffic uses when the profile has several. In version 6 this is on a page of its own, <b>Auto select</b>. See <a href="../Default-proxy-and-Balancer-in-Hiddify-app/">How the Hiddify app picks a server</a>.</span></div></div>
 <div class="hi-opt"><span class="hi-ic pink"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 9h-2V7h2v2m7 11v2h-7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1H2v-2h7a1 1 0 0 1 1-1h1v-2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-4v2h1a1 1 0 0 1 1 1h7M9 5H7v10h2V5m2 10h2v-4h2a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4v10Z"/></svg></span><div class="tx"><b>Resolve destination and IPv6</b><span>Two technical options; the defaults are right for almost everyone. See <a href="#resolve-destination-and-ipv6">below</a>.</span></div></div>
 </div>
 
@@ -42,17 +43,17 @@ To keep a banking app or a game outside the VPN, or to send only a few apps thro
 
 On a computer you choose an app with a routing rule that names its program file, for example `chrome.exe`. How to find the name, also for Microsoft Store apps, is explained in [Choose which apps use the VPN](Per-app-routing-in-Hiddify-app.md#on-a-computer).
 
-## Balancer strategy { #balancer-strategy }
+## Balancer strategy (version 5) { #balancer-strategy }
 
-When your profile has several servers, the app can spread your connections over them: in turn (**Round robin**), one fixed server per site (**Consistent hash**), or a random server that sticks to each site until you reconnect (**Sticky session**). Simple examples of each one:
+*Version 6 has **Settings → Auto select** instead: you choose a goal, such as Fastest or Most stable.* In version 5, when your profile has several servers, the app can spread your connections over them: in turn (**Round robin**), one fixed server per site (**Consistent hash**), or a random server that sticks to each site until you reconnect (**Sticky session**). Simple examples of each one:
 
 <div class="hi-grid c2">
 <a class="hi-card" href="../Default-proxy-and-Balancer-in-Hiddify-app/"><span class="hi-ic "><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 3c-1.27 0-2.4.8-2.82 2H3v2h1.95L2 14c-.47 2 1 3 3.5 3s4.06-1 3.5-3L6.05 7h3.12c.33.85.98 1.5 1.83 1.83V20H2v2h20v-2h-9V8.82c.85-.32 1.5-.97 1.82-1.82h3.13L15 14c-.47 2 1 3 3.5 3s4.06-1 3.5-3l-2.95-7H21V5h-6.17C14.4 3.8 13.27 3 12 3m0 2a1 1 0 0 1 1 1 1 1 0 0 1-1 1 1 1 0 0 1-1-1 1 1 0 0 1 1-1m-6.5 5.25L7 14H4l1.5-3.75m13 0L20 14h-3l1.5-3.75Z"/></svg></span><span class="tx"><b>How the Hiddify app picks a server</b><small>Default proxy and the three Balancer strategies, with examples</small></span></a>
 </div>
 
-## Default proxy { #default-proxy }
+## Default proxy (version 5) { #default-proxy }
 
-Until you pick a server yourself, the app uses the fastest one (**Lowest ping**), spreads the traffic over all of them (**Balance**), or uses the profile's first server (**First proxy**). The details are in [How the Hiddify app picks a server](Default-proxy-and-Balancer-in-Hiddify-app.md#default-proxy).
+*In version 6 this is part of **Auto select** too.* In version 5, until you pick a server yourself, the app uses the fastest one (**Lowest ping**), spreads the traffic over all of them (**Balance**), or uses the profile's first server (**First proxy**). The details are in [How the Hiddify app picks a server](Default-proxy-and-Balancer-in-Hiddify-app.md#default-proxy).
 
 ## Resolve destination and IPv6 { #resolve-destination-and-ipv6 }
 
@@ -78,6 +79,7 @@ Turn it off only if an app or game doesn't work with it. A subscription can also
 
 - **It uses mobile data,** even while you are on Wi-Fi. Leave it off if your data plan is limited.
 - It has no effect on **Direct** traffic or on proxies that work over UDP (such as Hysteria and WireGuard).
+- From version 6.3 you can add its switch to **Quick settings**: open them and choose **Customize**.
 
 ## Two more options { #more-options }
 
@@ -125,6 +127,7 @@ For every new connection the app reads the rules from the top down, like a check
 
 - **Proxy** (the default): through the VPN, as always.
 - **Direct:** without the VPN. Only what you made a rule for, with the outbound **Proxy**, uses the VPN.
+- **Block** (from version 6.3): no internet at all. Only what your rules send to the proxy or direct connects.
 
 **Direct** is useful when you want the VPN for a few sites or apps only, for example [only one program on a computer](Per-app-routing-in-Hiddify-app.md#only-these-programs).
 
@@ -187,6 +190,18 @@ Tap the ✓ at the top to save.
 ### Which proxies: only some of your servers { #which-proxies }
 
 *From version 6.1.* A rule that sends traffic to the proxy can use only some of your servers. In the rule, open **Which proxies** and choose **Name contains**, **Name is** or **Regex**. For example, with `germany` the traffic of this rule goes only through servers that have *Germany* in their name. If no server matches, the main proxy is used.
+
+From version 6.3 a rule can have several names: tap **Choose proxies** and tick the servers in the list. A name that no server of the active profile has is marked.
+
+**Don't want the main proxy to step in?** Turn on **Block rules without a matching proxy** on the Routing page (from version 6.3). Then the traffic of such a rule is blocked when none of its servers is there. It is blocked too while **Extra security** is on.
+
+### A DNS server for one rule { #rule-dns }
+
+*From version 6.3, for experts.* A rule that uses only some of your servers can have a DNS server of its own: in **DNS server of this rule**, type an address with an IP, such as `https://1.1.1.1/dns-query`. Only that server looks up the sites of this rule, through the servers you chose.
+
+- The rule may contain only domains, and its proxies must be chosen by name first.
+- It doesn't work together with **fake DNS**.
+- If none of the chosen servers is available, the rule is blocked.
 
 ### URLset: ready-made lists { #urlset }
 
@@ -270,8 +285,8 @@ You can put several sites in one rule: add each one as a separate line.
 
 *From version 6.1.* If you are not sure that a rule works, you don't have to guess:
 
-1. Connect, then open **Connections** (on a phone, the arrows icon at the top of the Home page; on a computer, in the side menu).
-2. Under **Test a route**, type a site, such as `example.com`. If the rule is for one app, type its name too.
+1. Open **Connections** (on a phone, the arrows icon at the top of the Home page; on a computer, in the side menu). From version 6.3 the test is in the **⋮** menu of the Routing page too, and it also works before you connect.
+2. Under **Test a route**, type a site, such as `example.com`. If the rule is for one app, add the app too. From version 6.3 you can also give an IP address, a port and TCP or UDP.
 3. Tap **Test**. **Route rule** shows which rule decided, and **Goes through** shows the way: the proxy, direct or **Blocked**. The site itself is not opened.
 
 The same page lists all live connections. You can search in them, close one, or close all of them. On computers and Android, **Show program names** shows which app opened each one.

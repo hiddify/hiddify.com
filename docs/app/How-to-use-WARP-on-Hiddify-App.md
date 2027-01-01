@@ -1,5 +1,6 @@
 ---
 description: "Free Cloudflare WARP in the Hiddify app: the free WARP profile, WARP together with your own proxy, and writing a WARP config."
+checked: "6.4.0"
 ---
 
 # How to use WARP in the Hiddify app
@@ -8,8 +9,8 @@ This page explains how to use Cloudflare **WARP** in Hiddify app: the easy ways 
 
 **WARP** is a free VPN service from Cloudflare. It is based on **WireGuard**, a fast and simple VPN protocol. Hiddify app creates a WARP account for you and can add "noise" (extra fake packets) so that WARP traffic is harder for filters to detect and block.
 
-!!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.15). Older versions had a separate `WARP` page in the settings, with a `Detour mode`; in the current versions WARP is part of `Chain`, described below.
+!!! note "Checked with Hiddify app {{ checked }}"
+    Older versions had a separate `WARP` page in the settings, with a `Detour mode`; in the current versions WARP is part of `Chain`, described below.
 
 ## Before you start
 
@@ -24,13 +25,13 @@ This page explains how to use Cloudflare **WARP** in Hiddify app: the easy ways 
 4. Tap the big connect button. The first time, Android asks to allow notifications and the VPN connection; allow both.
 
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">
-<img width=240 alt="The Free switch and WARP & Psiphon" src="/assets/app/How-to-use-WARP-on-Hiddify-App/en-free-panel.webp">
-<img width=240 alt="WARP & Psiphon: Continue" src="/assets/app/How-to-use-WARP-on-Hiddify-App/en-free-consent.webp">
+<img width=240 alt="The Free switch and WARP & Psiphon" src="/assets/app/Free-profiles-in-Hiddify-app/en-free-64.webp">
+<img width=240 alt="WARP & Psiphon: Continue" src="/assets/app/Free-profiles-in-Hiddify-app/en-consent-64.webp">
 <img width=240 alt="Connected with the free profile" src="/assets/app/How-to-use-WARP-on-Hiddify-App/en-connected.webp">
 </div>
 
 
-This profile has several WARP connections (WireGuard, MASQUE and AmneziaWG, and WARP in WARP) and Psiphon, and picks one that works for you (`balance · Round robin`). See [Add a free profile](How-to-use-Hiddify-app.md#add-a-free-profile).
+This profile has several WARP connections (WireGuard, MASQUE and AmneziaWG, and WARP in WARP) and Psiphon, and picks one that works for you (shown as `balance · Round robin` in version 5). See [Add a free profile](How-to-use-Hiddify-app.md#add-a-free-profile).
 
 ## Use WARP together with your own proxy (Chain)
 
@@ -46,7 +47,7 @@ You can put WARP in front of or behind your own profile:
 Leave the one you don't need on `Off` (in the list it is called `Turn off`): each layer makes the connection a little slower.
 
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">
-<img width=240 alt="Quick settings: Extra security and Proxy unblocker" src="/assets/app/How-to-use-WARP-on-Hiddify-App/en-quick-settings.webp">
+<img width=240 alt="Quick settings: Extra security and Proxy unblocker" src="/assets/app/Chain-Extra-security-and-Proxy-unblocker/en-quick-64.webp">
 <img width=240 alt="Choose WARP" src="/assets/app/How-to-use-WARP-on-Hiddify-App/en-unblocker-list.webp">
 <img width=240 alt="Cloudflare WARP consent" src="/assets/app/How-to-use-WARP-on-Hiddify-App/en-warp-consent.webp">
 <img width=240 alt="Proxy unblocker set to WARP" src="/assets/app/How-to-use-WARP-on-Hiddify-App/en-unblocker-on.webp">
@@ -69,7 +70,7 @@ The `Proxy unblocker` layer has more options, because it has to get past the fil
 - `MASQUE` and `AmneziaWG`: options for those two tunnels.
 
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">
-<img width=240 alt="The Chain page" src="/assets/app/How-to-use-WARP-on-Hiddify-App/en-chain-page.webp">
+<img width=240 alt="The Chain page" src="/assets/app/Chain-Extra-security-and-Proxy-unblocker/en-chain-warp-64.webp">
 <img width=240 alt="Tunnel options" src="/assets/app/How-to-use-WARP-on-Hiddify-App/en-tunnel-options.webp">
 <img width=240 alt="Endpoint options" src="/assets/app/How-to-use-WARP-on-Hiddify-App/en-endpoint-options.webp">
 <img width=240 alt="WireGuard noise" src="/assets/app/How-to-use-WARP-on-Hiddify-App/en-noise.webp">

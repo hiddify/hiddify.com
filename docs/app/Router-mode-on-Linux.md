@@ -1,5 +1,6 @@
 ---
 title: Router mode of the Hiddify app on Linux
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
@@ -8,8 +9,8 @@ title: Router mode of the Hiddify app on Linux
 
 **Router mode** turns a Linux computer that routes a network (a gateway, a mini PC between your modem and your Wi-Fi, a Raspberry Pi-like box) into a transparent proxy for every device behind it. Phones, TVs, consoles and IoT devices all go through Hiddify with no app and no settings on them.
 
-!!! note "Written for Hiddify app 5.9"
-    Router mode is new in Hiddify app **5.9** (5.9.15) and exists only on **Linux**. On a router with OpenWrt, use [Hiddify Core on OpenWrt](How-to-use-HiddifyCli-on-OpenWrt.md) instead; on a Linux server with no screen, see the [core's router mode](/core/).
+!!! note "Checked with Hiddify app {{ checked }}"
+    Router mode came in version 5.9 and exists only on **Linux**. On a router with OpenWrt, use [Hiddify Core on OpenWrt](How-to-use-HiddifyCli-on-OpenWrt.md) instead; on a Linux server with no screen, see the [core's router mode](/core/).
 
 ## What it covers
 
@@ -29,7 +30,7 @@ If the nfqueue module is missing, router mode does not start and says so: `route
 ## Turn it on
 
 1. Install the Hiddify app on the Linux gateway and add your profile.
-2. Open **Settings → Inbound → Service mode** and choose **Router (whole network)**. You can also switch it from **Quick settings** or the tray menu (**Router**).
+2. Open **Settings → Inbound → Service mode** and choose **Router (whole network)**. You can also switch it from **Quick settings** or the tray menu. If the choice is not there, your kernel has no nftables.
 
     <img width=600 alt="Service mode: Router (whole network)" src="/assets/app/Router-mode-on-Linux/en-service-mode.webp" style="display:block;margin:0 auto">
 

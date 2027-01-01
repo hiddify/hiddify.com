@@ -1,5 +1,6 @@
 ---
 description: "وارپ (WARP) رایگان کلادفلر در اپ هیدیفای: پروفایل رایگان وارپ، وارپ همراه با پروکسی خودتان، و نوشتن کانفیگ وارپ."
+checked: "6.4.0"
 ---
 
 # آموزش استفاده از وارپ روی اپ هیدیفای
@@ -7,8 +8,8 @@ description: "وارپ (WARP) رایگان کلادفلر در اپ هیدیفا
 
 **وارپ** یک سرویس VPN رایگان از کلادفلر است که بر پایهٔ **وایرگارد** (یک پروتکل VPN سریع و ساده) کار می‌کند. اپ هیدیفای خودش برایتان حساب وارپ می‌سازد و می‌تواند «نویز» (چند بستهٔ ساختگی اضافه) بفرستد تا تشخیص و مسدود کردن ترافیک وارپ برای فیلترها سخت‌تر شود.
 
-!!! note "نوشته‌شده برای اپ هیدیفای نسخهٔ 5.9"
-    این صفحه برای اپ هیدیفای نسخهٔ **5.9** (5.9.15) است. نسخه‌های قدیمی‌تر در تنظیمات یک صفحهٔ جدا به اسم `WARP` با گزینهٔ `Detour mode` داشتند؛ در نسخه‌های فعلی وارپ بخشی از `زنجیره` است که پایین‌تر توضیح داده شده.
+!!! note "بررسی‌شده با اپ هیدیفای {{ checked }}"
+    نسخه‌های قدیمی‌تر در تنظیمات یک صفحهٔ جدا به اسم `WARP` با گزینهٔ `Detour mode` داشتند؛ در نسخه‌های فعلی وارپ بخشی از `زنجیره` است که پایین‌تر توضیح داده شده.
 
 ## پیش از شروع
 
@@ -23,13 +24,13 @@ description: "وارپ (WARP) رایگان کلادفلر در اپ هیدیفا
 4. روی دکمهٔ بزرگ اتصال بزنید. بار اول، اندروید برای اعلان‌ها و اتصال VPN اجازه می‌خواهد؛ هر دو را اجازه بدهید.
 
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">
-<img width=240 alt="کلید رایگان و WARP & Psiphon" src="/assets/app/How-to-use-WARP-on-Hiddify-App/fa-free-panel.webp">
-<img width=240 alt="WARP & Psiphon: ادامه" src="/assets/app/How-to-use-WARP-on-Hiddify-App/fa-free-consent.webp">
+<img width=240 alt="کلید رایگان و WARP & Psiphon" src="/assets/app/Free-profiles-in-Hiddify-app/fa-free-64.webp">
+<img width=240 alt="WARP & Psiphon: ادامه" src="/assets/app/Free-profiles-in-Hiddify-app/fa-consent-64.webp">
 <img width=240 alt="متصل با پروفایل رایگان" src="/assets/app/How-to-use-WARP-on-Hiddify-App/fa-connected.webp">
 </div>
 
 
-این پروفایل چند اتصال وارپ (WireGuard، MASQUE و AmneziaWG، و وارپ در وارپ) و سایفون دارد و یکی را که برای شما کار می‌کند انتخاب می‌کند (`balance · Round robin`). بخش [افزودن پروفایل رایگان](How-to-use-Hiddify-app.md#free) را هم ببینید.
+این پروفایل چند اتصال وارپ (WireGuard، MASQUE و AmneziaWG، و وارپ در وارپ) و سایفون دارد و یکی را که برای شما کار می‌کند انتخاب می‌کند (در نسخهٔ ۵ به شکل `balance · Round robin` دیده می‌شود). بخش [افزودن پروفایل رایگان](How-to-use-Hiddify-app.md#free) را هم ببینید.
 
 ## استفادهٔ هم‌زمان از وارپ و پروکسی خودتان (زنجیره) { #chain }
 
@@ -45,7 +46,7 @@ description: "وارپ (WARP) رایگان کلادفلر در اپ هیدیفا
 آن یکی را که لازم ندارید روی `خاموش` بگذارید (در فهرست اسمش `غیرفعال` است)؛ هر لایه اتصال را کمی کندتر می‌کند.
 
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">
-<img width=240 alt="تنظیمات سریع: امنیت بیشتر و رفع فیلتر پروکسی" src="/assets/app/How-to-use-WARP-on-Hiddify-App/fa-quick-settings.webp">
+<img width=240 alt="تنظیمات سریع: امنیت بیشتر و رفع فیلتر پروکسی" src="/assets/app/Chain-Extra-security-and-Proxy-unblocker/fa-quick-64.webp">
 <img width=240 alt="انتخاب WARP" src="/assets/app/How-to-use-WARP-on-Hiddify-App/fa-unblocker-list.webp">
 <img width=240 alt="رضایت‌نامهٔ وارپ کلادفلر" src="/assets/app/How-to-use-WARP-on-Hiddify-App/fa-warp-consent.webp">
 <img width=240 alt="رفع فیلتر پروکسی روی WARP" src="/assets/app/How-to-use-WARP-on-Hiddify-App/fa-unblocker-on.webp">
@@ -68,7 +69,7 @@ description: "وارپ (WARP) رایگان کلادفلر در اپ هیدیفا
 - `MASQUE` و `AmneziaWG`: گزینه‌های این دو تونل.
 
 <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:16px">
-<img width=240 alt="صفحهٔ زنجیره" src="/assets/app/How-to-use-WARP-on-Hiddify-App/fa-chain-page.webp">
+<img width=240 alt="صفحهٔ زنجیره" src="/assets/app/Chain-Extra-security-and-Proxy-unblocker/fa-chain-warp-64.webp">
 <img width=240 alt="گزینه‌های Tunnel" src="/assets/app/How-to-use-WARP-on-Hiddify-App/fa-tunnel-options.webp">
 <img width=240 alt="گزینه‌های نقطهٔ اتصال" src="/assets/app/How-to-use-WARP-on-Hiddify-App/fa-endpoint-options.webp">
 <img width=240 alt="نویز وایرگارد" src="/assets/app/How-to-use-WARP-on-Hiddify-App/fa-noise.webp">

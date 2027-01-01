@@ -1,6 +1,7 @@
 ---
 title: How to install the Hiddify app
 description: "Download and install the Hiddify app, a free and open-source VPN and proxy client, on Android, iPhone, Windows, Mac and Linux, and see which file is right for your device."
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
@@ -11,8 +12,8 @@ This page shows you how to download and install Hiddify app on your phone or com
 
 Hiddify app is built on **sing-box** (the engine that makes the connections). It supports many protocols, including VLESS, VMess, Trojan, Reality, TUIC, Hysteria, WireGuard, AmneziaWG, Naive and SSH, and it accepts sing-box, V2ray, Clash and Clash Meta subscription links. See the [full feature list](https://github.com/hiddify/hiddify-app/blob/main/README.md) on GitHub.
 
-!!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.15), the current stable version. The download links below always give you the latest version. The store versions (Google Play, App Store, Microsoft Store) can take a few days to get a new version.
+!!! note "Checked with Hiddify app {{ checked }}"
+    The current stable version is **{{ app_version }}**. The download links below always give you the latest version.
 
 ## Before you start
 
@@ -130,7 +131,7 @@ To install with the setup file:
 
     <img width=50% alt="Windows User Account Control prompt" src="/assets/app-install/win-uac.webp" style="display:block;margin:0 auto">
 
-5. Choose the language of the installer and click `OK`. (The installer has no Persian; the app itself does, you choose it on the first start.)
+5. Choose the language of the installer and click `OK`. (Persian is there too. You choose the language of the app itself on its first start.)
 
     <img width=45% alt="Select Setup Language" src="/assets/app-install/win-setup-language.webp" style="display:block;margin:0 auto">
 

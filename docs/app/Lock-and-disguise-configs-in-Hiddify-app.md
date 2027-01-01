@@ -1,6 +1,7 @@
 ---
 title: Lock and disguise configs in the Hiddify app
 description: Send a config by SMS or messenger so that only the Hiddify app can open it. Lock it, set a password or tie it to one device, and make it look like ordinary text.
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
@@ -15,8 +16,8 @@ A normal config link shows your server's address to anyone who sees it, and filt
 ## Send a config { #send }
 
 1. In **Profiles**, tap **⋮** next to the profile, then **Share**.
-2. Make your choices in the three steps: **Lock**, **Opening password** and **Disguise**.
-3. Under **Ready to share**, tap **Copy**, **Send text** or **Save** (as a file). If it is short enough, there is a QR code too.
+2. Make your choices in the three steps: **Lock**, **Opening password** and **Disguise**. (A subscription link has no **Lock** step.)
+3. Under **Ready to share**, tap **Copy**, **Send text**, or **Save** and **Send file** (as a file). A very long text can only be sent as a file; a short one has a QR code too.
 
 <img width=380 alt="The Share profile window with its three steps" src="/assets/app/Lock-and-disguise-configs-in-Hiddify-app/en-share.webp" style="display:block;margin:0 auto">
 
@@ -58,7 +59,7 @@ How the text looks. The number under each choice is its length.
 | **Invisible** | Ordinary text with invisible characters | Messengers only, **not SMS** |
 | **Compressed** | A compressed link, not disguised | Making long text shorter |
 
-Choose Persian or English in **Language of the text**. The app also shows how many SMS messages the text takes.
+In **Language of the text** choose English or your own language: Persian, Russian or Chinese. The app also shows how many SMS messages the text takes.
 
 <img width=380 alt="The text is ready, with its length and the Copy, Send text and Save buttons" src="/assets/app/Lock-and-disguise-configs-in-Hiddify-app/en-ready.webp" style="display:block;margin:0 auto">
 

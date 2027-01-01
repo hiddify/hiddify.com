@@ -1,6 +1,7 @@
 ---
 title: تونل‌های DNS در اپ هیدیفای (Soar، DNSTT، MasterDNS)
 description: "تونل DNS برای وقتی که اینترنت ملی شده و تقریباً همه‌چیز بسته است: چیست، کِی به کارتان می‌آید، و ریزالورها را برای Soar، DNSTT و MasterDNS کجا اضافه کنید."
+checked: "6.4.0"
 ---
 
 <div markdown="1" dir="rtl">
@@ -14,7 +15,7 @@ description: "تونل DNS برای وقتی که اینترنت ملی شده �
 <picture><source media="(max-width: 700px)" srcset="/assets/app/DNS-tunnels-in-Hiddify-app/fa-diagram-how-m-dark.webp"><img alt="تونل DNS: گوشی، ریزالور DNS، سرور تونل و اینترنت آزاد" src="/assets/app/DNS-tunnels-in-Hiddify-app/fa-diagram-how-dark.webp#only-dark" loading="lazy"></picture>
 </figure>
 
-!!! note "نوشته‌شده برای اپ هیدیفای نسخهٔ ۵.۵"
+!!! note "بررسی‌شده با اپ هیدیفای {{ checked }}"
     تصویرها از اپ هیدیفای **نسخهٔ ۵.۵** روی اندروید هستند. صفحهٔ ویرایش پروفایل روی کامپیوتر (ویندوز، مک، لینوکس) هم همین است.
 
 ## تونل DNS چیست؟
@@ -70,7 +71,7 @@ description: "تونل DNS برای وقتی که اینترنت ملی شده �
 
     <img width=260 alt="منوی پروفایل و گزینهٔ ویرایش" src="/assets/app/DNS-tunnels-in-Hiddify-app/fa-edit-menu.webp" style="display:block;margin:0 auto">
 
-2. در **Config Editor**، `outbounds` ← `0` ← `resolvers` را باز کنید. روی **⋯** کنار `resolvers` بزنید، **Append** و بعد **String** را بزنید تا یک ردیف خالی اضافه شود.
+2. در نسخهٔ ۶ اول **ویرایش به شکل JSON** را بالای فهرست پروکسی‌ها بزنید. (یا روی خود پروکسی بزنید: فرمش ریزالورها را هم دارد.) در ویرایشگر، `outbounds` ← `0` ← `resolvers` را باز کنید. روی **⋯** کنار `resolvers` بزنید، **Append** و بعد **String** را بزنید تا یک ردیف خالی اضافه شود.
 
     <img width=260 alt="Append و String کنار resolvers" src="/assets/app/DNS-tunnels-in-Hiddify-app/fa-append.webp" style="display:block;margin:0 auto">
 

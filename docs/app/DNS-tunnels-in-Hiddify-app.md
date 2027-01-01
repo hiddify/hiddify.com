@@ -1,6 +1,7 @@
 ---
 title: DNS tunnels in the Hiddify app (Soar, DNSTT, MasterDNS)
 description: "What a DNS tunnel is, when it helps (such as an internet shutdown), and where to add resolvers for Soar, DNSTT and MasterDNS."
+checked: "6.4.0"
 ---
 
 # DNS tunnels in the Hiddify app: Soar, DNSTT and MasterDNS
@@ -12,7 +13,7 @@ When almost everything is blocked (for example in an internet shutdown) but DNS 
 <picture><source media="(max-width: 700px)" srcset="/assets/app/DNS-tunnels-in-Hiddify-app/en-diagram-how-m-dark.webp"><img alt="A DNS tunnel: your phone, a DNS resolver, your tunnel server and the open internet" src="/assets/app/DNS-tunnels-in-Hiddify-app/en-diagram-how-dark.webp#only-dark" loading="lazy"></picture>
 </figure>
 
-!!! note "Written for Hiddify app 5.5"
+!!! note "Checked with Hiddify app {{ checked }}"
     The screenshots come from Hiddify app **5.5** on Android. The profile edit page is the same on computers (Windows, macOS, Linux).
 
 ## What is a DNS tunnel?
@@ -68,7 +69,7 @@ For a profile you have already added:
 
     <img width=260 alt="The profile menu and Edit" src="/assets/app/DNS-tunnels-in-Hiddify-app/en-edit-menu.webp" style="display:block;margin:0 auto">
 
-2. In the **Config Editor**, open `outbounds` → `0` → `resolvers`. Tap **⋯** next to `resolvers`, then **Append** and **String**: an empty line is added.
+2. In version 6, tap **Edit as JSON** above the list of proxies first. (Or tap the proxy itself: its form has the resolvers too.) In the editor, open `outbounds` → `0` → `resolvers`. Tap **⋯** next to `resolvers`, then **Append** and **String**: an empty line is added.
 
     <img width=260 alt="Append and String next to resolvers" src="/assets/app/DNS-tunnels-in-Hiddify-app/en-append.webp" style="display:block;margin:0 auto">
 

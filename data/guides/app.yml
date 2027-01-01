@@ -127,6 +127,9 @@ categories:
           - path: app/Edit-a-profile-in-Hiddify-app
             fa: ویرایش پروفایل و پروکسی‌ها
             en: Edit a profile and its proxies
+          - path: app/OpenVPN-and-OpenConnect-in-Hiddify-app
+            fa: اتصال به OpenVPN و OpenConnect
+            en: OpenVPN and OpenConnect servers
       - fa: تنظیمات و امکانات دیگر
         en: Settings and more
         articles:

@@ -126,7 +126,7 @@ def retire():
     have, meta, done = load('video_summaries.yml'), load('video_meta.yml'), []
     for v, e in have.items():
         m = meta.get(v) or {}
-        if e['offer'] == 'yes' and m.get('product') and m.get('ver') and guide_page.outdated(m['product'], m['ver']):
+        if e['offer'] == 'yes' and m.get('product') and m.get('ver') and guide_page.outdated(m['product'], m.get('still') or m['ver']):
             replace(v, entry(v, {**e, 'offer': 'last'}))
             done.append(v)
     return done

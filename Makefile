@@ -50,13 +50,17 @@ youtube: instagram
 video-summaries:
 	@$(PY) tools/video_summaries.py
 
+# what of the app articles changed in the latest stable app (docs/app, tools/app_release.py)
+app-release:
+	@$(PY) tools/app_release.py
+
 instagram:
 	@$(if $(wildcard venv/bin/python),venv/bin/python,python3) tools/instagram_page.py
 
 tw:
 	@npx tailwindcss -i ./input.css -o ./docs/assets/css/site.css
 
-.PHONY: all test clean docs core-docs manager-settings instagram youtube guides video-summaries guide-pages spelling
+.PHONY: all test clean docs core-docs manager-settings instagram youtube guides video-summaries guide-pages app-release spelling
 
 
 idx = lunr(ref='location',fields=('title', 'text'),documents={'location':1},languages="fa",)

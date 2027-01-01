@@ -166,7 +166,7 @@ def vinfo(vid, meta, lang):
     if not m:
         return "", "", "", ""
     V, d, kind = VTEXT[lang], m["date"], m["kind"]
-    if kind == "current" and m.get("product") and m.get("ver") and outdated(m["product"], m["ver"]):
+    if kind == "current" and m.get("product") and m.get("ver") and outdated(m["product"], m.get("still") or m["ver"]):
         kind = m["product"]   # made for an earlier major version: becomes an "Earlier version" video
     year = num(jyear(d), lang) if lang == "fa" else str(d.year)
     if kind == "current":

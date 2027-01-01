@@ -1,14 +1,15 @@
 ---
 title: All settings of the Hiddify app
 description: What every settings page of the Hiddify app is for, what each option in General does and on which devices it is, and links to the full guide of the others.
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
 
 # All settings of the Hiddify app
 
-!!! note "Written for Hiddify app 6.1"
-    The pictures are from version 6.1.1 on a computer. Older versions have fewer options, and some options are only on one kind of device.
+!!! note "Checked with Hiddify app {{ checked }}"
+    The pictures are from a computer. Older versions have fewer options, and some options are only on one kind of device.
 
 You don't need to change anything to use the app: the defaults suit most people. This page tells you what each option is for when you need one.
 
@@ -46,9 +47,10 @@ On phones, **Logs** and **About** are at the end of this list. On computers they
 | **Theme mode** | All | Light, dark, fully black, or the same as the system |
 | **Turn on analytics** | All | Sends anonymous error reports to the developers. Off by default |
 | **When closing the window** | Computer | Ask each time, hide the app, or exit |
-| **Start at login** | Computer | Opens the app when you sign in |
+| **Start at login** | Computer | Opens the app when you sign in, and connects again if it was connected when you quit |
 | **Start minimized** | Computer | Starts without showing the window |
 | **Keep in the taskbar** / **Keep in the Dock** | Computer | The icon stays while the window is hidden |
+| **Show mode on the tray icon** | Computer | From version 6.3: a small letter shows VPN, proxy, system proxy or router while connected. Off by default: [guide](Hiddify-app-on-desktop.md#tray-icon) |
 | **Keyboard shortcuts** | Computer | Shortcuts that work in every program: [guide](Hiddify-app-on-desktop.md#shortcuts) |
 | **Display speed in notification** | Android | Shows the speed in the notification |
 | **Haptic feedback** | Android | A light vibration when you tap |
@@ -60,9 +62,9 @@ On phones, **Logs** and **About** are at the end of this list. On computers they
 |---|---|---|
 | **Turn off battery optimization** | Android | Turn it on if the VPN stops when the screen is off |
 | **Always-on VPN** | iPhone, iPad | The system connects again by itself. On Android it is on the [Kill switch](Kill-switch-in-Hiddify-app.md) page |
-| **Memory limit** | All except iPhone and iPad | Turn it on if the app closes by itself or runs out of memory |
+| **Memory limit** | All except iPhone and iPad | On by default on Android. On a computer, turn it on if the app closes by itself or runs out of memory |
 | **Connection test URL** | All | The address used to test servers. Change it only if all servers show an error although they work |
-| **Speed test** | All | What the speed test on the Proxies page measures, how much it downloads or uploads, and for how many servers |
+| **Speed test** | All | What the speed test on the Proxies page measures, how much it downloads or uploads, and for how many servers. From version 6.3 also how many at once: one at a time is the most accurate |
 | **Trusted root certificates** | All | Leave it on Chrome's list. If your company or school uses its own certificate, choose **This device's list** |
 | **Use the system's TLS when available** | Windows, Mac, iPhone | Leave it as it is unless you are asked to change it |
 | **Clash API port** | All | For tools that control the app. Change it only if another program uses the same port |
@@ -75,7 +77,7 @@ On phones, **Logs** and **About** are at the end of this list. On computers they
 
 ## Reset VPN profile (iPhone and Mac) { #reset-vpn-profile }
 
-If the VPN gets stuck on *Connecting* on an iPhone or Mac, tap **Reset VPN profile** at the end of the settings. The VPN entry in the system is removed, and the app asks for permission again at the next connection. Your own profiles are not deleted.
+If the VPN gets stuck on *Connecting* on an iPhone or Mac, tap **Reset VPN profile** in the settings list. It is there only when the system has a VPN entry of Hiddify. The VPN entry in the system is removed, and the app asks for permission again at the next connection. Your own profiles are not deleted.
 
 ## Save, move and reset { #backup }
 

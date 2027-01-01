@@ -1,13 +1,14 @@
 ---
 title: How to contribute to this project
+checked: "6.4.0"
 ---
 
 # How to contribute to the Hiddify app
 
 The Hiddify app is open source: [github.com/hiddify/hiddify-app](https://github.com/hiddify/hiddify-app). You can help by reporting problems, translating, or changing the code. This page shows each way.
 
-!!! info "Written for Hiddify app 5.9"
-    The commands below match the repository as of version 5.9 (Flutter 3.38.5 or newer).
+!!! info "Checked with Hiddify app {{ checked }}"
+    The commands below match the repository of this version (Flutter 3.50.3 or newer).
 
 ## Report a problem or suggest a feature
 

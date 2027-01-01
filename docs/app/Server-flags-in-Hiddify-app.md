@@ -1,6 +1,7 @@
 ---
 title: "Server flags and badges in the Hiddify app"
 description: "The flag beside each server in the Hiddify app version 6 is the country of the IP that sites see. The small badge under the flag shows the hosting company, a green check means that step is connected, and a faded flag or a grey square each mean something."
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">

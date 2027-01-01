@@ -1,6 +1,7 @@
 ---
 title: How to use the Hiddify app
 description: "How to use the Hiddify app: add a config or subscription link, connect, choose a server, and change the most useful settings."
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
@@ -23,8 +24,8 @@ A few words you will see on this page:
 - **Config**: the settings for one single server, for example a link that starts with `vless://` or `vmess://`.
 - **Proxy**: one server in your profile that your traffic can go through.
 
-!!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.15), the current stable version. The screenshots come from Android. On iPhone and on computers the steps are the same, but some screens look a little different.
+!!! note "Checked with Hiddify app {{ checked }}"
+    The current stable version is **{{ app_version }}**; what came later than version 5 is marked with its version. The screenshots come from Android. On iPhone and on computers the steps are the same, but some screens look a little different.
 
 ## Add a profile to the app
 
@@ -39,10 +40,10 @@ A few words you will see on this page:
 3. Tap `HiddifyApp`. The app opens and adds your profile, and you are done. If the app does not open, tap `Copy Link` at the bottom of the same window to copy your profile link, and go on with step 4.
 4. Open Hiddify app. On the `Home` page, tap the `+` button at the top of the screen. The "Add profile" panel opens at the bottom.
 
-    <img width=260 alt="The Add profile panel" src="/assets/app-use/en-add-sheet.webp" style="display:block;margin:0 auto">
+    <img width=260 alt="The Add profile panel" src="/assets/app/Free-profiles-in-Hiddify-app/en-add-64.webp" style="display:block;margin:0 auto">
 
 5. Add the copied link in one of these ways:
-    - Tap `Clipboard`. The app reads the link you copied and adds it.
+    - Tap `Clipboard`. The app reads the link you copied and adds it. If you copied several links at once, it asks whether to add them all (from version 6.3).
     - Or tap `Manually`, type any name in `Name` (from version 6.2 you can leave it empty, and it is taken from the subscription), paste the link in `URL`, and tap `Add`. You can also turn off auto update, or choose how often the app updates the profile.
 
         <img width=260 alt="Add a profile manually" src="/assets/app-use/en-manual.webp" style="display:block;margin:0 auto">
@@ -60,11 +61,11 @@ If you have no link, you can still try the app with a free profile:
 1. Tap `+` on the `Home` page.
 2. Turn on the `Free` switch at the bottom of the panel. A list of free profiles appears, for example `WARP & Psiphon`, `Patterniha`, `Anonymous`, `Mahsa` and `Anonymous Serverless`. The list comes from the internet and can change.
 
-    <img width=260 alt="Free profiles in the Add profile panel" src="/assets/app-use/en-free.webp" style="display:block;margin:0 auto">
+    <img width=260 alt="Free profiles in the Add profile panel" src="/assets/app/Free-profiles-in-Hiddify-app/en-free-64.webp" style="display:block;margin:0 auto">
 
 3. Tap a profile. Each free profile first shows a short note about it (for `WARP & Psiphon`, the terms of Cloudflare WARP). Tap `Continue` to accept them and add the profile.
 
-    <img width=260 alt="Terms of the free WARP profile" src="/assets/app-use/en-free-consent.webp" style="display:block;margin:0 auto">
+    <img width=260 alt="Terms of the free WARP profile" src="/assets/app/Free-profiles-in-Hiddify-app/en-consent-64.webp" style="display:block;margin:0 auto">
 
 Free profiles are shared by many people and are not always fast. Use them when you have nothing else. See also [How to use WARP in the Hiddify app](How-to-use-WARP-on-Hiddify-App.md).
 
@@ -110,7 +111,7 @@ If it stays on `Connecting...` or shows an error, try another server on the `Pro
 ## Manage profiles
 
 - **Update a profile**: tap the update button (the two arrows) on the left of the profile card. This downloads the newest server list from your provider.
-- **Switch to another profile**: tap the profile card. A list of all your profiles opens; tap the one you want. In this list, `Sort` changes the order and `Update subscriptions` updates all of them at once.
+- **Switch to another profile**: tap the profile card. A list of all your profiles opens; tap the one you want. In this list, `Sort` changes the order and `Update subscriptions` updates all of them at once. If a provider has deleted a subscription, the app says so and offers to remove it (from version 6.3).
 
     <img width=260 alt="List of profiles" src="/assets/app-use/en-profiles.webp" style="display:block;margin:0 auto">
 
@@ -131,7 +132,7 @@ In version 6 each server has a flag and sometimes small badges; see [Server flag
 2. You see every config that your panel gives you, for example `XHTTP VLess TLS H1 D1 IP4` or `gRPC VLess D1 IP4`, with its **delay** on the right. The first entry, `Auto`, is not a server: it always uses the fastest config. Delay is how long the server takes to answer, in milliseconds (ms): lower is faster.
 3. By default `Auto` is selected. To use one specific config instead, tap it; tap `Auto` to go back.
 4. To measure the delay again, tap the lightning button at the bottom right (`Test delay`). The button above it (`Speed test`) measures download and upload speed.
-5. To sort the list, tap the sort button at the top and choose `Default`, `Alphabetically`, `By delay`, `By usage`, `By upload speed` or `By download speed`.
+5. To sort the list, tap the sort button at the top and choose `Default`, `Alphabetically`, `By delay`, `By usage`, `By upload speed`, `By download speed` or `By last use` (from version 6.1).
 
     <img width=260 alt="Sort proxies" src="/assets/app-use/en-proxies-sort.webp" style="display:block;margin:0 auto">
 
@@ -143,7 +144,7 @@ In version 6 each server has a flag and sometimes small badges; see [Server flag
 
 On the `Home` page, tap `Quick settings` at the bottom of the screen. From here you can:
 
-<img width=260 alt="Quick settings" src="/assets/app-use/en-quick-settings.webp" style="display:block;margin:0 auto">
+<img width=260 alt="Quick settings" src="/assets/app/Chain-Extra-security-and-Proxy-unblocker/en-quick-64.webp" style="display:block;margin:0 auto">
 
 - Choose the **service mode**:
     - `VPN`: all traffic of the device goes through the app. This is the default on phones and computers.
@@ -159,11 +160,11 @@ Leave `Extra security` and `Proxy unblocker` on `Off` unless you need them. You 
 
 Tap `Settings` at the bottom of the screen. The settings are grouped into `General`, `Device info`, `Chain`, `Kill switch`, `Auto select`, `Routing`, `DNS`, `Inbound`, `TLS tricks` and `Advanced`; on phones `Logs` and `About` are here too (version 5 has fewer groups). Each one is explained in [All settings of the app](Settings-of-Hiddify-app.md). Leave everything except `General` at the defaults unless your provider tells you to change it.
 
-<img width=260 alt="Settings" src="/assets/app-use/en-settings.webp" style="display:block;margin:0 auto">
+<img width=260 alt="Settings" src="/assets/app-use/en-settings-64.webp" style="display:block;margin:0 auto">
 
 Open `General`. The most useful options are:
 
-<img width=260 alt="General settings" src="/assets/app-use/en-general.webp" style="display:block;margin:0 auto">
+<img width=260 alt="General settings" src="/assets/app-use/en-general-64.webp" style="display:block;margin:0 auto">
 
 - `Language`: the language of the app.
 - `Theme mode`: `System default`, `Light mode`, `Dark mode` or `Black mode` (fully black, which saves battery on some phone screens).

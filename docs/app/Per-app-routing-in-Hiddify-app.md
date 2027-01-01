@@ -37,7 +37,7 @@ This works in **VPN** mode, because Android itself sends each app's traffic into
 
 ### The ready list for your region
 
-You don't have to find every local app yourself. Turn on **Auto selection based on (your region)** and the app adds a ready list of apps for your region to the list of the current mode. With **Bypass**, these are apps that usually need to stay outside the VPN, such as local banking apps.
+You don't have to find every local app yourself. Choose your country in **Region** at the top of the Routing page, turn on **Auto selection based on (your region)** and the app adds a ready list of apps for your region to the list of the current mode. With **Bypass**, these are apps that usually need to stay outside the VPN, such as local banking apps.
 
 - The apps added this way carry an **Auto** tag, so you can tell them from your own.
 - The list keeps itself up to date. The refresh button next to it (**Update now**) updates it at once.

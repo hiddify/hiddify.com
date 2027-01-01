@@ -1,6 +1,7 @@
 ---
 title: "The kill switch in the Hiddify app: no traffic leaves outside the VPN"
 description: "With the Hiddify app's kill switch, if the VPN drops, can't connect or Hiddify crashes, no traffic goes out directly. How to turn it on, what changes, the options, how it works on Android, iPhone, Mac, Windows and Linux, and what to do if the internet stays off."
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
@@ -75,7 +76,7 @@ The rest of the kill switch stays as it is: if the VPN drops, the internet is st
 
 The kill switch uses each system's own tools:
 
-- **Android:** while the app connects, and if the core stops by itself, the app keeps a closed tunnel that takes all traffic and drops it. The notification says so, and tapping it opens the app instead of stopping. The Kill switch page has an **Always-on VPN** row that opens Android's VPN settings: if you also turn on "Always-on VPN" and "Block connections without VPN" there, traffic stays blocked even when Hiddify is not running at all.
+- **Android:** while the app connects, and if the core stops by itself, the app keeps a closed tunnel that takes all traffic and drops it. The notification says so. Its **Stop** button ends the block, so you get your normal internet back. The Kill switch page has an **Always-on VPN** row that opens Android's VPN settings: if you also turn on "Always-on VPN" and "Block connections without VPN" there, traffic stays blocked even when Hiddify is not running at all.
 - **iPhone, iPad and Mac (App Store version):** the kill switch is Apple's own option that keeps every network inside the VPN. No administrator rights and no firewall rule are needed.
 - **Windows and Linux (and the Mac version from the website):** Hiddify's VPN service keeps a firewall rule, so administrator rights are needed once. The rule is removed when you turn the kill switch off, or when you uninstall Hiddify.
 

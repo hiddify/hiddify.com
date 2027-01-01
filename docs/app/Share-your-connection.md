@@ -1,6 +1,7 @@
 ---
 title: Share your Hiddify connection (local proxy and network sharing)
 description: "Share the VPN connection of your phone or computer with a laptop, TV or game console on the same Wi-Fi, using the Hiddify app."
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
@@ -9,8 +10,8 @@ description: "Share the VPN connection of your phone or computer with a laptop, 
 
 Besides the VPN, the Hiddify app opens a **local proxy** that other apps on the same device can use, and it can **share** the connection with other devices on your home Wi-Fi: a laptop, a TV, a game console. These options are in **Settings → Inbound**.
 
-!!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.15). Each picture has a **Phone** and a **Computer** tab; the options are the same, computers have a few extra ports.
+!!! note "Checked with Hiddify app {{ checked }}"
+    Each picture has a **Phone** and a **Computer** tab; the options are the same, computers have a few extra ports.
 
 ## Turn sharing on quickly
 
@@ -26,7 +27,7 @@ Open **Settings → Inbound**.
 
 === "Phone"
 
-    <img width=260 alt="The Inbound page" src="/assets/app/Share-your-connection/en-inbound.webp" style="display:block;margin:0 auto">
+    <img width=260 alt="The Inbound page" src="/assets/app/Share-your-connection/en-inbound-64.webp" style="display:block;margin:0 auto">
 
 === "Computer"
 
@@ -71,6 +72,8 @@ Under **Local network sharing**:
 
 **Proxy secret** (3) is the password of the proxy. Tap the eye to see it, or **Generate new** for a new one. Without a secret, any app on this device, and any device on the network while you share, can use the proxy.
 
+*From version 6.3,* sharing also works in **VPN** mode on computers, but only if a proxy secret is set.
+
 !!! warning
     Keep a proxy secret while you share on a network you don't control (a café, an office). Anyone on that network could otherwise use your connection.
 
@@ -79,7 +82,7 @@ Under **Local network sharing**:
 *From version 6.1.* Under **Local network sharing** you can also set:
 
 - **Allowed devices:** only these IP addresses can use the connection, for example `192.168.1.20`, or a range such as `192.168.1.0/24`. Empty means every device.
-- **Share only on these Wi-Fi networks** (Windows and Linux): sharing works only on the networks you name, separated by `;`. On a café's Wi-Fi it then stops by itself.
+- **Share only on these Wi-Fi networks** (Windows and Linux): sharing works only on the networks you name, separated by `;`. On a café's Wi-Fi it then stops by itself. To share over a cable too, turn on **Also share on a wired network**.
 
 ### Keep some addresses out of the VPN { #excluded-ranges }
 

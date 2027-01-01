@@ -1,6 +1,6 @@
 ---
 title: "When the Hiddify app doesn't connect: messages and what to do"
-description: "What the Hiddify app's checks and messages mean, and what to do: Connection check, a proxy that doesn't respond, WARP or Psiphon finding no way through, a subscription that won't download, Not secure proxies, and saved data that can't be opened."
+description: "What the Hiddify app's checks and messages mean, and what to do: Connection check, a proxy that doesn't respond, WARP or Psiphon finding no way through, a subscription that won't download, insecure proxies, and saved data that can't be opened."
 ---
 
 <div dir="ltr" markdown="1">
@@ -22,7 +22,7 @@ The Hiddify app checks your connection by itself and tells you in plain words wh
 
 When the server you chose stops answering while others work, the speed button on the proxy card at the bottom of the Home page turns into an offer to **switch to the fastest** server. Tap it, and the app moves to the fastest one that answers.
 
-The app keeps testing your servers in the background. If you would rather never pick by hand, set **Default proxy** to **Lowest ping**: see [How the Hiddify app picks a server](Default-proxy-and-Balancer-in-Hiddify-app.md).
+The app keeps testing your servers in the background. If you would rather never pick by hand, choose the goal **Fastest** in **Settings → Auto select** (in version 5: **Default proxy** on **Lowest ping**): see [How the Hiddify app picks a server](Default-proxy-and-Balancer-in-Hiddify-app.md).
 
 ## Connection check (with the chain on)
 
@@ -87,9 +87,9 @@ Others are **No internet connection**, **Too many tries** (wait a few minutes), 
 1. In **Settings → General**, turn on **Turn off battery optimization**.
 2. If your phone has an "Autostart" setting, allow it for Hiddify.
 
-## A proxy marked "Not secure"
+## A proxy marked "Insecure"
 
-Some proxies send your traffic without real encryption: no TLS, encryption turned off, a weak method, or TLS that accepts any certificate. The app marks them **Not secure**; tap the label to see the exact reason.
+Some proxies send your traffic without real encryption: no TLS, encryption turned off, a weak method, or TLS that accepts any certificate. The app marks them **Insecure** (**Not secure** in version 5); tap the label to see the exact reason.
 
 Sites with HTTPS stay protected, but everything else, including which sites you visit, can be seen and changed by your network. Prefer a proxy with TLS or REALITY, ask your provider for a secure config, or turn on [Extra security](Chain-Extra-security-and-Proxy-unblocker.md).
 

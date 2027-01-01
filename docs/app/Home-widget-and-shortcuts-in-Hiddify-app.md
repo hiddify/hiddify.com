@@ -1,6 +1,7 @@
 ---
 title: Home widget and shortcuts of the Hiddify app
 description: "Connect or disconnect the VPN without opening the Hiddify app: the home screen widget, the Quick Settings tile, the app icon's shortcuts and Tasker, on Android and iPhone."
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
@@ -9,7 +10,7 @@ description: "Connect or disconnect the VPN without opening the Hiddify app: the
 
 You don't have to open the app every time to connect. The widget sits on your home screen: one tap connects or disconnects, and it shows the server, its ping and how much data is left.
 
-!!! note "Written for Hiddify app 6.2"
+!!! note "Checked with Hiddify app {{ checked }}"
     The widget was rebuilt in version 6.2. The pictures are the app's own previews; the server and subscription in them are examples.
 
 ## Widget sizes { #sizes }

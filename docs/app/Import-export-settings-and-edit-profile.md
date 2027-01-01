@@ -1,5 +1,6 @@
 ---
 title: Import, export and reset settings, and edit a profile in the Hiddify app
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
@@ -8,8 +9,8 @@ title: Import, export and reset settings, and edit a profile in the Hiddify app
 
 This page shows how to save all your Hiddify app settings to a file (to move them to another device, or to keep a copy), how to bring them back or reset them, and how to edit a profile.
 
-!!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.15). The screenshots come from Android; the menus are the same on every platform.
+!!! note "Checked with Hiddify app {{ checked }}"
+    The screenshots come from Android; the menus are the same on every platform.
 
 ## Export your settings
 
@@ -21,9 +22,9 @@ Open **Settings** and tap **⋮** at the top, then **Export**.
 2. **Export anonymous options to file**
 3. **Copy all options to clipboard**
 4. **Export all options to file**
-5. **Reset options**: puts every setting back to its default (profiles are not touched).
+5. **Reset options**: puts the connection settings back to their defaults, at once and without asking. Your profiles, the kill switch, your routing rules, and the language and look of the app stay as they are.
 
-**Anonymous options** are all your settings *without* your private ones: the WARP+ license keys of the chain (Extra security and Unblocker) and the local network sharing password. Use them when you share your settings with someone, or attach them to a question in a support group. **All options** include those too: use them only for your own devices.
+**Anonymous options** are all your settings *without* your private ones: the WARP+ license keys of the chain (Extra security and Unblocker), the passwords of the local proxy and network sharing, the devices and Wi-Fi networks you allowed for sharing, and the GitHub proxy. Use them when you share your settings with someone, or attach them to a question in a support group. **All options** include those too: use them only for your own devices.
 
 The file is JSON. It holds the app's settings, not your profiles: add your profiles on the new device separately (or share them, see below).
 
@@ -56,7 +57,7 @@ On the Home page, tap the profile card (or **View all profiles**), then **⋮** 
 
 Tap **Save** at the top to keep your changes.
 
-On computers, the profile page also has **Administrator permission** (**Ask each time**, **Always use administrator permission** or **Always continue without administrator permission**): see [Hiddify on desktop](Hiddify-app-on-desktop.md).
+On Windows and Linux, the profile page also has **Administrator permission** (**Ask each time**, **Always use administrator permission** or **Always continue without administrator permission**): see [Hiddify on desktop](Hiddify-app-on-desktop.md).
 
 The profiles list (Home → profile card) also has **Sort** (alphabetically, by last update or, in version 6, in your own order) and **Update subscriptions** (all at once). Subscriptions that have expired, ran out of traffic or keep failing to update can be removed together with **Remove inactive subscriptions**.
 

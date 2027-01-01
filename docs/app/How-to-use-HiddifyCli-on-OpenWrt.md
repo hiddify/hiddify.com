@@ -1,13 +1,15 @@
 ---
 title: Hiddify Core on OpenWrt
+product: core
+checked: "6.4.0"
 ---
 
 # Hiddify Core on OpenWrt
 
 This page shows how to install **Hiddify Core** on an OpenWrt router, give it your connection link, and send the traffic of your whole home network through it. Hiddify Core (`hiddify-core`, also called HiddifyCli) is the engine of the Hiddify app, without the app: see [Hiddify Core](../core/index.md).
 
-!!! note "Written for Hiddify Core 6.2"
-    This page is for Hiddify Core **6.2** (6.2.1) and OpenWrt **23.05 or newer**. OpenWrt **25.12 and newer** use the `apk` package manager; **24.10 and older** use `opkg`. Not sure which one your router has? Run `apk --version`: if it says "not found", your router uses `opkg`. Older guides told you to download `hiddify-cli-linux-…tar.gz` and write a service by hand: that is not needed any more, and those files no longer exist.
+!!! note "Checked with Hiddify Core {{ checked }}"
+    The current stable version of Hiddify Core is **{{ core_version }}**. You need OpenWrt **23.05 or newer**. OpenWrt **25.12 and newer** use the `apk` package manager; **24.10 and older** use `opkg`. Not sure which one your router has? Run `apk --version`: if it says "not found", your router uses `opkg`. Older guides told you to download `hiddify-cli-linux-…tar.gz` and write a service by hand: that is not needed any more, and those files no longer exist.
 
 ## Before you start
 
@@ -52,7 +54,7 @@ When it finishes, it prints `Installation successful!` and the places of the con
     Each [Hiddify Core release](https://github.com/hiddify/hiddify-core/releases/latest) has a package for every OpenWrt processor type: `.apk` files for OpenWrt 25.12 and newer, `.ipk` files for OpenWrt 24.10 and older.
 
     1. Find your router's package architecture: `apk --print-arch` (or, on OpenWrt 24.10 and older, `opkg print-architecture`, the last line). For example `mipsel_24kc`, `aarch64_cortex-a53` or `x86_64`.
-    2. Download the file with that name from the release, for example `hiddify-core-6.2.1-r0_mipsel_24kc.apk` or `hiddify-core_6.2.1_mipsel_24kc.ipk`, and copy it to `/tmp` on the router.
+    2. Download the file with that name from the release, for example `hiddify-core-{{ core_version }}-r0_mipsel_24kc.apk` or `hiddify-core_{{ core_version }}_mipsel_24kc.ipk`, and copy it to `/tmp` on the router.
     3. Install it: `apk add --allow-untrusted /tmp/hiddify-core-*.apk` (or `opkg install /tmp/hiddify-core_*.ipk`).
     4. Start it: `/etc/init.d/hiddify-core enable && /etc/init.d/hiddify-core restart`.
 

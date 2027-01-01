@@ -90,10 +90,10 @@
 "x5Tb6GUVvI0": {date: 2026-10-18, kind: current, product: manager, ver: "14"}
 "aVrb1pjQbGU": {date: 2026-10-20, kind: current, product: manager, ver: "14"}
 "5ude_1SnwtI": {date: 2026-10-23, kind: current, product: manager, ver: "14"}
-"UsOrJ9wMUMo": {date: 2026-11-06, kind: current, product: app, ver: "5"}
-"NGP_uC8edJI": {date: 2026-11-07, kind: current, product: app, ver: "5"}
-"HOF6NJa55SI": {date: 2026-11-11, kind: current, product: app, ver: "5"}
-"ocntmajZ_oI": {date: 2026-11-14, kind: current, product: app, ver: "5"}
+"UsOrJ9wMUMo": {date: 2026-11-06, kind: current, product: app, ver: "5", still: "6"}
+"NGP_uC8edJI": {date: 2026-11-07, kind: current, product: app, ver: "5", still: "6"}
+"HOF6NJa55SI": {date: 2026-11-11, kind: current, product: app, ver: "5", still: "6"}
+"ocntmajZ_oI": {date: 2026-11-14, kind: current, product: app, ver: "5", still: "6"}
 "xNzgSsBVZAs": {date: 2026-11-18, kind: current, product: manager, ver: "14"}
 "nuNEVziq4_I": {date: 2026-11-08, kind: current, product: app, ver: "5"}
 "xWkBmzgiuns": {date: 2026-11-13, kind: current, product: manager, ver: "14"}
@@ -102,12 +102,12 @@
 "Edqx3iI0NpY": {date: 2025-03-14, kind: current, product: app, ver: "5"}
 "Ry-KWY2R4bU": {date: 2026-11-10, kind: current, product: app, ver: "5"}
 "AOEb9nQDA1Y": {date: 2026-11-24, kind: current, product: manager, ver: "14"}
-"ECYZs4vxHWs": {date: 2026-11-25, kind: current, product: app, ver: "5"}
-"7L-qrI77fNg": {date: 2026-11-27, kind: current, product: app, ver: "5"}
-"7uBMQ9tx334": {date: 2026-12-02, kind: current, product: app, ver: "5"}
-"xgbRr1Ks9RY": {date: 2026-12-05, kind: current, product: app, ver: "5"}
-"sm0dihcOuT8": {date: 2026-12-08, kind: current, product: app, ver: "5"}
-"QGTfAsosVeo": {date: 2026-12-13, kind: current, product: app, ver: "5"}
+"ECYZs4vxHWs": {date: 2026-11-25, kind: current, product: app, ver: "5", still: "6"}
+"7L-qrI77fNg": {date: 2026-11-27, kind: current, product: app, ver: "5", still: "6"}
+"7uBMQ9tx334": {date: 2026-12-02, kind: current, product: app, ver: "5", still: "6"}
+"xgbRr1Ks9RY": {date: 2026-12-05, kind: current, product: app, ver: "5", still: "6"}
+"sm0dihcOuT8": {date: 2026-12-08, kind: current, product: app, ver: "5", still: "6"}
+"QGTfAsosVeo": {date: 2026-12-13, kind: current, product: app, ver: "5", still: "6"}
 "PM1p44tT5S0": {date: 2026-12-15, kind: current, product: manager, ver: "14"}
 "b4mufh-YGZw": {date: 2026-12-17, kind: current, product: manager, ver: "14"}
 "GgEy60H3p6o": {date: 2026-12-19, kind: current, product: manager, ver: "14"}

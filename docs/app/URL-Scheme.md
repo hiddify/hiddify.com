@@ -1,13 +1,14 @@
 ---
 title: URL scheme in Hiddify app
+checked: "6.4.0"
 ---
 
 # URL scheme and subscription format of the Hiddify app
 
 This page is for people who make subscription links, panels or bots for the Hiddify app: the links that open the app, what a subscription may contain, and the headers and link parameters the app reads.
 
-!!! info "Written for Hiddify app 5.9"
-    Everything on this page was checked against the code of Hiddify app 5.9.15 and the Hiddify Core it ships with.
+!!! info "Checked with Hiddify app {{ checked }}"
+    Everything on this page was checked against the code of the app and the Hiddify Core it ships with.
 
 ## Links that open the app { #download-configuration }
 
@@ -37,10 +38,10 @@ hiddify://install-config?url=<URL-encoded link>#<name>
 hiddify://install-proxy?url=<URL-encoded link>#<name>
 v2ray://install-config?url=<URL-encoded link>&name=<name>
 clash://install-config?url=<URL-encoded link>&name=<name>
-sing-box://import-remote-profile?url=<URL-encoded link>#<name>
+sing-box://import-remote-profile?url=<URL-encoded link>&name=<name>
 ```
 
-The schemes `hiddify`, `v2ray`, `v2rayn`, `v2rayng`, `clash`, `clashmeta` and `sing-box` all work with a `url=` parameter. A `name=` parameter, when given, is used instead of the `#name` part. A plain `https://…` link may also carry `?name=…`.
+The schemes `hiddify`, `v2ray`, `v2rayn`, `v2rayng`, `clash`, `clashmeta` and `sing-box` all work with a `url=` parameter. The name goes in `name=`; only `hiddify://` links also take it from the `#name` part. A plain `https://…` link may also carry `?name=…`.
 
 ### Sharing routing rules { #routing-rules }
 
@@ -99,7 +100,7 @@ A real HTTP header wins over the same header in the content. The app reads only 
 | `profile-title` | text, or `base64:` + UTF-8 text in base64 | The profile name. Use base64 for emoji or non-Latin names: `base64:SSDinaTvuI8gSGlkZGlmeQ==` shows "I ❤️ Hiddify". |
 | `content-disposition` | `attachment; filename="name.txt"` or `filename*=UTF-8''<percent-encoded>` | The profile name, when there is no `profile-title`. |
 | `profile-update-interval` | hours, a whole number above 0 | How often the app updates the profile, unless the user changed it. |
-| `subscription-userinfo` | `upload=…; download=…; total=…; expire=…` | Shows the used and total traffic (bytes) and the days left (`expire` is a Unix time in seconds). `total=0` or no `total` means unlimited; `expire=0` or no `expire` means no expiry. |
+| `subscription-userinfo` | `upload=…; download=…; total=…; expire=…` | Shows the used and total traffic (bytes) and the days left (`expire` is a Unix time in seconds). `upload` and `download` are required. `total=0` or no `total` means unlimited; `expire=0` or no `expire` means no expiry. |
 | `profile-web-page-url` | a URL | Shows a button that opens your web page (for example the user page). |
 | `support-url` | a URL | Shows a support button. |
 | `ipinfo-url` | a URL | The address the app uses to show the exit IP and its country. |

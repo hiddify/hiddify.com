@@ -1,6 +1,7 @@
 ---
 title: The Hiddify app on Windows, macOS and Linux
 description: "The Hiddify app on a PC or laptop (Windows, macOS and Linux): VPN or system proxy, administrator permission, start with the computer, and keyboard shortcuts."
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
@@ -9,15 +10,15 @@ description: "The Hiddify app on a PC or laptop (Windows, macOS and Linux): VPN 
 
 On Windows, macOS and Linux, the Hiddify app works like on a phone, with a few things of its own: how it sends your traffic (VPN or system proxy), the administrator permission that VPN mode needs once, the tray icon, and starting with your computer.
 
-!!! note "Written for Hiddify app 5.9"
-    This page is for Hiddify app **5.9** (5.9.15). To install the app, see [How to install the Hiddify app](How-to-install-Hiddify-app.md). On a computer the menu is a sidebar on the left (**Home**, **Profiles**, **Settings**, **Logs**, **About**) instead of the tabs at the bottom.
+!!! note "Checked with Hiddify app {{ checked }}"
+    To install the app, see [How to install the Hiddify app](How-to-install-Hiddify-app.md). On a computer the menu is a sidebar on the left (**Home**, **Profiles**, **Connections**, **Settings**, **Logs**, **About**) instead of the tabs at the bottom.
 
 
 <img width=640 alt="The Hiddify app on a computer (Linux)" src="/assets/app/Hiddify-app-on-desktop/en-home.webp" style="display:block;margin:0 auto">
 
 ## VPN or system proxy?
 
-Since 5.9 the app starts in **VPN** mode on computers too. The first time you connect in VPN mode, it asks **Send all apps through the VPN?** with two choices:
+Since 5.9 the app starts in **VPN** mode on computers too. The first time you connect in VPN mode, it asks **Send all apps through the VPN?** with these choices (on Linux **Use router mode** can be there too):
 
 - **Use VPN mode** (**All apps**, recommended): Hiddify adds a virtual network to your computer, and every app goes through it on its own: browsers, Telegram, games, updates. Name lookups (DNS) go through Hiddify too, so sites blocked that way open as well. It needs administrator permission **once**, to install Hiddify's background service; after that it connects without asking. (The Linux AppImage asks at each start.) Turn off other VPN apps while you use it.
 - **Use system proxy** (**Browsers and most apps**): Hiddify changes your computer's proxy setting. Apps that follow it, such as browsers, go through Hiddify; the rest (Telegram, many games, some update tools) connect directly. No administrator permission is needed, and Hiddify puts the setting back when you disconnect.
@@ -26,7 +27,7 @@ Since 5.9 the app starts in **VPN** mode on computers too. The first time you co
 
 **What is this?** in that window explains both. If you pick the system proxy, the app says **Switched to system proxy mode. You can change it in Settings.**
 
-When you choose VPN mode, the system asks for permission: on Windows click **Yes**; on macOS enter your Mac password; on Linux enter your password. If you cancel that prompt or type a wrong password, the app shows **Administrator permission was not given, so VPN mode could not connect.** Tap connect again to get the same choice, or pick **Use system proxy**.
+When you choose VPN mode, the system asks for permission: on Windows click **Yes**; on macOS enter your Mac password; on Linux enter your password. If you cancel that prompt or type a wrong password, the app shows the same choices again: try once more, or pick **Use system proxy**.
 
 ## Change the mode later
 
@@ -35,7 +36,7 @@ When you choose VPN mode, the system asks for permission: on Windows click **Yes
 
 <img width=640 alt="Quick settings: Proxy, System proxy, VPN and Router" src="/assets/app/Hiddify-app-on-desktop/en-quick-settings.webp" style="display:block;margin:0 auto">
 
-Click **Quick settings** at the bottom of the Home page: the four buttons at the top switch the mode (Router appears on Linux only).
+Click **Quick settings** at the bottom of the Home page: the buttons at the top switch the mode (Router appears on Linux only).
 
 
 ## Administrator permission for a profile
@@ -44,7 +45,7 @@ Some settings of a profile work better with administrator permission. Then the a
 
 You can change that answer on the profile's page (profile **⋮ → Edit**): **Administrator permission**: **Ask each time**, **Always use administrator permission** or **Always continue without administrator permission**.
 
-## Tray icon
+## Tray icon { #tray-icon }
 
 The app puts an icon in the system tray (on Linux, in the top bar). Its menu has:
 
@@ -55,11 +56,13 @@ The app puts an icon in the system tray (on Linux, in the top bar). Its menu has
 - **Copy terminal proxy command** (from version 6.1): copies a command that makes programs in a terminal use Hiddify. Paste it in the terminal. In VPN mode you don't need it.
 - **Quit**: closes the app and disconnects.
 
+From version 6.3 the **color** of the icon, in the tray and in the taskbar or Dock, shows the state: blue is disconnected, amber is connecting (or no server answers), green is connected and red means the connection failed. With **Settings → General → Show mode on the tray icon**, a small letter also shows the mode: V for VPN, P for proxy, S for system proxy and R for router.
+
 ## Start with your computer, and closing the window
 
 In **Settings → General**:
 
-- **Start at login**: the app opens when you sign in to your computer.
+- **Start at login**: the app opens when you sign in to your computer, and connects again if it was connected when you quit.
 - **Start minimized**: it starts in the tray, without a window.
 - **When closing the window**: **Ask each time**, hide the app to the tray (it stays connected), or exit it. When asked (**Hide or exit the app?**), **Remember this choice** saves your answer.
 
@@ -74,7 +77,7 @@ Click one and press the keys, for example `Ctrl+Alt+H`. If the app says **Could 
 
 ## Control the app from a terminal { #terminal }
 
-*From version 6.1.* `HiddifyCli`, which is installed with the app, controls the running app. It is useful in scripts:
+*From version 6.1.* `HiddifyCli`, which is installed with the app, controls the running app. It is useful in scripts. On a Mac, type `/Applications/Hiddify.app/Contents/MacOS/Hiddify` instead of `HiddifyCli`:
 
 | Command | What it does |
 |---|---|

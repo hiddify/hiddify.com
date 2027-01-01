@@ -71,6 +71,7 @@ app/Troubleshooting-in-Hiddify-app: {fa: "چرا کنده کند وصل نمیش
 app/Default-proxy-and-Balancer-in-Hiddify-app: {fa: "کدوم کدام سرور سریعتره سریع‌تره سریعترین سرعت دانلود بازی گیم گیمینگ پینگ بازی پینگ بالا پایین لود بالانس افزایش سرعت", en: "gaming game low ping high ping load balancer fastest server auto"}
 app/Per-app-routing-in-Hiddify-app: {fa: "اسپلیت تونل اسپلیت برنامه بانکی بانک همراه بانک اسنپ تفکیک برنامه‌ها دور زدن برنامه استثنا کردن", en: "split tunneling split tunnel splittunnel exclude app bypass app banking per app"}
 app/Routing-in-Hiddify-app: {fa: "سایت‌های ایرانی سایت های ایرانی سایت ایرانی باز نشدن سایت دولتی تبلیغات حذف تبلیغات بلاک تبلیغ بستن سایت اسپلیت تونل", en: "split tunneling split routing block ads adblock block site iranian sites bypass domestic rules"}
+app/OpenVPN-and-OpenConnect-in-Hiddify-app: {fa: "اوپن‌وی‌پی‌ان اوپن وی پی ان سیسکو انی‌کانکت انی کانکت اوپن کانکت فورتی‌نت فورتی گلوبال‌پروتکت وی‌پی‌ان شرکت دانشگاه سازمانی فایل ovpn", en: "openvpn ovpn cisco anyconnect ocserv openconnect globalprotect fortinet forticlient f5 pulse juniper sstp company work university corporate vpn one time code"}
 app/Share-your-connection: {fa: "هات اسپات هات‌اسپات اشتراک اینترنت اشتراک‌گذاری اینترنت پخش وای‌فای", en: "hotspot tethering lan sharing share vpn wifi local proxy"}
 app/Router-mode-on-Linux: {fa: "روتر مودم کل خانه", en: "router gateway whole network"}
 app/How-to-Enable-Free-Internet-Access-for-Clients-Behind-an-OpenWrt-Router-Using-HiddifyCli: {fa: "روتر مودم میکروتیک", en: "router modem openwrt"}

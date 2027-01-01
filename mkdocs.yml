@@ -235,6 +235,7 @@ plugins:
   
 
 hooks:
+  - hooks/versions.py
   - hooks/search_dedup.py
   - hooks/core_links.py
   - hooks/related_cards.py

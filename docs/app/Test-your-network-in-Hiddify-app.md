@@ -1,6 +1,7 @@
 ---
 title: Test your network with the Hiddify app
 description: See what your internet blocks and which kind of proxy can get through, with Network check and Analyse filternet in the Hiddify app, and keep a report of the filtering.
+checked: "6.4.0"
 ---
 
 <div dir="ltr" markdown="1">
@@ -35,6 +36,7 @@ The box at the top says what to do:
 | Result | What to do |
 |---|---|
 | **The network looks open** | Any protocol should work. If yours doesn't, the problem is probably the server |
+| **Open, but UDP looks blocked** | Use servers over TLS. Hysteria2, TUIC and WireGuard may not work |
 | **Use proxies over TLS** | Try servers with REALITY, servers behind a CDN, or turn on [TLS fragment](DNS-and-TLS-tricks-in-Hiddify-app.md) |
 | **Try protocols over UDP** | Try Hysteria2, TUIC, WireGuard or WARP |
 | **Try proxies without TLS** | Only simple connections get out: VLESS or VMess over WebSocket or HTTP on port 80 may work |
