@@ -24,10 +24,10 @@ def _list_after(html, title, fn):
 
 def _source_item(m):
     href, name, note = m.group(1), m.group(2), m.group(3).strip().lstrip(":").strip()
-    if "<a " in note:          # a note with its own links: keep it as a plain item
-        return m.group(0)
     logo = GH if "github.com" in href else '<span class="hi-src-logo hi-src-web"></span>'
     note_html = f"<small>{note}</small>" if note else ""
+    if "<a " in note:          # a note with its own links: the card is a box, its name is the link
+        return f'<li><div class="hi-src-box">{logo}<span><b><a href="{href}">{name}</a></b>{note_html}</span></div></li>'
     return f'<li><a href="{href}">{logo}<span><b>{name}</b>{note_html}</span></a></li>'
 
 

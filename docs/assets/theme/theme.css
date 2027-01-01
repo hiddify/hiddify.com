@@ -238,7 +238,7 @@ body[data-md-color-scheme]{background:var(--md-default-bg-color) !important;back
 
 /* cards */
 .md-typeset a.hi-card,.md-typeset a.hi-rc,.md-typeset a.hi-tile,.md-typeset .hi-opt,.md-typeset .hi-stat,
-.md-typeset .hi-sources li>a,.md-typeset .grid.cards>ul>li,.hg-card,.hg-cat{
+.md-typeset .hi-sources li>a,.md-typeset .hi-sources .hi-src-box,.md-typeset .grid.cards>ul>li,.hg-card,.hg-cat{
   background:var(--hx-surface) !important;border:1px solid var(--hx-line) !important;border-radius:var(--hx-card-r) !important;
   box-shadow:var(--hx-card-sh) !important;transition:transform .22s var(--hx-ease),box-shadow .22s,border-color .22s !important}
 .md-typeset a.hi-card:hover,.md-typeset a.hi-rc:hover,.md-typeset a.hi-tile:hover,.md-typeset .hi-sources li>a:hover,

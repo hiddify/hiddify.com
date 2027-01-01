@@ -12,8 +12,24 @@ weight: 10
 
 - [تکه‌تکه کردن TLS](tls-fragment.md): ClientHello را با مکث به تکه‌های کوچک تقسیم می‌کند تا DPI نتواند نام سرور را بخواند.
 - [ترفندهای TLS](tls-tricks.md): نام سرور با حروف بزرگ و کوچک درهم و یک افزونهٔ padding در ClientHello.
+- [جعل SNI بدون root](sni-spoof-fake-ttl.md): روش جعل `fake-ttl` و ماسک finalmask با همین نام، یک ClientHello جعلی با TTL کمتر از فاصله تا سرور می‌فرستند؛ روی لینوکس و اندروید بدون root.
 - [REALITY در هیدیفای](reality-hiddify.md): key share پساکوانتومی، گزینهٔ `key_share` و تکه‌تکه کردن روی REALITY.
 - [پروتکل PROXY](proxy-protocol.md): ورودی‌ها هدر PROXY protocol را می‌خوانند و خروجی direct آن را می‌فرستد.
+- [ساعت پس‌زمینه](background-clock.md): ساعت نادرست دستگاه از روی سرور ساعت جبران می‌شود، بدون معطل کردن شروع، و مقدار آن برای اجرای بعد می‌ماند.
+- [پردازنده‌های تطبیقی](adaptive-processors.md): هسته تا وقتی کار کمی دارد روی یک پردازندهٔ Go اجرا می‌شود و زیر بار پردازندهٔ بیشتری می‌گیرد؛ این کار مصرف CPU تونل‌های QUIC، WireGuard و OpenVPN را در macOS نصف می‌کند.
+- [پخش روی شبکه‌ها](network-spread.md): اتصال‌های TCP به سرورها هم‌زمان روی همهٔ شبکه‌های دستگاه (وای‌فای، دادهٔ موبایل، اترنت) پخش می‌شوند، و شبکه‌ای که به سروری نمی‌رسد کنار گذاشته می‌شود.
+- [خواندن زمان‌بندی‌شده](paced-reads.md): اتصال پرترافیک لحظه‌ای دیرتر خوانده می‌شود تا هر خواندن به‌جای یک بسته، دسته‌ای از بسته‌ها بیاورد؛ این کار در دانلودهای سریع CPU کمتری مصرف می‌کند.
+- [پیش‌خوانی](read-ahead.md): کلاینت VMess یا Shadowsocks روی TCP ساده سوکتش را هر بار تا ۶۴ کیلوبایت می‌خواند، به‌جای دو فراخوانی سیستمی برای هر تکه؛ دانلود یک‌چهارم (VMess) تا دوسوم (Shadowsocks) سریع‌تر.
+- [امنیت پروکسی](proxy-security.md): هر خروجی و endpoint از روی گزینه‌هایش امن یا ناامن علامت می‌خورد (بی‌رمز، رمز خاموش، رمز ضعیف، TLS بدون بررسی گواهی) تا اپ نشانش دهد.
+- [تغییرهای غروب‌دار](sunset.md): روش قدیمی اتصال برای سرورهایی که یک به‌روزرسانی کلاینت از کار انداخته، با تاریخی که اپ از آن هشدار می‌دهد و تاریخی که حذف می‌شود.
+- [فیلدهای حساس](sensitive-fields.md): schema گزینه‌هایی را که آدرس، اطلاعات ورود، کلید یا گواهی نگه می‌دارند با `x-sensitive` علامت می‌زند؛ همان مقدارهایی که hiddify-core در کانفیگ فیلدبه‌فیلد رمزشده رمز می‌کند.
+- [Flatpak و AppImage در قانون‌های پروسه](linux-app-rules.md): در لینوکس دسکتاپ، `package_name` با شناسهٔ برنامهٔ Flatpak و `process_path` با فایل `.AppImage` یک AppImage جور می‌شود.
+- [آزمایش مسیر](route-probe.md): مسیریاب بدون باز کردن اتصال می‌گوید اتصال به کدام قانون و خروجی می‌رسد، و ردگیری DNS می‌گوید کدام قانون‌ها و سرورهای DNS به کار رفتند.
+- [خواب، بیداری و قانون‌های وای‌فای](sleep-wake-wifi.md): در لینوکس دسکتاپ شبکه دور خواب، با سیگنال logind، مثل ویندوز متوقف و بازنشانی می‌شود، و قانون وای‌فایی که بارگذاری مجدد داغ اضافه کند پایشگر وای‌فای را راه می‌اندازد.
+- [چرخش لاگ](log-rotation.md): هر اجرا فایل لاگ خودش را می‌نویسد، آخرین‌ها به شکل zip نگه داشته می‌شوند و همه با هم زیر `output_max_size` می‌مانند.
+- [اتصال‌های نیمه‌بسته](half-closed-connections.md): اتصالی که یک طرفش تمام شده و ۲ دقیقه داده‌ای نداشته بسته می‌شود.
+- [QUIC ردشده](refused-quic.md): سایت QUIC که قانونی آن را رد کرده، با تکرار اتصال توسط مرورگر هم رد می‌ماند.
+- [کاربران زنده](live-users.md): بارگذاری مجدد داغی که فقط کاربران یک سرور یا peerهای یک سرور WireGuard را تغییر می‌دهد، آن‌ها را بدون قطع اتصال هیچ کاربر دیگری اضافه و حذف می‌کند.
 
 ## پروتکل‌ها
 
@@ -26,13 +42,19 @@ weight: 10
 - [رمزگذاری VLESS](protocols/vless-encryption.md): رمزگذاری پساکوانتومی VLESS از Xray، با Vision روی آن حتی بدون TLS.
 - [Sudoku](protocols/sudoku.md): یک پروکسی رمزشدهٔ TCP که بایت‌هایش را به شکل سرنخ‌های سودوکو می‌فرستد تا ترافیک شبیه متن باشد یا تصادفی بودن کمی داشته باشد، با تونل‌های HTTP اختیاری (build tag `with_sudoku`).
 - [Mieru](protocols/mieru.md): یک پروکسی کاملاً رمزشده و padding‌دار روی بازه‌های پورت TCP یا UDP، بدون هیچ الگوی ثابت.
+- [Tailscale](protocols/tailscale.md): شروع ناموفق فقط endpoint مربوط به Tailscale را متوقف می‌کند، فایل وضعیت خراب کنار گذاشته می‌شود و اتصال کنترل از پورت 443 است.
+- [Juicity](protocols/juicity.md): پروکسی QUIC پروژهٔ dae، با احراز هویت به سبک TUIC و UDP در streamهای مطمئن یا، با `underlay`، به شکل datagram کنار QUIC، به شکل خروجی و ورودی که با سرور و کلاینت مرجع کار می‌کنند.
+- [ShadowQUIC](protocols/shadowquic.md): پروکسی QUIC که دست‌دادن JLS آن شبیه یک سایت واقعی است و با رمز احراز می‌کند، بدون گواهی؛ خروجی‌ای که لینک‌های `sq://` را می‌خواند، و ورودی‌ای که هر سایت HTTP/3 را تقلید می‌کند.
 - [TrustTunnel](protocols/trusttunnel.md): ترافیک پروکسی به شکل جریان‌های HTTP CONNECT روی HTTP/2 یا HTTP/3.
 - [SSH](protocols/ssh.md): یک ورودی سرور SSH برای port forwarding، به‌علاوهٔ UDP روی TCP و اتصال پس‌زمینه برای خروجی SSH.
+- [OpenConnect](protocols/openconnect.md): کلاینت سرورهای Cisco AnyConnect، ‏ocserv، ‏GlobalProtect، ‏Fortinet، ‏F5، ‏Pulse و Juniper از بالادستی، که دلیل وارد نشدن را می‌گوید، با لینک `openconnect://` در hiddify-core
+- [SSTP](protocols/sstp.md): endpoint کلاینت SSTP (VPN داخل HTTPS) از بالادستی، با تگ `with_sstp` و لینک `sstp://` در hiddify-core؛ `path` دلخواه و سرور بدون TLS برای پشت پروکسی HTTPS.
 - [سایفون](protocols/psiphon.md): بدون سرور شخصی از راه شبکهٔ سایفون وصل شوید و کشور خروجی را انتخاب کنید.
 - [DNSTT](protocols/dnstt.md): ترافیک را درون پرس‌وجوهای DNS از راه resolverهای عمومی می‌برد و خودش آن‌ها را پیدا می‌کند.
 - [MasterDNS](protocols/masterdns.md): تونل MasterDnsVPN از راه resolverهای عمومی، با سربار کم، تکرار بسته‌ها روی چند resolver و آزمایش MTU؛ سرور خودش به مقصد وصل می‌شود.
 - [Soar](protocols/soar.md): تونل DNS پروژهٔ Lantern، هر resolver یک مسیر جدا با بازیابی سریع از دست رفتن بسته‌ها و کشف resolver، به‌طور پیش‌فرض از راه مجموعهٔ هوشمند؛ لینک‌های `soar://`.
 - [GooseRelay](protocols/gooserelay.md): ترافیک را از راه Google Apps Script به سرور خودتان می‌فرستد، پس شبکه فقط HTTPS به گوگل می‌بیند.
+- [Hysteria2 به شکل تماس WebRTC](protocols/hysteria2-webrtc.md): مبهم‌سازی و ماسک `webrtc` جریان UDP را شبیه تماس تصویری مرورگر می‌کند، برای سرورهای mihomo و Aetheria هم.
 - [تونل تماس](protocols/call.md): ترافیک پروکسی را درون یک تماس تصویری در VK، Telemost، Dion، WB Stream یا Bitrix24 می‌برد تا شبیه تماس با یک سرویس داخلی مجاز باشد؛ به‌طور کامل تست نشده است (build tag `with_call`).
 - [Tunnel](protocols/tunnel.md): یک تونل معکوس که از راه یک سرور عمومی به دستگاه‌های پشت NAT می‌رسد.
 - [Bond](protocols/bond.md): هر اتصال را هم‌زمان روی چند خروجی تقسیم می‌کند و در سرور به هم وصل می‌کند تا سرعت اتصال‌های محدودشده جمع شود (build tag `with_bond`).
@@ -45,8 +67,10 @@ weight: 10
 - [ترنسپورت raw](transports/raw.md): ترنسپورت `raw`، تا کانفیگ‌هایی که از Xray تبدیل شده‌اند بارگذاری شوند.
 - [مسیرهای دلخواه gRPC](transports/grpc-custom-path.md): مسیرهای چندبخشی gRPC به سبک Xray در `service_name`.
 - [finalmask](transports/finalmask.md): ماسک‌های finalmask از Xray (fragment، noise، header-custom، xdns روی UDP، TCP یا DoH، udphop، merge، oob و موارد دیگر) روی هر اتصالی که یک خروجی برقرار می‌کند.
+- [mend](transports/mend.md): ترمیم بسته‌هایی که خط بد گم می‌کند، برای هر پروکسی، با یک تنظیم در هر دو طرف؛ پروکسی‌های TCP را هم روی UDP می‌برد (پیش‌نویس، خاموش مگر روشن شود).
 - [سرور simple-obfs در Shadowsocks](transports/shadowsocks-obfs.md): یک سرور simple-obfs روی ورودی‌های Shadowsocks، با یک مقصد فریب وقتی obfs یا ورود شکست بخورد.
 - [rmux](transports/rmux.md): یک پروتکل چندگانه‌سازی دیگر برای بردن چند اتصال در یک اتصال، در کنار smux، yamux و h2mux.
+- [مالتی‌پلکس: افزوده‌های هیدیفای](transports/multiplex-hiddify.md): پنجرهٔ streamهای yamux تا ۱ مگابایت بزرگ می‌شود تا دانلود سریع از یک stream هر ۲۵۶ کیلوبایت نایستد.
 
 ## DNS
 

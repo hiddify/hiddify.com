@@ -78,6 +78,17 @@ def fix_link(target: str, page_source: str) -> str:
     return new + ("#" + anchor if anchor else "")
 
 
+def name_fences(text: str) -> str:
+    """A code block without a language gets `text`."""
+    lines, inside = text.split("\n"), False
+    for i, line in enumerate(lines):
+        if line.lstrip().startswith("```"):
+            if not inside and line.strip() == "```":
+                lines[i] = line + "text"
+            inside = not inside
+    return "\n".join(lines)
+
+
 def convert(text: str, persian: bool, page_source: str) -> str:
     lines = text.split("\n")
     if persian:
@@ -87,8 +98,11 @@ def convert(text: str, persian: bool, page_source: str) -> str:
             lines.pop()
         if lines and lines[-1].strip() == "</div>":
             lines.pop()
+        # some pages close and open the wrapper again around their code blocks
+        lines = [line for line in lines if line.strip() not in ('<div dir="rtl">', "</div>")]
     lines = [LANGUAGE_LINK.sub("", line) for line in lines]
     text = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip("\n") + "\n"
+    text = name_fences(text)
     if persian:
         text = fa_spelling(text)
     text = LINK.sub(lambda m: "](" + fix_link(m.group(1), page_source) + ")", text)
@@ -96,6 +110,8 @@ def convert(text: str, persian: bool, page_source: str) -> str:
     here = place(re.sub(r"\.(?:en|fa)\.md$", ".md", page_source))
     if here.startswith("features/") and here != "features/index.md" and "{ .hi-back }" not in text:
         back = posixpath.relpath("features/index.md", posixpath.dirname(here))
+        # the page's own link to the list, which the pill replaces
+        text = re.sub(r"^\[[^\]]*\]\(" + re.escape(back) + r"\)\n\n?", "", text, count=1, flags=re.M)
         label = "همهٔ قابلیت‌های هیدیفای" if persian else "All Hiddify features"
         text = re.sub(r"^(# .*\n)", lambda m: m.group(1) + f"\n[{label}]({back}){{ .hi-back }}\n", text, count=1, flags=re.M)
     return text
