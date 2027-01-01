@@ -5,7 +5,8 @@
 `tls_fragment` splits the TLS ClientHello an outbound sends into many small pieces, with an
 optional pause between them. It is the `tls_fragment` object in the dial fields of an outbound
 (next to `detour`, not inside `tls`). Hiddify keeps it for existing configs; inside, it is applied
-as the first [finalmask](transports/finalmask.md) `fragment` mask.
+as the first [finalmask](transports/finalmask.md) mask: `fragment`, or `sni-fragment` with the
+`sni` method.
 
 ## Why use it
 
@@ -28,6 +29,12 @@ pieces and long pauses make the handshake slower.
 
 - `method` `tlsHello` (the default) splits only the ClientHello. `range` splits the writes named in
   `range` (such as the first three) into pieces of `size` bytes, whatever they contain.
+- `sni` splits only the first part of the ClientHello, up to the end of the server name, and sends the
+  rest in one write. It makes no new TLS records: the bytes stay the same, only the writes are small.
+  All the pauses together take at most `max_delay` milliseconds; longer ones are shortened in
+  proportion. A ClientHello without a server name is sent as it is. Fewer writes and a bounded delay
+  make it faster than `tlsHello`, but a filter that rebuilds the TCP stream still reads the name. Which
+  one gets through depends on the network, so try both.
 - Each piece is `size` bytes (a random size from the range), with a pause of `sleep` milliseconds
   between pieces.
 - It wraps the outbound's TCP connections under the TLS layer, so it works for every protocol that
@@ -73,12 +80,13 @@ can split writes other than the ClientHello. Use one of them, not several at onc
 | `enabled` | bool | `false` | Turn fragmentation on. |
 | `size` | string | `1-10` | Piece size in bytes, a number or a range `"from-to"`. |
 | `sleep` | string | `0` | Pause between pieces in milliseconds, a number or a range. |
-| `method` | string | `tlsHello` | `tlsHello` splits the ClientHello; `range` splits the writes in `range`. |
+| `method` | string | `tlsHello` | `tlsHello` splits the ClientHello; `sni` splits it up to the end of the server name; `range` splits the writes in `range`. |
 | `range` | string | — | With `range`, which writes to split, such as `"1-3"`. Required for that method. |
+| `max_delay` | number | `150` | With `sni`, the longest total of all pauses in milliseconds. |
 
 Errors: with `tcp_fast_open` on the same outbound, the config does not load (the first data is
 sent with the TCP handshake, before it can be split). An unknown `method`, or `range` without a
-`range`, is also a configuration error.
+`range`, or `max_delay` with another method than `sni`, is also a configuration error.
 
 Old templates put `tls_fragment` inside the `tls` block. When the outbound is created, an enabled
 `tls_fragment` there is moved to the outbound's dial fields and applied, unless the outbound
@@ -89,6 +97,7 @@ already has its own enabled `tls_fragment`. Then the one in the `tls` block is i
 Parts of this feature come from these projects. Thanks to their authors.
 
 - [XTLS/Xray-core](https://github.com/XTLS/Xray-core): the finalmask `fragment` mask that applies it.
+- [SNiBypass Android](https://github.com/mado3ein/SNiBypass-Android): the idea of the `sni` method (no code).
 
 ## See also
 

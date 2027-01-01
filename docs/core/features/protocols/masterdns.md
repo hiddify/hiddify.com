@@ -48,10 +48,12 @@ resolver is blocked and the domestic ones do not forward.
   A connection that keeps resending on its resolver moves to another. A resolver that only times
   out is set aside (`auto_disable_timeout_resolvers`) and tested again later
   (`recheck_inactive_resolvers`).
-- **Smart pool.** With `smart_pool`, the client sees one resolver: the outbound's own
+- **Smart pool.** With `smart_pool`, on by default, the client sees one resolver: the outbound's own
   [smart resolver pool](../dns/smart-dns-pool.md), the same code as [DNSTT](dnstt.md)'s. Each
-  resolver in `resolvers` is first sent a plain query (`pretest_domain`, `pretest_record_type`),
-  the ones that worked before first, and those that answer join the pool until 10 work; when
+  resolver in `resolvers` is first sent the client's smallest upload and download MTU probes for the tunnel domain, the ones
+  that worked before first. Only those whose answers come back from the server join the pool, until
+  10 work, so a resolver that answers ordinary names but drops or rewrites the tunnel's queries
+  stays out; when
   some go down, the next ones are checked. The pool spreads
   the tunnel's queries over them, slows down for a resolver that rate-limits, and skips one that
   stops answering. Resolvers may then also be DoT (`dot://host:853`), DoH
@@ -92,14 +94,15 @@ servers that support it.
 | `encryption` | string | `"xor"` | The server's `DATA_ENCRYPTION_METHOD`: `none`, `xor`, `chacha20`, `aes-128-gcm`, `aes-192-gcm` or `aes-256-gcm`, or its number 0 to 5. |
 | `key` | string | required unless `none` | The server's key, the content of its `encrypt_key.txt`. |
 | `mode` | string | `"socks5"` | The server's `PROTOCOL_TYPE`: `socks5` or `tcp`, as described above. |
-| `smart_pool` | bool or object | `false` | Run the outbound's own resolver pool, as described above: `true`, or an object with `load_balance`, `deadline`, `per_attempt`, `probe_interval` and `down_after` (see [Smart resolver pool](../dns/smart-dns-pool.md)). Needed for DoT, DoH and `auto` resolvers. |
-| `pretest_domain` | string | `"www.google.com"` | With `smart_pool`: the name queried to check that a resolver answers. |
+| `smart_pool` | bool or object | `true`; `false` with a range in `resolvers` | Run the outbound's own resolver pool, as described above: `true`, or an object with `load_balance`, `deadline`, `per_attempt`, `probe_interval` and `down_after` (see [Smart resolver pool](../dns/smart-dns-pool.md)). Needed for DoT, DoH and `auto` resolvers. |
+| `pretest_domain` | string | `"www.google.com"` for `auto` | With `smart_pool`: the name queried before the tunnel probes. Unset, only the resolvers of `auto` are asked it; the tunnel probes alone judge the ones written in `resolvers`. |
 | `pretest_record_type` | string | `"a"` | With `smart_pool`: the record type of that query: `a`, `aaaa`, `cname`, `mx`, `ns`, `ptr`, `soa`, `srv` or `txt`. |
 | `balancing` | string | `"round-robin"` | How the resolver of each query is chosen: `random`, `round-robin`, `least-loss`, `lowest-latency`, `hybrid`, `loss-then-latency`, `least-loss-top-random` or `least-loss-top-round-robin`, or the number 1 to 8 of `RESOLVER_BALANCING_STRATEGY`. `least-loss` suits lossy links with many resolvers. |
-| `packet_duplication` | int | `2` | How many times each packet is sent, over different resolvers (1 to 10). More is more reliable and uses more bandwidth. |
+| `packet_duplication` | int | `2` | How many times each packet is sent, over different resolvers (1 to 10). More is more reliable and uses more bandwidth. With `smart_pool` the pool sends the copies, see `duplicate` there. |
 | `setup_packet_duplication` | int | `2` | The same for the packets that open a connection (up to 12). |
 | `upload_compression` | string | `"off"` | `off`, `zstd`, `lz4` or `zlib`. |
 | `download_compression` | string | `"off"` | `off`, `zstd`, `lz4` or `zlib`. |
+| `name_encoding` | string | `"base36"` | How the names of the queries are written: `base36`, which every server reads, or `base32` (a-z and 2-7), for a filter that passes only such names of a blocked domain. Only a server built from [hiddify/MasterDnsVPN](https://github.com/hiddify/MasterDnsVPN) reads `base32`; its names are 3% longer. |
 | `base_encode` | bool | `false` | Ask for base64 answers, for resolvers that damage binary records. |
 | `min_upload_mtu` | int | `38` | Smallest accepted upload MTU, in bytes. |
 | `max_upload_mtu` | int | `150` | Largest tried upload MTU. |
@@ -142,6 +145,9 @@ through the pool, or a list of well-known public resolvers without it.
   packet and the client never becomes ready.
 - Share links with the tunnel domain only with people you trust: a published domain is blocked
   within hours.
+- In `tcp` mode, [monitoring](../groups/monitoring.md) tests the outbound by opening a
+  connection through it, and URL tests the outbound in front of it: a URL test through it alone
+  reaches the server's fixed target, not the test address.
 
 ## Sources and credits
 

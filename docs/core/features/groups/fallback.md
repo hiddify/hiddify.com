@@ -23,7 +23,8 @@ It does not. It only chooses among outbounds that do.
 ## How it works
 
 - For each connection, the group tries the members in config order and uses the first that
-  opens the connection. It works the same way for TCP and UDP.
+  opens the connection. TCP and UDP work the same way and apart from each other: a member that
+  carries only TCP is left out for UDP, and one whose UDP fails stays in use for TCP.
 - A member that fails is skipped for `blacklist_timeout`. It moves to the end of the order, and
   is tried only after all the others fail. So a dead member costs one failed attempt per
   timeout, not one per connection.
@@ -31,7 +32,7 @@ It does not. It only chooses among outbounds that do.
 - If the connection is canceled while a member is trying, the group stops and does not try the
   next one.
 - If every member fails, the connection fails with the error of each member.
-- The group reports the member that last opened a connection as its current choice.
+- The group reports the member that last opened a TCP connection as its current choice.
 
 ## Configuration
 

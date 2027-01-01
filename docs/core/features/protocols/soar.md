@@ -30,20 +30,23 @@ addresses on ports 80 and 443 unless it is started with `-allow-ports`.
 The filter sees DNS queries for names under your zone, sent to ordinary resolvers, which forward
 them to your server. Every session starts with an X25519 key exchange signed by the server's
 Ed25519 key, so a forged answer cannot authenticate and is ignored; data is sealed with
-ChaCha20-Poly1305. Names start at 101 characters, which networks that drop long names still
-pass, and grow only where they go through. Where UDP/53 is intercepted, DNS over TCP is used;
+ChaCha20-Poly1305. Names start at 101 characters, grow to the longest that goes through (253 is
+tried first, then what lies between), and shrink where even 101 are dropped (Iran passes 100).
+Where UDP/53 is intercepted, DNS over TCP is used;
 where TXT records are refused, AAAA records carry the answers.
 
 It does not help when no resolver you can reach forwards queries for your zone.
 
 ## How it works
 
-- **Session.** The client handshakes at the first connection, then carries every connection as
-  a stream of one session. A session without connections ends after `session_idle`, and the next
-  connection opens a new one.
+- **Session.** The client handshakes at the first connection, or at the start when it has resolvers
+  of its own to test (`auto`, or `smart_pool` off), then carries every connection as a stream of one
+  session. A session without connections ends after `session_idle`, and the next connection opens a
+  new one. The outbound is `ready` while a resolver that brought the server's answer back works, also
+  between two sessions: what waits for a ready proxy, such as a DNS group, may be what opens the next.
 - **Resolvers written in the config.** They go through the outbound's own
   [smart resolver pool](../dns/smart-dns-pool.md), on unless `smart_pool` is `false`: each is
-  first sent a plain query (`pretest_domain`, `pretest_record_type`), and the ones that answer
+  first sent the tunnel's own handshake, and the ones that bring the server's signed answer back
   join the pool, up to 10 working, more when some go down. The client sees the pool as one
   resolver, on the loopback. Resolvers may then also be `tcp://`, DoT (`dot://host:853`) or DoH
   (`https://host/dns-query`). With `smart_pool: false`, each resolver is a path of the client's
@@ -60,6 +63,20 @@ It does not help when no resolver you can reach forwards queries for your zone.
 - **Sockets.** The queries go out with the outbound's socket settings (`bind_interface`,
   `routing_mark`) and the platform's protection, so on a VPN they do not loop back into the
   tunnel; queries to the pool on the loopback use a plain socket. `detour` is not supported.
+
+- **Many connections at once.** A query carries about 40 bytes where only 101-character names
+  pass, 27 under a zone of 34 characters, so the client does not slice them among the connections:
+  a small send (a request, a TLS hello) goes out whole before the next, the newest first when more
+  wait than the tunnel carries, and transfers share the rest. Every third query with data starts
+  with the send that has the least left, so a messenger's few hundred bytes do not wait for the TLS
+  hellos of other apps. In the others what counts is the message a connection is at, not all that
+  waits in it: the name lookups of all apps share the connection to the DNS server, and go before
+  the hellos. A connection that sing-box closes is dropped at once, with what was not
+  sent; one whose app closed its sending side before any answer is sent last. The library is the
+  Hiddify fork (`replace/soar`) for this.
+- **Acknowledgements.** The client tells the server which answers arrived. While data waits to be
+  sent, each of these reports goes out with two queries, and once more when one of them is lost, so
+  the room is for the data; a query without data carries them all.
 
 TCP only. UDP is not carried.
 
@@ -85,15 +102,15 @@ TCP only. UDP is not carried.
 | `public_key` | string | required | The server's Ed25519 public key, as `soar-server pubkey` prints it (base64; base64url and hex are read too). |
 | `resolvers` | list of strings | `auto` | Resolvers: `"8.8.8.8"`, `"1.1.1.1:5353"`, or `"auto"` for Soar's discovery. With the smart pool also `tcp://`, `dot://host:853` and `https://host/dns-query`. |
 | `smart_pool` | bool or object | on | The smart pool for the resolvers written, as described above; `false` turns it off. The object takes the [pool's settings](../dns/smart-dns-pool.md), among them `discovery`, which also steers Soar's own discovery: `country`, `sample_ranges`, `want` (default 16 here), `concurrency` (16), `pace` (`20ms`). With the pool off, write `{"enabled": false, "discovery": {...}}`. |
-| `pretest_domain` | string | `"www.google.com"` | With the pool: the name queried to check a resolver. |
+| `pretest_domain` | string | | With the pool: a name to query as well, before the handshake; a resolver that has no answer for it is left out. |
 | `pretest_record_type` | string | `"a"` | With the pool: the record type of that query. |
-| `tcp` | string | `"auto"` | DNS over TCP: `auto` (for a resolver whose UDP never answers), `on`, `only` or `off`. `off` with the pool alone. |
+| `tcp` | string | `"auto"` | DNS over TCP: `auto` (for a resolver whose UDP never answers), `on`, `only` or `off`. The pool itself never gets a TCP path. |
 | `safe_qname` | int | `101` | Name length every resolver starts at. |
-| `max_qname` | int | `253` | Longest name a resolver is probed up to. |
+| `max_qname` | int | `253` | Longest name a resolver is probed for; where it does not pass, the longest that does is looked for. |
 | `max_answer` | int | `1232` | Largest DNS answer probed up to, in bytes. |
 | `hold` | duration | `500ms` | How long the server may hold an idle query. |
 | `max_inflight` | int | `128` | Queries outstanding over all resolvers (at most 1024). |
-| `max_path_window` | int | `32`; `max_inflight` with the pool alone | Queries outstanding over one resolver. |
+| `max_path_window` | int | `32`; for the pool `max_inflight` | Queries outstanding over one resolver. |
 | `max_streams` | int | `64` | Connections open at once (at most 256). |
 | `stream_window` | int | `262144` | Each connection's receive window, in bytes. |
 | `send_buffer` | int | `65536` | Each connection's send buffer, in bytes. |

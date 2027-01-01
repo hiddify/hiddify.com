@@ -56,7 +56,9 @@ Limits:
 - Inside the encoding, the data is encrypted with `aead_method`. The handshake makes fresh
   session keys with X25519 and rejects replays.
 - The client and server clocks must be within 60 seconds of each other, or the handshake fails.
-- With `multiplex: "on"`, many connections share one Sudoku session.
+- With `multiplex: "on"`, many connections share one Sudoku session. The protocol has no flow control for
+  each connection: when an app stops reading (a paused download), its connection holds up to 4 MB. When that
+  is full and nothing was read for 5 seconds, it is closed, so the others go on.
 
 ## Configuration
 
@@ -176,8 +178,20 @@ or an empty `key`, stops the config from loading, on both sides.
 
 ### Compatibility
 
-Tested only between two Hiddify sing-box instances: without the mask, with the HTTP mask, and with
-`prefer_ascii`. It has not been tested against the original Sudoku or mihomo.
+The bytes on the wire are those of the original Sudoku up to its v0.5.2, so a client and a server may
+have different versions. Tested in both directions, for every table type, mask mode and `multiplex`
+value, with pure and packed downlink:
+
+| Other side | Result |
+|---|---|
+| Hiddify sing-box from before the codec of v0.5.2 | works in every mode |
+| Sudoku v0.5.1 | works in every mode |
+| Sudoku v0.4.8 | works without a mask, and with `legacy` and `ws`; its `stream` and `poll` are another protocol |
+
+It has not been tested against mihomo.
+
+`TestH_SudokuOldVersions` in `h_sudoku_interop_test.go` runs these tests; the binaries of the other
+side come from environment variables that the file explains.
 
 ## Sources and credits
 

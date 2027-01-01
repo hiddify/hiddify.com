@@ -51,18 +51,19 @@ in this build".
 
 | Field | Type | Default | Meaning |
 |---|---|---|---|
-| `mtu` | number | `1350` | Largest packet, in bytes. At least `21`. |
+| `mtu` | number | `1350` | Largest packet, in bytes. From `21` to `8192`. |
 | `tti` | number | `50` | Update interval in milliseconds, `10` to `1000`. Lower is faster and uses more traffic. |
 | `uplink_capacity` | number | `5` | Upload speed to aim for, in MB/s. |
-| `downlink_capacity` | number | `20` | Download speed to aim for, in MB/s. |
+| `downlink_capacity` | number | `20` | Download speed to aim for, in MB/s. On a device short of memory (iOS, a small router) no more than 20 counts. |
 | `cwnd_multiplier` | number | `1` | Scales the congestion window. |
-| `max_sending_window` | number | `2097152` | Largest send buffer, in bytes. At least `mtu`. |
+| `max_sending_window` | number | `2097152` | Largest send buffer of a connection, in bytes. At least `mtu`. On a device short of memory the default is `524288`. |
 
 The fields and defaults are Xray 26's `kcpSettings`. Tested in both directions against Xray
 26.10.21 and 26.3.27, plain and with the `aes128gcm` and `wechat` masks. Xray 26.3 names these
 masks `mkcp-aes128gcm` and `header-wechat`; they are the same on the wire.
 
-Inbounds do not take finalmask, so a Hiddify mKCP server works only without masks.
+An mKCP inbound takes the same `finalmask` as its clients. Do not use the `salamander` mask with `packetSize` (Gecko) on mKCP: it numbers its
+packets with 8 bits, so after a loss it joins pieces of two packets, and mKCP has no checksum to notice (Xray to Xray as well).
 
 ## Sources and credits
 

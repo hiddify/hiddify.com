@@ -3,8 +3,8 @@
 [All Hiddify features](index.md){ .hi-back }
 
 Hiddify changes how the REALITY client builds its ClientHello so it connects to current Xray
-servers, and adds one option, `key_share`, in the `reality` object of an outbound's `tls` block.
-This page covers only those changes; the rest of REALITY works as in sing-box.
+servers, and adds options to the `reality` object: `key_share` and `mldsa65_verify` for an outbound,
+`mldsa65_seed` for an inbound. This page covers only those changes; the rest of REALITY works as in sing-box.
 
 ## Why use it
 
@@ -22,12 +22,17 @@ The hybrid key share makes the ClientHello about 1.7 KB, which is two TCP segmen
 drop or block such ClientHellos. For those, `key_share: "classical"` sends a small one every time,
 and `key_share: "auto"` tests it once per server when hybrid gets no answer (see below).
 
-The default (`key_share` unset) behaves as Chrome: hybrid every time, no fallback. Real Chrome
+`key_share` unset is `auto` until 2027-03-15, and `hybrid` from then on. Hiddify 5.x started
+sending the hybrid ClientHello, and servers or networks that did not answer it stopped working after
+the update (hiddify-app #2456, #2774). The fallback gives their owners time to upgrade: it is a
+[sunset change](sunset.md) (`reality_classical_key_share`), and from 2027-02-05 the app warns the
+users of a server that uses the classical key share that the server needs an update. Set `hybrid`
+to behave as Chrome now: hybrid every time, no fallback. Real Chrome
 never retries without its post-quantum key share; when a connection fails, it fails. A client that
 retries with a small ClientHello a few seconds after a large one was dropped does something Chrome
 does not, and an observer that drops large ClientHellos on purpose can see it. That marks the
 client, it does not prove REALITY (a man in the middle cannot read REALITY either way), but it is
-why `auto` is opt-in and why it tests only once per server. The classical ClientHello is that of an
+why `auto` is temporary for an unset `key_share` and why it tests only once per server. The classical ClientHello is that of an
 older version of the same browser (Chrome 120, Firefox 120, Safari 16), from before it sent the
 post-quantum key share: a ClientHello that browsers still in use send, rather than "current Chrome
 without it", which no browser sends. The server answers active probes as before in every mode.
@@ -63,6 +68,11 @@ without it", which no browser sends. The server answers active probes as before 
   REALITY node and did nothing.
 - A `short_id` longer than 16 hex digits is a configuration error. Before, it crashed the client
   or server when the config loaded.
+- With `mldsa65_seed`, the server signs each handshake with an ML-DSA-65 key as well, inside its
+  encrypted certificate, and a client with the `mldsa65_verify` of that key takes no server that does
+  not. REALITY itself trusts X25519, which a quantum computer could break: then somebody who holds the
+  network could pass for the server. A client without `mldsa65_verify` connects to both kinds of
+  servers. As in Xray (`mldsa65Seed`, `mldsa65Verify`), with which it works in both directions.
 - The `unsafe` uTLS fingerprint cannot be used: REALITY needs uTLS.
 
 ## Configuration
@@ -94,7 +104,18 @@ without it", which no browser sends. The server answers active probes as before 
 
 | Field | Type | Default | Meaning |
 |---|---|---|---|
-| `key_share` | string | `""` | `""` or `hybrid`: send the X25519MLKEM768 and X25519 key shares, as current browsers do (works with all Xray versions). `classical`: X25519 only, the ClientHello of an older browser that fits one TCP segment; only Xray servers older than v26.9.8 accept it. `auto`: hybrid, and classical, tested once per server, when hybrid handshakes get no answer (see above). |
+| `key_share` | string | `""` | `""`: `auto` until 2027-03-15, then `hybrid` ([sunset](sunset.md)). `hybrid`: send the X25519MLKEM768 and X25519 key shares, as current browsers do (works with all Xray versions). `classical`: X25519 only, the ClientHello of an older browser that fits one TCP segment; only Xray servers older than v26.9.8 accept it. `auto`: hybrid, and classical, tested once per server, when hybrid handshakes get no answer (see above). |
+| `mldsa65_verify` | string | `""` | The public ML-DSA-65 key of the server, base64 (raw URL): the connection fails when the server does not sign with it. In links it is `pqv`. |
+
+In the `reality` object of an inbound:
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `mldsa65_seed` | string | `""` | The seed of the server's ML-DSA-65 key, base64 (raw URL). `sing-box generate reality-mldsa65` makes it with its `mldsa65_verify`; `xray mldsa65` makes the same kind. |
+
+The signature takes 3309 bytes in the server's certificate message, which is as long as that of the
+`handshake` site: with `mldsa65_seed` choose a site whose certificates take more than 3500 bytes
+(`xray tls ping` shows it). With a smaller one no client connects.
 
 Any other `key_share` value is a configuration error.
 

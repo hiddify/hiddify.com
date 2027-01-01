@@ -44,6 +44,33 @@ routing these requests.
 - Requests are spread over the deployments in `script_keys`, and over the names in `sni`. Each
   name gets its own TLS connections.
 
+## Adding it in Hiddify
+
+There are three ways to add a GooseRelay server in the app:
+
+- Paste a `gooserelay://` link, the same way as any other link.
+- Build it in a form: in the new profile sheet, choose "Build a profile from proxies", add a
+  proxy, and pick GooseRelay under "For hard networks".
+- Import a sing-box JSON config with a `gooserelay` outbound, as in Configuration below.
+
+### Link
+
+GooseRelayVPN has no link format of its own. Hiddify reads this one:
+
+```text
+gooserelay://<tunnel_key>@<google_host>?script=<id1>,<id2>&sni=<name1>,<name2>#<name>
+```
+
+- The tunnel key goes before `@`. Leave the address after `@` empty to use the default Google
+  address: `gooserelay://<tunnel_key>@?script=<id>#My server`. A port is optional and defaults
+  to 443.
+- `script` is a comma list of deployment IDs. A full deployment URL
+  (`https://script.google.com/macros/s/<id>/exec`) also works; its ID is taken.
+- `sni` is optional.
+- `key=`, `tunnel_key=`, `script_keys=` and `google_host=` are read as parameters too.
+
+The link contains the tunnel key, so share it only with people you trust with your server.
+
 ## Configuration
 
 ```json

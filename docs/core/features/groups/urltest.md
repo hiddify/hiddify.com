@@ -28,8 +28,9 @@ URL that answers gives the delay. A member is down only when none answers.
 timeout, or an unreachable network or host):
 
 - The member gets a penalty.
-- The group tries the connection once more, through the best other member. When that works,
-  the group selects it. Live connections are not closed.
+- The group tries the connection once more, through the best other member, or the next member
+  in the list when no other member has a test result yet. When that works, the group selects it.
+  Live connections are not closed. UDP connections are tried the same way.
 - If the second try fails too, the first error goes back to the app, but the selection has
   already moved, so the app's own retry goes another way.
 
@@ -43,6 +44,16 @@ When the fastest member has 3 penalties, members are ranked by penalties first, 
 When every member that has a test result has 3 penalties, all members are tested at once, at
 most once every 2 minutes, counted from the end of the last such test.
 
+**Default mode.** As in upstream, each `interval` tests all members and the group moves to the
+fastest, within `tolerance`, and closes the connections through the group
+(`interrupt_exist_connections` decides about those that came from inbounds). Two things differ:
+
+- When no member answers (the network is down for a moment), the group stays on the selected
+  member and closes no connection. Upstream moved to the first member.
+- A connection that fails moves the group to the best other member at once, as upstream does,
+  but live connections are not closed: those through a member that is down end by themselves,
+  and the others still work.
+
 **`failover` mode.**
 
 - The first choice is the fastest member.
@@ -52,6 +63,10 @@ most once every 2 minutes, counted from the end of the last such test.
   their last results), it is tested once more. If it is still that slow, all members are tested,
   and the group moves when one is more than 1.5 times faster.
 - When it fails, all members are tested and the fastest is selected.
+- A connection that fails through it is no proof that it is down (the destination may have
+  refused it): the member is tested again at once, at most once every 10 seconds, and the group
+  moves only when that test fails too. Otherwise the test of the next `interval` decides.
+- When no member answers, the group stays on the selected member and closes no connection.
 - A manual test tests all members and selects the fastest.
 - `tolerance` does not apply.
 

@@ -68,6 +68,7 @@ protocols. Such networks often block fully random traffic, so test it on your ne
 | `multiplexing` | string | `""` | How many connections share one underlying connection: `""`/`DEFAULT`, `LOW`, `MIDDLE` (or `MEDIUM`), `HIGH`. The `MULTIPLEXING_` prefix is optional. |
 | `handshake_mode` | string | `""` | `""`/`DEFAULT`, `STANDARD` or `NO_WAIT`. The `HANDSHAKE_` prefix is optional. |
 | `network` | string | both | `tcp`, `udp`, or empty for both. Which kinds of proxied traffic this outbound accepts. |
+| `tcp_fragment` | object | off | Split what the client sends into small TCP packets. See below. |
 | Dialer fields | | | The usual outbound dialer fields, such as `detour`. |
 
 ### Port binding fields (`portBindings`)
@@ -89,13 +90,37 @@ The `mieru` inbound runs a mieru server. It takes the usual listen fields and:
 | `users` | list | required | Users, each with `username` and `password`. |
 | `portBindings` | list | required | Ports to listen on, same format as above. |
 | `network` | string | both | `tcp`, `udp`, or empty for both. |
+| `tcp_fragment` | object | off | Split what the server sends into small TCP packets. See below. |
 
 If `listen_port` is set, `portBindings` must hold exactly one binding with the same `port`.
+
+### TCP fragment fields (`tcp_fragment`)
+
+Mieru data has no pattern, but the sizes of the first packets of a connection can still give it
+away. With this option a segment is sent as several small TCP packets of random size, with a short
+random pause between them if you want. Try it when mieru connects on some networks and is cut on
+others.
+
+```json
+"tcp_fragment": { "enabled": true, "max_sleep_ms": 10 }
+```
+
+| Field | Type | Default | Meaning |
+|---|---|---|---|
+| `enabled` | bool | `false` | Turn it on. |
+| `target` | string | `session` | What is split. `session`: the segments that open and close each proxied connection. `first_write`: only the first segment of each TCP connection. |
+| `max_sleep_ms` | number | `0` | Longest pause between two pieces, 0 to 100 ms. The real pause is random. `0` is no pause. |
+| `min_len`, `max_len` | number | `0` | Smallest and largest piece in bytes, 0 to 1024. `0` picks a size from the length of the segment. The last piece takes what is left. |
+| `max_fragments` | number | `0` | Most pieces for one segment, 2 to 16. `0` is 16. |
+
+- It works only on `TCP` port bindings. UDP bindings ignore it.
+- Each side splits only what it sends. The other side needs no setting and no newer version.
+- Pauses make opening a connection slower: up to `max_sleep_ms` for each piece.
 
 ### Notes
 
 - Values are case-insensitive. An unknown `multiplexing` or `handshake_mode` value, a missing user
-  name or password, or a bad port binding stops the config from loading with an error that names
+  name or password, a bad port binding or a `tcp_fragment` value out of range stops the config from loading with an error that names
   the problem.
 - Mieru does not use TLS, so the `tls` block does not apply.
 

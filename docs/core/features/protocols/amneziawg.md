@@ -42,7 +42,9 @@ blocked or throttled. The encryption is the same as in WireGuard.
 - Both sides must use the same `s1`, `s2` and `h1`–`h4`, or they cannot read each other's
   packets. `jc`, `jmin`, `jmax` and i1–i5 only affect what one side sends.
 - The endpoint can dial out (a client with one peer) and accept peers (set `listen_port`).
-  Connections from a peer are routed like any inbound connection.
+  Connections from a peer are routed like any inbound connection. An endpoint without `listen_port` accepts none.
+- When the server does not answer for 20 seconds, because a filter cut the flow or a NAT forgot it, a client
+  goes on from a new port, at most once in 90 seconds.
 - When the endpoint has started, Hiddify runs a URL test on it right away.
 
 ## Configuration
@@ -92,7 +94,7 @@ blocked or throttled. The encryption is the same as in WireGuard.
 | `useIntegratedTun` | bool | `false` | Create a real system TUN interface for the tunnel instead of the built-in user-space network stack. |
 | `awg` | object | none | Obfuscation values. See below. |
 | `peers` | list | none | The peers. See below. |
-| `mtu_discovery` | bool | `true` | Find the MTU that gets through the network and the `detour`, as the [WireGuard endpoint](wireguard-hiddify.md) does: ICMP echo requests of every size through the tunnel, the largest answered becomes the MTU. `false` keeps `mtu`. Not with `useIntegratedTun`. |
+| `mtu_discovery` | bool | `true` | Find the MTU that gets through the network and the `detour`, as the [WireGuard endpoint](wireguard-hiddify.md) does: ICMP echo requests through the tunnel, the configured size first, and the largest size answered becomes the MTU. `false` keeps `mtu`. Not with `useIntegratedTun`. |
 | `fallback_address` | list of IPs | none | Other addresses of the only peer, on its port, tried in turn when the one in use gets no handshake, as in the WireGuard endpoint. Needs a single peer given by an IP address. |
 | Dialer fields | | | The usual outbound dialer fields, such as `detour` and `bind_interface`. |
 

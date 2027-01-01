@@ -31,15 +31,24 @@ throttled or blocked, by spreading the load and leaving out the ones that stop w
 
 ## How it works
 
+> **Not in this version yet.** Two things described here are not in the pool library of this
+> version: it does not hold a query for a free slot (the 300 ms below), and it drops an answer that
+> comes after the pool gave up on that try. The large table below was measured with a library that
+> had them; what `duplicate` gives in this version is in a table of its own under it.
+
 - At start, the outbound opens a pool on a free local port and gives its client that address as
   the only resolver. Then it checks the resolvers in `resolvers`, the ones with the best saved
   score first, and adds each one that passes; DNSTT also opens a real tunnel through it,
-  MasterDNS and Soar send the plain query of `pretest_domain`. Checking pauses once ten work, and
+  MasterDNS and Soar send their tunnel's own test query, which only the tunnel server can answer. Checking pauses once ten work, and
   MasterDNS and Soar check again every 15 seconds: when resolvers in the pool have gone down and
   fewer than ten work, the next resolvers in the list are checked, like Soar's own discovery
-  does for its paths.
-- The pool relays the tunnel's queries over one long-lived socket per resolver, so it adds almost
-  nothing to a query's time. Toward the pool, DNSTT runs 300 workers (`udp-workers` sets another
+  does for its paths. For MasterDNS and Soar, a resolver that fails its check is not given up:
+  once all had a turn and fewer than ten work, the failed ones are checked again, after 5 seconds
+  and then at longer waits, up to 5 minutes, and at once when the device's network changes.
+  Nothing is checked, and no score is lowered, while there is no network.
+- The pool relays the tunnel's queries over a socket per resolver that moves to a new local port every
+  `queries_per_socket` queries, so it adds almost nothing to a query's time. On an Iranian line a flow
+  of DNS queries, the same ports on both sides, goes silent after 15 to 27 of them. Toward the pool, DNSTT runs 300 workers (`udp-workers` sets another
   number), each keeping one query out on a socket of its own, instead of 100 workers that open a
   socket per query, which is meant for real resolvers, for random source ports.
 - Each query goes to one of the best resolvers under their rate cap (`load_balance: auto`). A
@@ -85,10 +94,9 @@ throttled or blocked, by spreading the load and leaving out the ones that stop w
   about as fast as the best when it does not, since the query is then most likely held. A
   resolver that lost packets lately also has its unanswered queries sent to a second resolver
   sooner; a healthy one is never hedged.
-- With `duplicate` (DNSTT: 2; MasterDNS: its `packet_duplication`, else 3), each query is sent
-  up to that many times. The DNSTT server answers each query with the packets it has queued too,
-  and the VayDNS client queues every answer a kept socket reads, so copies carry data there as
-  well (40 Mbit/s against 33 on one resolver 10 ms away). The MasterDNS server answers every query it gets with the next packet it has, so a query
+- With `duplicate` (MasterDNS: its `packet_duplication`, else 3; DNSTT and Soar: 1, no copies, as
+  DNSTT gained nothing from them when measured), each query is sent
+  up to that many times. The MasterDNS server answers every query it gets with the next packet it has, so a query
   sent twice fetches two packets, and the tunnel keeps more in flight than its client does. A
   copy goes to the resolver without a rate limit whose packet comes back soonest and surest, the
   lowest latency weighed by loss, which may be the one the first send went to (MasterDnsVPN's
@@ -98,7 +106,8 @@ throttled or blocked, by spreading the load and leaving out the ones that stop w
   keeps more queries in flight. The pool sends only as many copies as carry data: while most of
   the copies' answers are full it sends more, once half come back small (the server has nothing
   more to send, or the client is bound by its own CPU) it sends fewer, and without copies it
-  tries a few every two seconds. A rate-limited resolver gets no copies and keeps its quota for
+  tries a few every two seconds. A copy that brings the same answer as the first counts as empty
+  and is dropped: some resolvers ask the server once for equal queries. A rate-limited resolver gets no copies and keeps its quota for
   new data.
 - After `down_after` timeouts or network errors in a row with no answer at all, a resolver is
   down. It gets a copy of a live query every second, and is back in use on its first answer. A
@@ -144,7 +153,9 @@ throttled or blocked, by spreading the load and leaving out the ones that stop w
 | `per_attempt` | duration | `2s` | Longest time for one try at one resolver; once its latency is known, a try gets its mean latency plus four deviations, at most this. |
 | `probe_interval` | duration | `5s` | How often a down resolver is checked. |
 | `down_after` | int | `8` | Timeouts or network errors in a row before a resolver is down. |
-| `duplicate` | int | dnstt: `2`; masterdns: its `packet_duplication`, else `3` | How many times each query may be sent, copies included; the pool sends as many as carry data. The copies go only to resolvers without a rate limit, and every answer reaches the tunnel. |
+| `duplicate` | int | `1`; masterdns: its `packet_duplication`, else `3` | How many times each query may be sent, copies included; the pool sends as many as carry data. The copies go only to resolvers without a rate limit, and every answer reaches the tunnel. |
+| `queries_per_socket` | int | `10` | How many queries go to a resolver over UDP from one local port before the next port is used; `-1`: one port for all. Soar's own paths follow it too. |
+| `max_qps` | int | `500` | The most queries a second to one resolver; `-1`: no limit. Google's public resolvers ignore a client's queries for a domain for a quarter of an hour when it asks 1500 a second. |
 | `discovery` | object | | How "auto" resolvers are found, the same for DNSTT, MasterDNS and Soar: `country` (ISO code of the device's network; hiddify-core fills it from the app's region), `sample_ranges` (addresses of the country's ranges to try last, default 0), `want` (working resolvers to keep: 10 for the pool, 16 for Soar's client), `concurrency` (tests at once: 100 for the pool, 16 for Soar's client), `pace` (least gap between two tests: none for the pool, `20ms` for Soar's client). |
 
 The resolvers themselves are the outbound's `resolvers`: `host:port` or `host` for UDP,
@@ -178,7 +189,21 @@ The resolvers themselves are the outbound's `resolvers`: `host:port` or `host` f
 | three-uneven-latency | 20707 | **36280** | 644 | 17694 | 896 | **26833** |
 | three-lossy | 23328 | **41464** | 23041 | 23652 | 74 | **29703** |
 
-  DNSTT is faster through the pool in every setup: 1.7 to 1.8 times DNSTT on its first resolver
+  MasterDNS through the pool of this version, download in kbps, one round (another machine, so
+  compare the two columns, not the tables):
+
+| Setup | `duplicate: 1` | `duplicate: 3` (default) |
+|---|---|---|
+| one-unlimited | 5478 | **17871** |
+| one-10ms | 865 | **21212** |
+| one-limited | 83 | 76 |
+| three-unlimited | 6650 | **59933** |
+| three-limited | 371 | 306 |
+| three-limited-one-dead | 273 | 260 |
+| three-uneven-latency | 933 | **36186** |
+| three-lossy | 4668 | **15875** |
+
+  In the large table, DNSTT is faster through the pool in every setup: 1.7 to 1.8 times DNSTT on its first resolver
   without a rate limit, 6.5 times through three limited resolvers and 1.4 times with one of them
   dead; on one limited resolver the two are level. MasterDNS through the pool is ahead of every
   other way to run it in six setups of eight: 40 times MasterDNS alone on one resolver 10 ms
