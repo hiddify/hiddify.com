@@ -1493,3 +1493,73 @@
     "8:53": "Ch. 6 · Two myths"
     "9:25": "Ch. 7 · Which to turn on?"
     "9:58": "Summary"
+
+"7MFVrroTwAg":
+  offer: "yes"
+  lang: fa
+  draft: true
+  fa: "«های» دیروز از گیت رد شد، امروز نگهش داشتن. چون فیلترینگ هر روز یه ماشین رو می‌گرده! داداشش «های منیجر» یه پارکینگ پر از ماشین براش ساخته؛ هر ماشین یه پروتکله: 🏙️ REALITY از بیرون شبیه بازدید از یه سایت بزرگه 📶 Hysteria2 مخصوص اینترنت شلوغ و پرقطعیه 🕳️ اگه همه‌ی جاده‌ها بسته بود، تونل DNS از زیر زمین رد می‌شه 📱 لازم نیست خودت انتخاب کنی: اپ هیدیفای بهترینش رو پیدا می‌کنه ⚠️ همه رو روشن نکن؛ چند ما"
+  en: ""
+
+"VAJYEB8s14o":
+  offer: "yes"
+  lang: fa
+  draft: true
+  fa: "روی روتر خونه‌ی «های» هیچ برنامه‌ای نصب نمی‌شه… ولی روتر یه زبون قدیمی بلده: OpenVPN. داداشش «های منیجر» نشون می‌ده که حالا هیدیفای منیجر ۱۴.۵ هم این زبون رو بلده: ⚙️ تو تنظیمات روشنش کن، بعد «اعمال تغییرات» 📁 هر کاربر از صفحه‌ی خودش فایل ovpn می‌گیره 🔑 فایل مثل کلید خونه‌ست؛ دست کسی افتاد، کاربر رو غیرفعال کن 📱 با اپ هیدیفای وصل شو ⚠️ فعلاً حجم OpenVPN شمرده نمی‌شه (تو نسخه‌ی بعدی منیجر درست می‌ش"
+  en: ""
+
+"Lh_s-bqHSbg":
+  offer: "yes"
+  lang: en
+  draft: true
+  fa: ""
+  en: "You can't install apps on Hi's home router… but it speaks one old language: OpenVPN. His brother, Hi Manager, shows that Hiddify Manager 14.5 speaks it too: ⚙️ Turn it on in Settings, then Apply changes 📁 Each user gets their .ovpn file from their own user page 🔑 The file is like a house key; if it leaks, disable the user 📱 Connect with the Hiddify app ⚠️ For now, OpenVPN traffic isn't counted (fi"
+
+"aLcCqMg6iIY":
+  offer: "yes"
+  lang: en
+  draft: true
+  fa: ""
+  en: "With Hiddify Routing you decide which road each site and app takes: local sites direct, everything else through the proxy. Full tutorial: tap the related video link right below this Short 👇"
+
+"YOV-td8-VjU":
+  offer: "yes"
+  lang: en
+  draft: true
+  fa: ""
+  en: "Install Hiddify Manager on Docker, from an empty server to the first connection, in 30 seconds."
+
+"TDoY_lKj3UA":
+  offer: "yes"
+  lang: fa
+  draft: true
+  fa: "«های» ۱۴۲ تا کانفیگ داره و نمی‌دونه کدومش خرابه… داداشش «های منیجر» جعبه‌ابزار مخفی پنل رو نشونش می‌ده: 🩺 سلامت کانفیگ‌ها: کانفیگ‌های خراب رو خودش پیدا می‌کنه و خاموششون می‌کنه 🔎 اسکنر: برای اپراتور خودت آی‌پی سالم پیدا می‌کنه 🥸 سایت جعلی: سرورت رو شبیه یه سایت معمولی نشون می‌ده همه‌ش تو هیدیفای منیجر ۱۴.۵"
+  en: ""
+
+"2fYCo7_jrFo":
+  offer: "yes"
+  lang: fa
+  draft: true
+  fa: "سرور خود «های» هم فیلتر شد! هیدیفای دو تا کمک‌کار رایگان داره: 🚇 رفع فیلتر پروکسی: با سایفون یا وارپ، از زیر دیوار به سرور خودت می‌رسی 🛡️ امنیت بیشتر: با لینک رایگان، صاحب پروکسی نمی‌بینه چی می‌فرستی ⚖️ هر بار فقط یکی‌شون روشنه؛ اگه یکی وصل نشد، اون یکی"
+  en: ""
+
+"QOHxTFdf1Rs":
+  offer: "yes"
+  lang: fa
+  draft: true
+  fa: "«های» سه تا سرور تو سه تا کشور داره و هر کاربر رو سه بار می‌سازه… داداشش «های منیجر» نشونش می‌ده که با نودهای هیدیفای منیجر، یه پنل برای همه کافیه: 👑 یه پنل مرکزی، بقیه‌ی سرورها نود 👥 کاربرها یه بار ساخته می‌شن، رو همه‌ی نودها کار می‌کنن 📊 ترافیک همه یه جا جمع می‌شه 🔗 لینک هر کاربر همه‌ی کشورها رو داره؛ کشور جدید هم با همون لینک میاد"
+  en: ""
+
+"KkdotwEO4ec":
+  offer: "yes"
+  lang: en
+  draft: true
+  fa: ""
+  en: "Hi's own server got blocked! Hiddify has two free helpers: 🚇 Proxy unblocker: through Psiphon or WARP, under the wall to your own server 🛡️ Extra security: with a free link, the proxy owner can't see what you send ⚖️ Only one at a time; if one won’t connect, try the other"
+
+"M902J5yN7V4":
+  offer: "yes"
+  lang: en
+  draft: true
+  fa: ""
+  en: "Hi has servers in three countries and creates every user three times… His brother, Hi Manager, shows him that with Hiddify Manager nodes, one panel runs them all: 👑 One central panel, the other servers become nodes 👥 Users are created once and work on every node 📊 Traffic adds up in one place 🔗 Every user's link has all the countries; a new country comes with the same link"

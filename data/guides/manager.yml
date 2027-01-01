@@ -81,7 +81,7 @@ categories:
             en: Microsoft Azure
     videos:
       fa: [PM1p44tT5S0, aVrb1pjQbGU, x5Tb6GUVvI0, iJPj30yc2ag, tRrulSA8rZU, GVEHJUOojUY, sZzXI7BGClI, MRI3HYfayb4, pydED363X-o, h0yk3Vm3hcI, _LYFqrXVupI, s1QZD1Ujdds, hRRg10BURJI, 06fMizOb-DE, tcd1wBUR3cY]
-      en: [b4mufh-YGZw, LEgkCj-FYoE, XSwCE35lqmU]
+      en: [YOV-td8-VjU, b4mufh-YGZw, LEgkCj-FYoE, XSwCE35lqmU]
 
   - id: config
     color: "#a855f7"
@@ -159,8 +159,8 @@ categories:
             fa: برگرداندن تنظیمات به حالت اولیه
             en: Reset to default settings
     videos:
-      fa: [GgEy60H3p6o, xNzgSsBVZAs, x5Tb6GUVvI0, aZEkJ54LIao, ui0PCRfF9v4, DunP8wfctyA, Pzk2Y9Q4n_s, 4o4lDfOtpRw, OfvKL9CaOQU, -a4tfRUsrNY]
-      en: [iQDRBul41V0, KF9Hn9HSaeU, pt3gOIRgfoo, eFNPBSy8_to, PcCfSkMjx4w, XM9l-WCjNuo]
+      fa: [TDoY_lKj3UA, 2fYCo7_jrFo, QOHxTFdf1Rs, GgEy60H3p6o, xNzgSsBVZAs, x5Tb6GUVvI0, aZEkJ54LIao, ui0PCRfF9v4, DunP8wfctyA, Pzk2Y9Q4n_s, 4o4lDfOtpRw, OfvKL9CaOQU, -a4tfRUsrNY]
+      en: [KkdotwEO4ec, M902J5yN7V4, iQDRBul41V0, KF9Hn9HSaeU, pt3gOIRgfoo, eFNPBSy8_to, PcCfSkMjx4w, XM9l-WCjNuo]
 
   - id: protocols
     color: "#db2777"
@@ -207,8 +207,8 @@ categories:
             fa: بات تلگرام پنل
             en: The panel's Telegram bot
     videos:
-      fa: [uZhsyrMFBf4, lx-INeaQ7gs, aVrb1pjQbGU, xNzgSsBVZAs, ui0PCRfF9v4, T1SKHk6HDks, QtS7595cH30, N819QPAtkrk, 4o4lDfOtpRw]
-      en: [arSIA56uYEA, -kQFox1AN6s, 5ude_1SnwtI, KF9Hn9HSaeU, nOe7FhajX3g, XM9l-WCjNuo]
+      fa: [7MFVrroTwAg, VAJYEB8s14o, uZhsyrMFBf4, lx-INeaQ7gs, aVrb1pjQbGU, xNzgSsBVZAs, ui0PCRfF9v4, T1SKHk6HDks, QtS7595cH30, N819QPAtkrk, 4o4lDfOtpRw]
+      en: [Lh_s-bqHSbg, arSIA56uYEA, -kQFox1AN6s, 5ude_1SnwtI, KF9Hn9HSaeU, nOe7FhajX3g, XM9l-WCjNuo]
 
   - id: domain
     color: "#0ea5e9"
