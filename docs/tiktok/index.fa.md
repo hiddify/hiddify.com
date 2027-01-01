@@ -29,6 +29,11 @@ headless: true
     <p class="ttp-none" hidden>ویدیویی پیدا نشد. یه کلمهٔ دیگه امتحان کن.</p>
     <div class="grid">
       <!-- reels -->
+      <a href="/fa/app/Test-your-network-in-Hiddify-app/" class="post is-reel is-clip" data-full="آموزش کامل در سایت" title="تقصیر سرور توئه یا نت؟ ⚖️ «بررسی شبکه» در هیدیفای ۶">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/498071168.webp" alt="تقصیر سرور توئه یا نت؟ ⚖️ «بررسی شبکه» در هیدیفای ۶" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=uZhsyrMFBf4" target="_blank" class="post is-reel is-clip" title="دیروز رد شد… امروز «ایست!» 🚗 پارکینگ پروتکل‌ها">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/471613959.webp" alt="دیروز رد شد… امروز «ایست!» 🚗 پارکینگ پروتکل‌ها" loading="lazy" decoding="async">

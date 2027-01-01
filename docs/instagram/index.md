@@ -47,6 +47,11 @@ headless: true
           <img src="/instagram/img/reel/p/473081290.webp" alt="تازه می‌خوای هیدیفای رو شروع کنی؟ فقط چهار قدم" loading="lazy" decoding="async">
         </figure>
       </a>
+      <a href="/app/Test-your-network-in-Hiddify-app/" class="post is-reel is-clip" data-full="Full guide on the site" title="تقصیر سرور توئه یا نت؟ ⚖️ «بررسی شبکه» در هیدیفای ۶">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/497151512.webp" alt="تقصیر سرور توئه یا نت؟ ⚖️ «بررسی شبکه» در هیدیفای ۶" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="/app/Routing-in-Hiddify-app/" class="post is-reel is-clip" data-full="Full guide on the site" title="وای‌فای و دیتا با هم، توی هیدیفای ۶ 📶📱">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/492070620.webp" alt="وای‌فای و دیتا با هم، توی هیدیفای ۶ 📶📱" loading="lazy" decoding="async">
