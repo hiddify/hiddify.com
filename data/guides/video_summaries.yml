@@ -1563,3 +1563,24 @@
   draft: true
   fa: ""
   en: "Hi has servers in three countries and creates every user three times… His brother, Hi Manager, shows him that with Hiddify Manager nodes, one panel runs them all: 👑 One central panel, the other servers become nodes 👥 Users are created once and work on every node 📊 Traffic adds up in one place 🔗 Every user's link has all the countries; a new country comes with the same link"
+
+"Q33Kq-Szwpg":
+  offer: "yes"
+  lang: fa
+  draft: true
+  fa: "فیلترشکن یه لحظه قطع می‌شه، و توی همون یه ثانیه گوشیت بدونِ فیلترشکن با اینترنت حرف می‌زنه. اپ هیدیفای ۶ این یه ثانیه رو هم بسته. تو این ویدیو همه‌ی تغییراتِ مهمِ نسخه‌ی ۶ رو، از روی خودِ کدِ اپ، می‌بینیم: 📱 ویجتِ صفحه‌ی اصلی (اندروید و آیفون): وصل و قطع با یه لمس، بدونِ باز کردنِ اپ ⚡ انتخابِ خودکار با هدف: سریع‌ترین، پایدارترین، پخش بار، اولین سالم، بازی، استریم 🧩 اجرای فقط پروتکل‌ها و روش‌های ا"
+  en: ""
+  chapters:
+    "0:00": "مقدمه"
+    "0:56": "ویجت"
+    "1:36": "ویرایش و ساختِ کانفیگ با فرم"
+    "2:25": "انتخاب خودکار با هدف"
+    "3:52": "اجرای انتخابی پروتکل"
+    "4:15": "بررسی دسترسی سرویس‌ها"
+    "5:26": "سرور باید به‌روز شود"
+    "6:35": "اشتراک امن کانفیگ"
+    "7:43": "گواهی‌های ریشه"
+    "8:17": "اتصال پایدارتر"
+    "8:40": "کیل سوییچ"
+    "10:38": "تست نشت"
+    "11:31": "جمع‌بندی"
