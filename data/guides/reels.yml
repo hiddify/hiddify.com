@@ -209,6 +209,29 @@
   post: https://www.instagram.com/reel/DhiZ_7sBTP0/
   video: gXYFAlIbNG0
   doc: app/Routing-in-Hiddify-app/
+- id: 497151512
+  platform: instagram
+  date: 2027-01-01T17:50Z
+  lang: fa
+  title: تقصیر سرور توئه یا نت؟ ⚖️ «بررسی شبکه» در هیدیفای ۶
+  post: https://www.instagram.com/reel/DhqYOSRA0fp/
+  video: gXYFAlIbNG0
+  doc: app/Test-your-network-in-Hiddify-app/
+- id: 498071168
+  platform: tiktok
+  date: 2027-01-01T17:55Z
+  lang: fa
+  title: تقصیر سرور توئه یا نت؟ ⚖️ «بررسی شبکه» در هیدیفای ۶
+  post: https://www.tiktok.com/@hiddify.com/video/7725899304036157473
+  video: gXYFAlIbNG0
+  doc: app/Test-your-network-in-Hiddify-app/
+- id: 498071228
+  platform: tiktok
+  date: 2027-01-02T15:30Z
+  lang: fa
+  title: وای‌فای و دیتا با هم، توی هیدیفای ۶ 📶📱
+  video: gXYFAlIbNG0
+  doc: app/Routing-in-Hiddify-app/
 - id: 471614019
   platform: tiktok
   date: 2027-01-05T15:30Z
@@ -278,13 +301,6 @@
   title: Won't connect? 😤 Check these 4 stops before deleting the app
   video: fTQqeYWbbDU
   doc: app/Troubleshooting-in-Hiddify-app/
-- id: 497151512
-  platform: instagram
-  date: 2027-01-13T15:30Z
-  lang: fa
-  title: تقصیر سرور توئه یا نت؟ ⚖️ «بررسی شبکه» در هیدیفای ۶
-  video: gXYFAlIbNG0
-  doc: app/Test-your-network-in-Hiddify-app/
 - id: 472209427
   platform: instagram
   date: 2027-01-17T15:30Z
