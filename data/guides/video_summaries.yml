@@ -21,7 +21,7 @@
 # Check the file: python3 tools/video_summaries.py --check
 
 "QGTfAsosVeo":
-  offer: "yes"
+  offer: "last"
   lang: en
   pair: "sm0dihcOuT8"
   article: "app/How-to-use-Hiddify-app"
@@ -49,7 +49,7 @@
     "8:43": "Wrap-up"
 
 "sm0dihcOuT8":
-  offer: "yes"
+  offer: "last"
   lang: fa
   pair: "QGTfAsosVeo"
   article: "app/How-to-use-Hiddify-app"
@@ -79,7 +79,7 @@
     "9:14": "جمع‌بندی"
 
 "xgbRr1Ks9RY":
-  offer: "yes"
+  offer: "last"
   lang: en
   pair: "7uBMQ9tx334"
   article: "app/Routing-in-Hiddify-app"
@@ -102,7 +102,7 @@
     "7:41": "Wrap-up"
 
 "7uBMQ9tx334":
-  offer: "yes"
+  offer: "last"
   lang: fa
   pair: "xgbRr1Ks9RY"
   article: "app/Routing-in-Hiddify-app"
@@ -126,7 +126,7 @@
     "9:21": "جمع‌بندی"
 
 "7L-qrI77fNg":
-  offer: "yes"
+  offer: "last"
   lang: en
   pair: "ECYZs4vxHWs"
   article: "app/Chain-Extra-security-and-Proxy-unblocker"
@@ -149,7 +149,7 @@
     "7:41": "Wrap-up"
 
 "ECYZs4vxHWs":
-  offer: "yes"
+  offer: "last"
   lang: fa
   pair: "7L-qrI77fNg"
   article: "app/Chain-Extra-security-and-Proxy-unblocker"
@@ -173,7 +173,7 @@
     "8:27": "جمع‌بندی"
 
 "ocntmajZ_oI":
-  offer: "yes"
+  offer: "last"
   lang: en
   pair: "HOF6NJa55SI"
   article: "app/Hiddify-on-Android-TV"
@@ -196,7 +196,7 @@
     "7:43": "Wrap-up"
 
 "HOF6NJa55SI":
-  offer: "yes"
+  offer: "last"
   lang: fa
   pair: "ocntmajZ_oI"
   article: "app/Hiddify-on-Android-TV"
@@ -219,7 +219,7 @@
     "9:43": "جمع‌بندی"
 
 "UsOrJ9wMUMo":
-  offer: "yes"
+  offer: "last"
   lang: fa
   pair: "NGP_uC8edJI"
   article: "app/How-to-use-Hiddify-app"
@@ -249,7 +249,7 @@
     "15:16": "جمع‌بندی"
 
 "NGP_uC8edJI":
-  offer: "yes"
+  offer: "last"
   lang: en
   pair: "UsOrJ9wMUMo"
   article: "app/How-to-use-Hiddify-app"
