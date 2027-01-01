@@ -219,6 +219,42 @@ plugins:
           nav_translations:
             Hiddify: هیدیفای
             Privacy Policy: حریم شخصی
+          site_description: هیدیفای، اپ و پنل رایگان و متن‌باز برای دسترسی آزاد به اینترنت
+          admonition_translations:
+            note: یادداشت
+          theme:
+            palette:
+              - toggle:
+                  name: رفتن به حالت تیره
+              - toggle:
+                  name: رفتن به حالت روشن
+          # Persian text of extra.consent and extra.analytics. Each key replaces the whole English
+          # block above, so the provider, the property and the ratings are repeated here.
+          extra:
+            consent:
+              title: اجازهٔ استفاده از کوکی
+              description: >-
+                با کوکی، بازدیدهای دوباره و انتخاب‌های شما را می‌شناسیم و می‌فهمیم راهنماها چقدر
+                به کار می‌آیند و آیا کاربران چیزی را که دنبالش هستند پیدا می‌کنند. با اجازهٔ شما
+                راهنماها را بهتر می‌کنیم. گوگل آنالیتیکس به اجازهٔ شما نیاز دارد.
+            analytics:
+              provider: google
+              property: G-1B5433L63G
+              feedback:
+                title: این صفحه به کارتان آمد؟
+                ratings:
+                  - icon: material/emoticon-happy-outline
+                    name: به کارم آمد
+                    data: 1
+                    note: >-
+                      از بازخوردتان ممنونیم!
+                  - icon: material/emoticon-sad-outline
+                    name: جای بهتر شدن دارد
+                    data: 0
+                    note: >-
+                      از بازخوردتان ممنونیم! با
+                      <a href="https://github.com/hiddify/docs.hiddify.com/issues/new/?title=[Feedback]+{title}+-+{url}" target="_blank" rel="noopener">فرم بازخورد</a>
+                      کمک کنید این صفحه بهتر شود.
 
   
       reconfigure_material: true
@@ -244,6 +280,7 @@ hooks:
   - hooks/notfound_index.py
   - hooks/homepage.py
   - hooks/about_timeline.py
+  - hooks/page_texts.py
 
 nav: #docs/app/install.md
   #- Hiddify: index.html

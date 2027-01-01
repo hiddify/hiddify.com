@@ -93,7 +93,7 @@ title: آموزش کار با نرم‌افزار HiddifyN
 <img alt="تنظیمات پیشرفتهٔ هیدیفای‌ان" src="/assets/manager/Tutorial-for-HiddifyN-software/gh-0f546c7b-3371-4915-8031-088c89c69e38.webp" />
 </div>
 
-<details markdown="1"><summary><h6>Option setting</h6></summary>
+<details markdown="1"><summary><h6>تنظیمات اختیاری</h6></summary>
 
 در این زیربخش تنظیمات اختیاری برنامه قرار دارد که خود شامل چند بخش متفاوت است.
 
