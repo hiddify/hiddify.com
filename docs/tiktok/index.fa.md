@@ -29,6 +29,11 @@ headless: true
     <p class="ttp-none" hidden>ویدیویی پیدا نشد. یه کلمهٔ دیگه امتحان کن.</p>
     <div class="grid">
       <!-- reels -->
+      <a href="/fa/app/Routing-in-Hiddify-app/" class="post is-reel is-clip" data-full="آموزش کامل در سایت" title="وای‌فای و دیتا با هم، توی هیدیفای ۶ 📶📱">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/498071228.webp" alt="وای‌فای و دیتا با هم، توی هیدیفای ۶ 📶📱" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="/fa/app/Test-your-network-in-Hiddify-app/" class="post is-reel is-clip" data-full="آموزش کامل در سایت" title="تقصیر سرور توئه یا نت؟ ⚖️ «بررسی شبکه» در هیدیفای ۶">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/498071168.webp" alt="تقصیر سرور توئه یا نت؟ ⚖️ «بررسی شبکه» در هیدیفای ۶" loading="lazy" decoding="async">

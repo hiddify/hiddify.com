@@ -47,6 +47,11 @@ headless: true
           <img src="/instagram/img/reel/p/473081290.webp" alt="تازه می‌خوای هیدیفای رو شروع کنی؟ فقط چهار قدم" loading="lazy" decoding="async">
         </figure>
       </a>
+      <a href="/manager/installation-and-setup/guide/" class="post is-reel is-clip" data-full="Full guide on the site" title="سرور خودت، فیلترشکن خودت؛ نصب روی اوبونتو با یه دستور 🚀">
+        <figure markdown="span">
+          <img src="/instagram/img/reel/p/483911123.webp" alt="سرور خودت، فیلترشکن خودت؛ نصب روی اوبونتو با یه دستور 🚀" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="/app/Test-your-network-in-Hiddify-app/" class="post is-reel is-clip" data-full="Full guide on the site" title="تقصیر سرور توئه یا نت؟ ⚖️ «بررسی شبکه» در هیدیفای ۶">
         <figure markdown="span">
           <img src="/instagram/img/reel/p/497151512.webp" alt="تقصیر سرور توئه یا نت؟ ⚖️ «بررسی شبکه» در هیدیفای ۶" loading="lazy" decoding="async">
@@ -103,6 +108,11 @@ headless: true
         </figure>
       </a>
       <!-- /reels -->
+      <a href="https://www.youtube.com/watch?v=-JzXTysdrvk" target="_blank" class="post" title="Hiddify 6 is here 🔥 11 changes to know before you update">
+        <figure markdown="span">
+          <img src="/instagram/img/yt/-JzXTysdrvk.webp" alt="Hiddify 6 is here 🔥 11 changes to know before you update" loading="lazy" decoding="async">
+        </figure>
+      </a>
       <a href="https://www.youtube.com/watch?v=Q33Kq-Szwpg" target="_blank" class="post" title="هیدیفای ۶ اومد 🔥 ۱۱ تغییری که قبل از آپدیت باید بدونی">
         <figure markdown="span">
           <img src="/instagram/img/yt/Q33Kq-Szwpg.webp" alt="هیدیفای ۶ اومد 🔥 ۱۱ تغییری که قبل از آپدیت باید بدونی" loading="lazy" decoding="async">
@@ -128,7 +138,7 @@ headless: true
           <img src="/instagram/img/yt/lx-INeaQ7gs.webp" alt="OpenVPN در هیدیفای منیجر ۱۴.۵ 🛜 از روشن کردن تا وصل شدن با اپ هیدیفای (روتر هم!)" loading="lazy" decoding="async">
         </figure>
       </a>
-      <a href="https://www.youtube.com/watch?v=TDoY_lKj3UA" target="_blank" class="post" title="جعبه‌ابزار مخفی هیدیفای منیجر 🧰 «های» و داداشش #Shorts">
+<a href="https://www.youtube.com/watch?v=TDoY_lKj3UA" target="_blank" class="post" title="جعبه‌ابزار مخفی هیدیفای منیجر 🧰 «های» و داداشش #Shorts">
         <figure markdown="span">
           <img src="/instagram/img/yt/TDoY_lKj3UA.webp" alt="جعبه‌ابزار مخفی هیدیفای منیجر 🧰 «های» و داداشش #Shorts" loading="lazy" decoding="async">
         </figure>

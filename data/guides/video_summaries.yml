@@ -1584,3 +1584,24 @@
     "8:40": "کیل سوییچ"
     "10:38": "تست نشت"
     "11:31": "جمع‌بندی"
+
+"-JzXTysdrvk":
+  offer: "yes"
+  lang: en
+  draft: true
+  fa: ""
+  en: "Your VPN drops for a moment, and in that one second your phone talks to the internet without it. The Hiddify app 6 closes even that second. In this video we go through every important change in version 6, checked against the app's own code: 📱 Home screen widget (Android and iPhone): connect or disconnect with one tap, without opening the app ⚡ Auto select by goal: Fastest, Most stable, Spread, Fir"
+  chapters:
+    "0:00": "Intro"
+    "0:54": "Home screen widget"
+    "1:31": "Edit and build configs with a form"
+    "2:15": "Auto select by goal"
+    "3:31": "Run only some protocols"
+    "3:52": "Service access check"
+    "4:53": "Server needs an update"
+    "5:53": "Share configs safely"
+    "6:53": "Root certificates"
+    "7:21": "A more stable connection"
+    "7:41": "Kill switch"
+    "9:29": "Leak test"
+    "10:14": "Summary"
